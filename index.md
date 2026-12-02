@@ -1,3 +1,3 @@
 ---
-title: Welcome to my blog!
+title: Mokir (El Yazidi) Junior Pentester / Offensive Security Enthusiast!
 ---
