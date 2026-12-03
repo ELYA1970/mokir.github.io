@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview prep: technical questionnaire #1 (90 questions) | MOKIR</title>
+<meta name="description" content="Questionnaire technique de 90 questions pour un entretien PFE pentester junior.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/mokir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0f14;--panel:#101620;--line:#1f2b3a;--text:#d5dde8;--dim:#7d8da1;--amber:#ffb454;--red:#ff5f6d;--cyan:#5ccfe6;--violet:#c792ea;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono);max-width:60rem}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--text)}
+.post-head{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.crumb{font:400 .82rem var(--mono);color:var(--dim);margin:0 0 1rem}
+.crumb a{color:var(--dim)}
+h1,h2,h3,h4,h5{font-family:var(--mono);line-height:1.25}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .8rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--amber)}
+h3{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--amber)}
+h4,h5{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--text)}
+.lede{color:var(--dim);margin:0 0 1rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:600 .78rem var(--mono);color:var(--dim)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}
+.tags span{font-weight:400;margin-right:.6rem}
+article p{margin:.35rem 0}
+article ul{margin:.4rem 0 .8rem;padding-left:1.3rem}
+article li{margin:.15rem 0}
+article li::marker{color:var(--amber)}
+article code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.05rem .3rem}
+article pre{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:.8rem 1rem;overflow-x:auto;margin:.8rem 0}
+article pre code{background:none;border:0;padding:0;font-size:.85rem;line-height:1.55;white-space:pre}
+figure{margin:1rem 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000}
+hr{border:0;border-top:1px dashed var(--line);margin:2rem 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:50%}
+th,td{border:1px solid var(--line);padding:.4rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--mono);color:var(--amber);font-weight:600}
+.related{border:1px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.95rem}
+.related b{font:600 .85rem var(--mono);color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;font:600 .85rem var(--mono)}
+.pager a{text-decoration:none;max-width:48%}
+.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+@media (max-width:40rem){.nav .wrap{gap:1rem;font-size:.8rem}.post-head{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">~/elyazidi</a>
+  <a href="../index.html#writeups">Writeups</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#contact">Contact</a>
+</div></header>
+<main class="wrap">
+  <div class="post-head">
+    <p class="crumb"><a href="../index.html#writeups">writeups</a></p>
+    <h1>Interview prep: technical questionnaire #1 (90 questions)</h1>
+    <p class="lede">Questionnaire technique de 90 questions pour un entretien PFE pentester junior.</p>
+    <div class="meta"><time datetime="2026-11-08">2026-11-08</time><span class="pill">Interview</span><span class="tags"><span>#interview</span><span>#questionnaire</span></span></div>
+  </div>
+  <nav class="related" aria-label="Follow-up notes"><b>Follow-up notes</b><ul><li><a href="interview-prep-questionnaire-1-answers.html">Interview prep: questionnaire #1, answers</a></li></ul></nav>
+  <article>
+<h2>Questionnaire technique – Pentest / Offensive Security</h2>
+<p><strong>Préparation entretien PFE – Pentester Junior</strong></p>
+<p><strong>Durée : 1 heure 30 minutes</strong></p>
+<p><strong>Nombre de questions : 90</strong></p>
+<p><strong>Niveau : Junior / Stage PFE</strong></p>
+<h3>Section 1 – Fondamentaux de la cybersécurité et du Pentest</h3>
+<p>1. Définir le Penetration Testing. Quels sont ses objectifs principaux ?</p>
+<p>2. Quelle est la différence entre un pentest Black Box, Grey Box et White Box ?</p>
+<p>3. Expliquer les différentes phases d&#x27;une méthodologie de pentest.</p>
+<p>4. Quelle est la différence entre un pentest, un audit de sécurité et un Red Team Assessment ?</p>
+<p>5. Quelle est la différence entre Red Team, Blue Team et Purple Team ?</p>
+<p>6. Définir une vulnérabilité, une menace, un risque et un exploit.</p>
+<p>7. Qu&#x27;est-ce que le CVE ? Quelle est la différence entre CVE et CVSS ?</p>
+<p>8. Expliquer le fonctionnement du framework MITRE ATT&amp;CK et son utilité dans une mission Red Team.</p>
+<p>9. Quelle est la différence entre une vulnérabilité de type 0-day et une vulnérabilité connue ?</p>
+<p>10. Définir le principe du moindre privilège (Principle of Least Privilege).</p>
+<p>11. Qu&#x27;est-ce qu&#x27;un IOC ? Donner trois exemples.</p>
+<p>12. Quelle est la différence entre une attaque passive et une attaque active ?</p>
+<p>13. Expliquer les notions d&#x27;authentification, d&#x27;autorisation et de comptabilité (AAA).</p>
+<p>14. Qu&#x27;est-ce qu&#x27;une attaque par ingénierie sociale ? Donner trois exemples.</p>
+<p>15. Citer cinq outils couramment utilisés dans une mission de pentest et expliquer leur utilité.</p>
+<h3>Section 2 – Réseau, reconnaissance et énumération</h3>
+<p>1. Expliquer le modèle OSI et donner un exemple de protocole pour chaque couche.</p>
+<p>2. Quelle est la différence entre TCP et UDP ?</p>
+<p>3. Expliquer le fonctionnement du Three-Way Handshake TCP.</p>
+<p>4. Citer les ports standards suivants : FTP, SSH, Telnet, SMTP, DNS, HTTP, HTTPS, SMB, RDP et LDAP.</p>
+<p>5. Quelle est la différence entre une adresse IP privée et une adresse IP publique ?</p>
+<p>6. Expliquer le fonctionnement du protocole DNS et le rôle des enregistrements A, AAAA, MX, NS et TXT.</p>
+<p>7. Quelle est la différence entre un scan TCP SYN, TCP Connect et UDP avec Nmap ?</p>
+<p>8. Expliquer les options suivantes de Nmap : <code>-sS</code>, <code>-sV</code>, <code>-sC</code>, <code>-O</code>, <code>-p-</code> et <code>-A</code>.</p>
+<p>9. Quelle est la différence entre le Host Discovery et le Port Scanning ?</p>
+<p>10. À quoi servent les protocoles ARP, ICMP et DHCP ?</p>
+<p>11. Qu&#x27;est-ce qu&#x27;une Null Session SMB ? Quelles informations peut-on récupérer à travers celle-ci ?</p>
+<p>12. Quelle est la différence entre SMB et NFS ?</p>
+<p>13. Expliquer le principe d&#x27;une attaque ARP Spoofing et ses conséquences.</p>
+<p>14. Qu&#x27;est-ce qu&#x27;un VLAN ? Comment une mauvaise configuration peut-elle entraîner une vulnérabilité ?</p>
+<p>15. Comment effectuer une reconnaissance passive et active sur un domaine cible ? Citer les outils appropriés.</p>
+<h3>Section 3 – Système Linux et Windows</h3>
+<p>1. Quelle est la différence entre les utilisateurs <code>root</code>, <code>www-data</code> et un utilisateur standard sous Linux ?</p>
+<p>2. Expliquer les permissions Linux <code>r</code>, <code>w</code> et <code>x</code>. Que signifie <code>chmod 777</code> ?</p>
+<p>3. Quelle est la différence entre SUID, SGID et Sticky Bit ?</p>
+<p>4. Quelle commande permet d&#x27;identifier les privilèges sudo d&#x27;un utilisateur Linux ?</p>
+<p>5. Comment identifier les processus en cours d&#x27;exécution et leurs PID sous Linux ?</p>
+<p>6. Comment rechercher des fichiers appartenant à root avec le bit SUID activé ?</p>
+<p>7. Qu&#x27;est-ce qu&#x27;une tâche Cron ? Comment peut-elle être exploitée lors d&#x27;une élévation de privilèges ?</p>
+<p>8. Quelle est la différence entre un shell interactif, un Reverse Shell et un Bind Shell ?</p>
+<p>9. Expliquer le fonctionnement de la commande Linux <code>find</code> et donner un exemple de recherche récursive.</p>
+<p>10. Quels fichiers Linux contiennent les informations relatives aux utilisateurs et aux mots de passe ?</p>
+<p>11. Quelle est la différence entre SAM, SYSTEM et SECURITY sous Windows ?</p>
+<p>12. Qu&#x27;est-ce que LSASS et quel est son rôle dans l&#x27;authentification Windows ?</p>
+<p>13. Que sont les LSA Secrets sous Windows ? Quelles informations peuvent-ils contenir ?</p>
+<p>14. Quelle commande PowerShell permet de lister les processus, les services et les utilisateurs locaux ?</p>
+<p>15. Comment identifier une mauvaise configuration Windows pouvant conduire à une élévation de privilèges ?</p>
+<h3>Section 4 – Active Directory et attaques internes</h3>
+<p>1. Définir Active Directory et expliquer le rôle d&#x27;un Domain Controller.</p>
+<p>2. Quelle est la différence entre un domaine, une forêt et une OU (Organizational Unit) ?</p>
+<p>3. Expliquer le fonctionnement du protocole Kerberos dans un environnement Active Directory.</p>
+<p>4. Quelle est la différence entre Kerberos et NTLM ?</p>
+<p>5. Expliquer le fonctionnement des attaques Kerberoasting et AS-REP Roasting.</p>
+<p>6. Qu&#x27;est-ce qu&#x27;une attaque Pass-the-Hash ? Quel est son principe ?</p>
+<p>7. Expliquer le principe d&#x27;une attaque Pass-the-Ticket.</p>
+<p>8. Qu&#x27;est-ce qu&#x27;un Golden Ticket ? Quelles sont les conditions nécessaires à sa création ?</p>
+<p>9. Quelle est la différence entre un compte utilisateur standard et un compte administrateur du domaine ?</p>
+<p>10. À quoi sert l&#x27;outil BloodHound ? Quelles informations permet-il de visualiser ?</p>
+<p>11. Qu&#x27;est-ce qu&#x27;une ACL dans Active Directory ? Comment une mauvaise configuration peut-elle être exploitée ?</p>
+<p>12. Expliquer le fonctionnement du protocole LDAP et son rôle dans Active Directory.</p>
+<p>13. Qu&#x27;est-ce qu&#x27;une attaque DCSync ? Quels privilèges sont nécessaires pour la réaliser ?</p>
+<p>14. Citer trois techniques classiques de mouvement latéral (Lateral Movement) dans un environnement Windows.</p>
+<p>15. Qu&#x27;est-ce que l&#x27;outil Mimikatz ? Citer trois fonctionnalités utilisées lors d&#x27;une mission Red Team.</p>
+<h3>Section 5 – Web Pentesting, exploitation et Pwning</h3>
+<p>1. Quelle est la différence entre une vulnérabilité XSS Reflected, Stored et DOM-Based ?</p>
+<p>2. Expliquer le fonctionnement d&#x27;une attaque SQL Injection. Quelle est la différence entre les injections Error-Based, Union-Based et Blind ?</p>
+<p>3. Qu&#x27;est-ce qu&#x27;une vulnérabilité IDOR ? Donner un exemple concret.</p>
+<p>4. Expliquer le fonctionnement d&#x27;une attaque CSRF et les mécanismes permettant de la prévenir.</p>
+<p>5. Quelle est la différence entre une authentification et une gestion de session ? Comment peut-on attaquer une session web ?</p>
+<p>6. Qu&#x27;est-ce qu&#x27;une vulnérabilité SSRF ? Donner un scénario d&#x27;exploitation.</p>
+<p>7. Expliquer le principe d&#x27;une vulnérabilité LFI et RFI. Quelle est la différence entre les deux ?</p>
+<p>8. Qu&#x27;est-ce qu&#x27;une Directory Traversal ? Donner un exemple de chemin malveillant.</p>
+<p>9. Qu&#x27;est-ce qu&#x27;une vulnérabilité File Upload ? Quelles vérifications peut-on contourner dans un laboratoire de pentest ?</p>
+<p>10. Expliquer le fonctionnement d&#x27;une attaque XXE et les risques associés.</p>
+<p>11. À quoi sert Burp Suite ? Expliquer le rôle de Proxy, Repeater, Intruder et Scanner.</p>
+<p>12. Quelle est la différence entre Gobuster, Dirsearch et FFUF ?</p>
+<p>13. Qu&#x27;est-ce que le fuzzing ? Comment utiliser FFUF pour découvrir des répertoires cachés ?</p>
+<p>14. Expliquer le fonctionnement d&#x27;un buffer overflow et les conséquences possibles sur un programme.</p>
+<p>15. Qu&#x27;est-ce que l&#x27;exploitation d&#x27;une vulnérabilité RCE (Remote Code Execution) ? Donner un exemple de scénario.</p>
+<h3>Section 6 – Reverse Engineering, exploitation avancée et reporting</h3>
+<p>1. Qu&#x27;est-ce que le Reverse Engineering ? Quels sont ses objectifs dans le domaine de la cybersécurité ?</p>
+<p>2. Quelle est la différence entre un fichier ELF et un fichier PE ?</p>
+<p>3. À quoi servent les outils Ghidra, IDA Free et GDB ?</p>
+<p>4. Quelle est la différence entre l&#x27;analyse statique et l&#x27;analyse dynamique d&#x27;un binaire ?</p>
+<p>5. Qu&#x27;est-ce qu&#x27;un shellcode ? Quel est son rôle dans l&#x27;exploitation d&#x27;une vulnérabilité ?</p>
+<p>6. Quelle est la différence entre Stack et Heap en mémoire ?</p>
+<p>7. Qu&#x27;est-ce que l&#x27;ASLR ? Comment cette protection rend-elle l&#x27;exploitation d&#x27;un buffer overflow plus difficile ?</p>
+<p>8. Expliquer le rôle de NX/DEP et de Stack Canary dans la protection contre les buffer overflows.</p>
+<p>9. Qu&#x27;est-ce que la technique ROP (Return-Oriented Programming) ?</p>
+<p>10. Quelle est la différence entre un exécutable statiquement lié et un exécutable dynamiquement lié ?</p>
+<p>11. À quoi sert la commande <code>strace</code> sous Linux dans l&#x27;analyse d&#x27;un programme suspect ?</p>
+<p>12. Qu&#x27;est-ce qu&#x27;un malware Dropper et quelle est sa différence avec un Downloader ?</p>
+<p>13. Quelles sont les étapes nécessaires pour documenter et reproduire une vulnérabilité découverte pendant un pentest ?</p>
+<p>14. Proposer une structure complète d&#x27;un rapport de pentest professionnel.</p>
+<p>15. Lors d&#x27;une mission de pentest, tu découvres une vulnérabilité critique permettant d&#x27;obtenir un accès administrateur au serveur client. Quelles sont les actions à effectuer avant de poursuivre l&#x27;exploitation ?</p>
+<p><strong>Fin du questionnaire – 90 questions.</strong></p>
+<p><em>Conseil : privilégier les réponses techniques précises, les exemples concrets, les commandes pertinentes et les mécanismes de fonctionnement plutôt que les simples définitions.</em></p>
+  </article>
+  <nav class="pager" aria-label="More writeups"><a class="prev" href="htb-reactor.html">← HTB Reactor</a><a class="next" href="interview-prep-questionnaire-1-answers.html">Interview prep: questionnaire #1, answers →</a></nav>
+</main>
+<footer><div class="wrap"><p>Abdellah El Yazidi, aka MOKIR. For education and legal testing only.</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code review challenge: JWT shopping app | MOKIR</title>
+<meta name="description" content="Source code of a PHP shopping app on SVCAPP4, reviewed for JWT, authentication and injection flaws.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/mokir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0f14;--panel:#101620;--line:#1f2b3a;--text:#d5dde8;--dim:#7d8da1;--amber:#ffb454;--red:#ff5f6d;--cyan:#5ccfe6;--violet:#c792ea;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono);max-width:60rem}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--text)}
+.post-head{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.crumb{font:400 .82rem var(--mono);color:var(--dim);margin:0 0 1rem}
+.crumb a{color:var(--dim)}
+h1,h2,h3,h4,h5{font-family:var(--mono);line-height:1.25}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .8rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--amber)}
+h3{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--amber)}
+h4,h5{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--text)}
+.lede{color:var(--dim);margin:0 0 1rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:600 .78rem var(--mono);color:var(--dim)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}
+.tags span{font-weight:400;margin-right:.6rem}
+article p{margin:.35rem 0}
+article ul{margin:.4rem 0 .8rem;padding-left:1.3rem}
+article li{margin:.15rem 0}
+article li::marker{color:var(--amber)}
+article code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.05rem .3rem}
+article pre{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:.8rem 1rem;overflow-x:auto;margin:.8rem 0}
+article pre code{background:none;border:0;padding:0;font-size:.85rem;line-height:1.55;white-space:pre}
+figure{margin:1rem 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000}
+hr{border:0;border-top:1px dashed var(--line);margin:2rem 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:50%}
+th,td{border:1px solid var(--line);padding:.4rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--mono);color:var(--amber);font-weight:600}
+.related{border:1px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.95rem}
+.related b{font:600 .85rem var(--mono);color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;font:600 .85rem var(--mono)}
+.pager a{text-decoration:none;max-width:48%}
+.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+@media (max-width:40rem){.nav .wrap{gap:1rem;font-size:.8rem}.post-head{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">~/elyazidi</a>
+  <a href="../index.html#writeups">Writeups</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#contact">Contact</a>
+</div></header>
+<main class="wrap">
+  <div class="post-head">
+    <p class="crumb"><a href="../index.html#writeups">writeups</a></p>
+    <h1>Code review challenge: JWT shopping app</h1>
+    <p class="lede">Source code of a PHP shopping app on SVCAPP4, reviewed for JWT, authentication and injection flaws.</p>
+    <div class="meta"><time datetime="2026-11-10">2026-11-10</time><span class="pill">CTF</span><span class="pill medium">medium</span><span class="tags"><span>#web</span><span>#jwt</span><span>#source-code-review</span><span>#command-injection</span></span></div>
+  </div>
+  <nav class="related" aria-label="Follow-up notes"><b>Follow-up notes</b><ul><li><a href="code-review-jwt-shopping-app-exploits.html">JWT shopping app: vulnerability chain</a></li><li><a href="code-review-jwt-shopping-app-more.html">JWT shopping app: more vulnerabilities</a></li><li><a href="code-review-jwt-shopping-app-report.html">JWT shopping app: pentest report</a></li></ul></nav>
+  <article>
+<p>bob@SVCAPP4:/var/www/html/Shopping$ ls</p>
+<p>admin.php  css  decode_jwt.php  index.php  login.php  profile.php  todo.txt</p>
+<p>bob@SVCAPP4:/var/www/html/Shopping$ cat index.php </p>
+<p>&lt;?php</p>
+<p>ini_set(&#x27;display_startup_errors&#x27;, 1);</p>
+<p>ini_set(&#x27;display_errors&#x27;, 1);</p>
+<p>error_reporting(-1);</p>
+<p>// Include the JWT decode and verification function from decode_jwt.php</p>
+<p>include_once &#x27;decode_jwt.php&#x27;;</p>
+<p>// Check if the JWT is provided in a cookie or a GET/POST request</p>
+<p>$jwt = $_COOKIE[&#x27;jwt&#x27;] ?? &#x27;&#x27;;</p>
+<p>// If no JWT is found, redirect to the login page</p>
+<p>if (empty($jwt)) {</p>
+<p>    header(&quot;Location: login.php&quot;);</p>
+<p>    exit;</p>
+<p>}</p>
+<p>$DecodedJWT = decodeJWT($jwt);</p>
+<p>if (!$DecodedJWT[&quot;valid&quot;] || get_object_vars($DecodedJWT[&#x27;payload&#x27;])[&#x27;auth&#x27;] == &quot;false&quot;) {</p>
+<p>    // Display an error message and redirect after 3 seconds</p>
+<p>    echo &#x27;</p>
+<p>    &lt;!DOCTYPE html&gt;</p>
+<p>    &lt;html lang=&quot;en&quot;&gt;</p>
+<p>    &lt;head&gt;</p>
+<p>        &lt;meta charset=&quot;UTF-8&quot;&gt;</p>
+<p>        &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</p>
+<p>        &lt;title&gt;Login Failed&lt;/title&gt;</p>
+<p>        &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;</p>
+<p>        &lt;script&gt;</p>
+<p>            // Automatically redirect to login.php after 3 seconds</p>
+<p>            setTimeout(function() {</p>
+<p>                window.location.href = &quot;login.php&quot;;</p>
+<p>            }, 3000);</p>
+<p>        &lt;/script&gt;</p>
+<p>    &lt;/head&gt;</p>
+<p>    &lt;body&gt;</p>
+<p>        &lt;div class=&quot;container&quot;&gt;</p>
+<p>            &lt;h1&gt;Login Failed&lt;/h1&gt;</p>
+<p>            &lt;p&gt;Invalid or expired session. You will be redirected to the login page in 3 seconds...&lt;/p&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>    &lt;/body&gt;</p>
+<p>    &lt;/html&gt;&#x27;;</p>
+<p>    exit;</p>
+<p>}</p>
+<p>?&gt;</p>
+<p>&lt;!DOCTYPE html&gt;</p>
+<p>&lt;html lang=&quot;en&quot;&gt;</p>
+<p>&lt;head&gt;</p>
+<p>    &lt;meta charset=&quot;UTF-8&quot;&gt;</p>
+<p>    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</p>
+<p>    &lt;title&gt;Shopping Platform - Home&lt;/title&gt;</p>
+<p>    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;</p>
+<p>&lt;/head&gt;</p>
+<p>&lt;body&gt;</p>
+<p>    &lt;!-- Navigation Menu --&gt;</p>
+<p>    &lt;header&gt;</p>
+<p>        &lt;nav&gt;</p>
+<p>            &lt;ul class=&quot;menu&quot;&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;index.php&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;profile.php?id=1&quot;&gt;Profile&lt;/a&gt;&lt;/li&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;admin.php&quot;&gt;Admin Panel&lt;/a&gt;&lt;/li&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;logout.php&quot;&gt;Logout&lt;/a&gt;&lt;/li&gt;</p>
+<p>            &lt;/ul&gt;</p>
+<p>        &lt;/nav&gt;</p>
+<p>    &lt;/header&gt;</p>
+<p>    &lt;!-- Hero Section --&gt;</p>
+<p>    &lt;section class=&quot;hero&quot;&gt;</p>
+<p>        &lt;div class=&quot;container&quot;&gt;</p>
+<p>        &lt;h1&gt;Welcome &lt;?php echo get_object_vars($DecodedJWT[&#x27;payload&#x27;])[&#x27;username&#x27;]; ?&gt; to Our Shopping Platform&lt;/h1&gt;</p>
+<p>        &lt;h1&gt;{FLAG}&lt;/h1&gt;</p>
+<p>            &lt;p&gt;Browse the latest products, manage your profile, and enjoy a seamless shopping experience!&lt;/p&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>    &lt;/section&gt;</p>
+<p>    &lt;!-- Main Content --&gt;</p>
+<p>    &lt;section class=&quot;main-content&quot;&gt;</p>
+<p>        &lt;div class=&quot;container&quot;&gt;</p>
+<p>            &lt;h2&gt;Our Products&lt;/h2&gt;</p>
+<p>            &lt;p&gt;Explore our wide range of products tailored to meet your needs.&lt;/p&gt;</p>
+<p>            &lt;div class=&quot;product-list&quot;&gt;</p>
+<p>                &lt;!-- Example of product cards (you can add more) --&gt;</p>
+<p>                &lt;div class=&quot;product-card&quot;&gt;</p>
+<p>                    &lt;img src=&quot;images/product1.jpg&quot; alt=&quot;Product 1&quot;&gt;</p>
+<p>                    &lt;h3&gt;Product Name 1&lt;/h3&gt;</p>
+<p>                    &lt;p&gt;$19.99&lt;/p&gt;</p>
+<p>                    &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Buy Now&lt;/a&gt;</p>
+<p>                &lt;/div&gt;</p>
+<p>                &lt;div class=&quot;product-card&quot;&gt;</p>
+<p>                    &lt;img src=&quot;images/product2.jpg&quot; alt=&quot;Product 2&quot;&gt;</p>
+<p>                    &lt;h3&gt;Product Name 2&lt;/h3&gt;</p>
+<p>                    &lt;p&gt;$29.99&lt;/p&gt;</p>
+<p>                    &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Buy Now&lt;/a&gt;</p>
+<p>                &lt;/div&gt;</p>
+<p>                &lt;div class=&quot;product-card&quot;&gt;</p>
+<p>                    &lt;img src=&quot;images/product3.jpg&quot; alt=&quot;Product 3&quot;&gt;</p>
+<p>                    &lt;h3&gt;Product Name 3&lt;/h3&gt;</p>
+<p>                    &lt;p&gt;$39.99&lt;/p&gt;</p>
+<p>                    &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;Buy Now&lt;/a&gt;</p>
+<p>                &lt;/div&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>    &lt;/section&gt;</p>
+<p>    &lt;!-- Footer --&gt;</p>
+<p>    &lt;footer&gt;</p>
+<p>        &lt;div class=&quot;container&quot;&gt;</p>
+<p>            &lt;p&gt;&amp;copy; 2024 Shopping Platform - All Rights Reserved.&lt;/p&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>    &lt;/footer&gt;</p>
+<p>&lt;/body&gt;</p>
+<p>&lt;/html&gt;</p>
+<p>bob@SVCAPP4:/var/www/html/Shopping$ cat admin.php </p>
+<p>&lt;?php</p>
+<p>ini_set(&#x27;display_startup_errors&#x27;, 1);</p>
+<p>ini_set(&#x27;display_errors&#x27;, 1);</p>
+<p>error_reporting(-1);</p>
+<p>// Include the JWT decode and verification function from decode_jwt.php</p>
+<p>include_once &#x27;decode_jwt.php&#x27;;</p>
+<p>// Check if the JWT is provided in a cookie or a GET/POST request</p>
+<p>$jwt = $_COOKIE[&#x27;jwt&#x27;] ?? &#x27;&#x27;;</p>
+<p>// If no JWT is found, redirect to the login page</p>
+<p>if (empty($jwt)) {</p>
+<p>    header(&quot;Location: login.php&quot;);</p>
+<p>    exit;</p>
+<p>}</p>
+<p>$DecodedJWT = decodeJWT($jwt);</p>
+<p>if (!$DecodedJWT[&quot;valid&quot;] || get_object_vars($DecodedJWT[&#x27;payload&#x27;])[&#x27;auth&#x27;] == &quot;false&quot;) {</p>
+<p>    // Display an error message and redirect after 3 seconds</p>
+<p>    echo &#x27;</p>
+<p>    &lt;!DOCTYPE html&gt;</p>
+<p>    &lt;html lang=&quot;en&quot;&gt;</p>
+<p>    &lt;head&gt;</p>
+<p>        &lt;meta charset=&quot;UTF-8&quot;&gt;</p>
+<p>        &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</p>
+<p>        &lt;title&gt;Login Failed&lt;/title&gt;</p>
+<p>        &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;</p>
+<p>        &lt;script&gt;</p>
+<p>            // Automatically redirect to login.php after 3 seconds</p>
+<p>            setTimeout(function() {</p>
+<p>                window.location.href = &quot;login.php&quot;;</p>
+<p>            }, 3000);</p>
+<p>        &lt;/script&gt;</p>
+<p>    &lt;/head&gt;</p>
+<p>    &lt;body&gt;</p>
+<p>        &lt;div class=&quot;container&quot;&gt;</p>
+<p>            &lt;h1&gt;Login Failed&lt;/h1&gt;</p>
+<p>            &lt;p&gt;Invalid or expired session. You will be redirected to the login page in 3 seconds...&lt;/p&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>    &lt;/body&gt;</p>
+<p>    &lt;/html&gt;&#x27;;</p>
+<p>    exit;</p>
+<p>}</p>
+<p>// Check if the user is David (admin)</p>
+<p>if (get_object_vars($DecodedJWT[&#x27;payload&#x27;])[&#x27;username&#x27;] !== &#x27;David&#x27;) {</p>
+<p>    echo &#x27;&lt;h1&gt;Access Denied&lt;/h1&gt;&#x27;;</p>
+<p>    exit;</p>
+<p>}</p>
+<p>// Handle ping scan functionality</p>
+<p>$pingResult = &#x27;&#x27;;</p>
+<p>$exec = 1;</p>
+<p>if ($_SERVER[&#x27;REQUEST_METHOD&#x27;] === &#x27;POST&#x27; &amp;&amp; !empty($_POST[&#x27;ip&#x27;])) {</p>
+<p>        $ipAddress = trim($_POST[&#x27;ip&#x27;]); // Get the IP address from user inputa</p>
+<p>        $blacklist = array(&quot; &quot;, &quot;|&quot;, &quot;@&quot;, &quot;%&quot;, &quot;^&quot;);</p>
+<p>        foreach ($blacklist as $blacklistedChar) {</p>
+<p>                if (strpos($ipAddress, $blacklistedChar) !== false) {</p>
+<p>                        $pingResult = &quot;Why would you need to use the character &#x27;{$blacklistedChar}&#x27; you dirty hacker&quot;;</p>
+<p>                        $exec = 0;</p>
+<p>                }</p>
+<p>        }</p>
+<p>        $input = str_replace($blacklist, &quot;&quot;,$ipAddress);</p>
+<p>        $blacklist2 = array(&quot;ls&quot;, &quot;less&quot;, &quot;tail&quot;, &quot;more&quot;, &quot;whoami&quot;, &quot;id&quot;, &quot;pwd&quot;, &quot;uname&quot;, &quot;cat&quot;);</p>
+<p>        foreach ($blacklist2 as $blacklistedChar) {</p>
+<p>                if (strpos($input, $blacklistedChar) !== false) {</p>
+<p>                        $pingResult = &quot;Why would you need to use the character &#x27;{$blacklistedChar}&#x27; you dirty hacker&quot;;</p>
+<p>                        $exec = 0;</p>
+<p>                }</p>
+<p>        }</p>
+<p>        $input2 = str_replace($blacklist2, &quot;&quot;,$input);</p>
+<p>        if ($exec == 1) {</p>
+<p>                $pingResult = shell_exec(&quot;ping -c 1 &quot; . $input2);</p>
+<p>        }</p>
+<p>}</p>
+<p>?&gt;</p>
+<p>&lt;!DOCTYPE html&gt;</p>
+<p>&lt;html lang=&quot;en&quot;&gt;</p>
+<p>&lt;head&gt;</p>
+<p>    &lt;meta charset=&quot;UTF-8&quot;&gt;</p>
+<p>    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</p>
+<p>    &lt;title&gt;Admin Panel&lt;/title&gt;</p>
+<p>    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;</p>
+<p>&lt;/head&gt;</p>
+<p>&lt;body&gt;</p>
+<p>    &lt;!-- Navigation Menu --&gt;</p>
+<p>    &lt;header&gt;</p>
+<p>        &lt;nav&gt;</p>
+<p>            &lt;ul class=&quot;menu&quot;&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;index.php&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;profile.php?id=1&quot;&gt;Profile&lt;/a&gt;&lt;/li&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;admin.php&quot;&gt;Admin Panel&lt;/a&gt;&lt;/li&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;logout.php&quot;&gt;Logout&lt;/a&gt;&lt;/li&gt;</p>
+<p>            &lt;/ul&gt;</p>
+<p>        &lt;/nav&gt;</p>
+<p>    &lt;/header&gt;</p>
+<p>    &lt;!-- Hero Section --&gt;</p>
+<p>    &lt;section class=&quot;hero&quot;&gt;</p>
+<p>        &lt;div class=&quot;container&quot;&gt;</p>
+<p>            &lt;h1&gt;Admin Panel&lt;/h1&gt;</p>
+<p>                &lt;h1&gt;{FLAG}&lt;/h1&gt;</p>
+<p>            &lt;p&gt;Welcome, &lt;?php echo get_object_vars($DecodedJWT[&#x27;payload&#x27;])[&#x27;username&#x27;]; ?&gt;!&lt;/p&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>    &lt;/section&gt;</p>
+<p>    &lt;!-- Ping Section --&gt;</p>
+<p>    &lt;section class=&quot;ping-section&quot;&gt;</p>
+<p>        &lt;div class=&quot;container&quot;&gt;</p>
+<p>            &lt;h2&gt;Ping Scan&lt;/h2&gt;</p>
+<p>            &lt;form action=&quot;admin.php&quot; method=&quot;POST&quot;&gt;</p>
+<p>                &lt;div class=&quot;form-group&quot;&gt;</p>
+<p>                    &lt;label for=&quot;ip&quot;&gt;Enter IP Address or Hostname:&lt;/label&gt;</p>
+<p>                    &lt;input type=&quot;text&quot; id=&quot;ip&quot; name=&quot;ip&quot; required placeholder=&quot;e.g., 192.168.1.1 or example.com&quot;&gt;</p>
+<p>                &lt;/div&gt;</p>
+<p>                &lt;button type=&quot;submit&quot; class=&quot;ping-button&quot;&gt;Ping&lt;/button&gt;</p>
+<p>            &lt;/form&gt;</p>
+<p>            &lt;!-- Display Ping Results --&gt;</p>
+<p>            &lt;?php if ($pingResult): ?&gt;</p>
+<p>                &lt;div class=&quot;ping-results&quot;&gt;</p>
+<p>                    &lt;h3&gt;Ping Results:&lt;/h3&gt;</p>
+<p>                    &lt;pre&gt;&lt;?php echo htmlspecialchars($pingResult); ?&gt;&lt;/pre&gt;</p>
+<p>                &lt;/div&gt;</p>
+<p>            &lt;?php endif; ?&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>    &lt;/section&gt;</p>
+<p>    &lt;!-- Footer --&gt;</p>
+<p>    &lt;footer&gt;</p>
+<p>        &lt;div class=&quot;container&quot;&gt;</p>
+<p>            &lt;p&gt;&amp;copy; 2024 Shopping Platform - All Rights Reserved.&lt;/p&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>    &lt;/footer&gt;</p>
+<p>&lt;/body&gt;</p>
+<p>&lt;/html&gt;</p>
+<p>bob@SVCAPP4:/var/www/html/Shopping$ cat profile.php </p>
+<p>&lt;?php</p>
+<p>ini_set(&#x27;display_startup_errors&#x27;, 1);</p>
+<p>ini_set(&#x27;display_errors&#x27;, 1);</p>
+<p>error_reporting(-1);</p>
+<p>// Include the JWT decode and verification function from decode_jwt.php</p>
+<p>include_once &#x27;decode_jwt.php&#x27;;</p>
+<p>// Check if the JWT is provided in a cookie or a GET/POST request</p>
+<p>$jwt = $_COOKIE[&#x27;jwt&#x27;] ?? &#x27;&#x27;;</p>
+<p>// If no JWT is found, redirect to the login page</p>
+<p>if (empty($jwt)) {</p>
+<p>    header(&quot;Location: login.php&quot;);</p>
+<p>    exit;</p>
+<p>}</p>
+<p>$DecodedJWT = decodeJWT($jwt);</p>
+<p>if (!$DecodedJWT[&quot;valid&quot;] || get_object_vars($DecodedJWT[&#x27;payload&#x27;])[&#x27;auth&#x27;] == &quot;false&quot;) {</p>
+<p>    // Display an error message and redirect after 3 seconds</p>
+<p>    echo &#x27;</p>
+<p>    &lt;!DOCTYPE html&gt;</p>
+<p>    &lt;html lang=&quot;en&quot;&gt;</p>
+<p>    &lt;head&gt;</p>
+<p>        &lt;meta charset=&quot;UTF-8&quot;&gt;</p>
+<p>        &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</p>
+<p>        &lt;title&gt;Login Failed&lt;/title&gt;</p>
+<p>        &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;</p>
+<p>        &lt;script&gt;</p>
+<p>            // Automatically redirect to login.php after 3 seconds</p>
+<p>            setTimeout(function() {</p>
+<p>                window.location.href = &quot;login.php&quot;;</p>
+<p>            }, 3000);</p>
+<p>        &lt;/script&gt;</p>
+<p>    &lt;/head&gt;</p>
+<p>    &lt;body&gt;</p>
+<p>        &lt;div class=&quot;container&quot;&gt;</p>
+<p>            &lt;h1&gt;Login Failed&lt;/h1&gt;</p>
+<p>            &lt;p&gt;Invalid or expired session. You will be redirected to the login page in 3 seconds...&lt;/p&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>    &lt;/body&gt;</p>
+<p>    &lt;/html&gt;&#x27;;</p>
+<p>    exit;</p>
+<p>}</p>
+<p>// Retrieve the profile ID from the URL (for example, /profile/{id})</p>
+<p>$profileId = $_GET[&#x27;id&#x27;] ?? null;</p>
+<p>// Dummy data for profiles (in a real app, you would fetch this from a database)</p>
+<p>$profiles = [</p>
+<p>    9 =&gt; [</p>
+<p>        &#x27;firstName&#x27; =&gt; &#x27;David&#x27;,</p>
+<p>        &#x27;lastName&#x27; =&gt; &#x27;Smith&#x27;,</p>
+<p>        &#x27;role&#x27; =&gt; &#x27;Administrator&#x27;,</p>
+<p>        &#x27;email&#x27; =&gt; &#x27;david@company.com&#x27;,</p>
+<p>        &#x27;profilePicture&#x27; =&gt; &#x27;images/david.jpg&#x27;,</p>
+<p>        &#x27;bio&#x27; =&gt; &#x27;David is the system administrator with over 10 years of experience in cybersecurity and IT management.&#x27;</p>
+<p>    ],</p>
+<p>    1 =&gt; [</p>
+<p>        &#x27;firstName&#x27; =&gt; &#x27;John&#x27;,</p>
+<p>        &#x27;lastName&#x27; =&gt; &#x27;Doe&#x27;,</p>
+<p>        &#x27;role&#x27; =&gt; &#x27;Product Manager&#x27;,</p>
+<p>        &#x27;email&#x27; =&gt; &#x27;john.doe@company.com&#x27;,</p>
+<p>        &#x27;profilePicture&#x27; =&gt; &#x27;images/john.jpg&#x27;,</p>
+<p>        &#x27;bio&#x27; =&gt; &#x27;John leads product development initiatives to drive user engagement and satisfaction.&#x27;</p>
+<p>    ],</p>
+<p>    3 =&gt; [</p>
+<p>        &#x27;firstName&#x27; =&gt; &#x27;Emily&#x27;,</p>
+<p>        &#x27;lastName&#x27; =&gt; &#x27;Clark&#x27;,</p>
+<p>        &#x27;role&#x27; =&gt; &#x27;UX Designer&#x27;,</p>
+<p>        &#x27;email&#x27; =&gt; &#x27;emily.clark@company.com&#x27;,</p>
+<p>        &#x27;profilePicture&#x27; =&gt; &#x27;images/emily.jpg&#x27;,</p>
+<p>        &#x27;bio&#x27; =&gt; &#x27;Emily designs user-friendly interfaces and improves the overall user experience.&#x27;</p>
+<p>    ],</p>
+<p>    4 =&gt; [</p>
+<p>        &#x27;firstName&#x27; =&gt; &#x27;Michael&#x27;,</p>
+<p>        &#x27;lastName&#x27; =&gt; &#x27;Brown&#x27;,</p>
+<p>        &#x27;role&#x27; =&gt; &#x27;Marketing Specialist&#x27;,</p>
+<p>        &#x27;email&#x27; =&gt; &#x27;michael.brown@company.com&#x27;,</p>
+<p>        &#x27;profilePicture&#x27; =&gt; &#x27;images/michael.jpg&#x27;,</p>
+<p>        &#x27;bio&#x27; =&gt; &#x27;Michael develops marketing strategies to promote brand awareness and increase sales.&#x27;</p>
+<p>    ],</p>
+<p>    5 =&gt; [</p>
+<p>        &#x27;firstName&#x27; =&gt; &#x27;Jessica&#x27;,</p>
+<p>        &#x27;lastName&#x27; =&gt; &#x27;White&#x27;,</p>
+<p>        &#x27;role&#x27; =&gt; &#x27;Data Analyst&#x27;,</p>
+<p>        &#x27;email&#x27; =&gt; &#x27;jessica.white@company.com&#x27;,</p>
+<p>        &#x27;profilePicture&#x27; =&gt; &#x27;images/jessica.jpg&#x27;,</p>
+<p>        &#x27;bio&#x27; =&gt; &#x27;Jessica analyzes data to help drive business decisions and improve performance.&#x27;</p>
+<p>    ],</p>
+<p>    6 =&gt; [</p>
+<p>        &#x27;firstName&#x27; =&gt; &#x27;Daniel&#x27;,</p>
+<p>        &#x27;lastName&#x27; =&gt; &#x27;Martinez&#x27;,</p>
+<p>        &#x27;role&#x27; =&gt; &#x27;DevOps Engineer&#x27;,</p>
+<p>        &#x27;email&#x27; =&gt; &#x27;daniel.martinez@company.com&#x27;,</p>
+<p>        &#x27;profilePicture&#x27; =&gt; &#x27;images/daniel.jpg&#x27;,</p>
+<p>        &#x27;bio&#x27; =&gt; &#x27;Daniel manages the infrastructure and deployment processes for applications.&#x27;</p>
+<p>    ],</p>
+<p>    7 =&gt; [</p>
+<p>        &#x27;firstName&#x27; =&gt; &#x27;Samantha&#x27;,</p>
+<p>        &#x27;lastName&#x27; =&gt; &#x27;Davis&#x27;,</p>
+<p>        &#x27;role&#x27; =&gt; &#x27;System Analyst&#x27;,</p>
+<p>        &#x27;email&#x27; =&gt; &#x27;samantha.davis@company.com&#x27;,</p>
+<p>        &#x27;profilePicture&#x27; =&gt; &#x27;images/samantha.jpg&#x27;,</p>
+<p>        &#x27;bio&#x27; =&gt; &#x27;Samantha analyzes and improves IT systems to enhance business operations.&#x27;</p>
+<p>    ],</p>
+<p>    8 =&gt; [</p>
+<p>        &#x27;firstName&#x27; =&gt; &#x27;Robert&#x27;,</p>
+<p>        &#x27;lastName&#x27; =&gt; &#x27;Garcia&#x27;,</p>
+<p>        &#x27;role&#x27; =&gt; &#x27;Network Engineer&#x27;,</p>
+<p>        &#x27;email&#x27; =&gt; &#x27;robert.garcia@company.com&#x27;,</p>
+<p>        &#x27;profilePicture&#x27; =&gt; &#x27;images/robert.jpg&#x27;,</p>
+<p>        &#x27;bio&#x27; =&gt; &#x27;Robert designs and implements network solutions to ensure efficient communication.&#x27;</p>
+<p>    ],</p>
+<p>];</p>
+<p>// Get the user profile based on the profile ID</p>
+<p>$profile = $profiles[$profileId] ?? null;</p>
+<p>?&gt;</p>
+<p>&lt;!DOCTYPE html&gt;</p>
+<p>&lt;html lang=&quot;en&quot;&gt;</p>
+<p>&lt;head&gt;</p>
+<p>    &lt;meta charset=&quot;UTF-8&quot;&gt;</p>
+<p>    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</p>
+<p>    &lt;title&gt;&lt;?php echo $profile ? &quot;Profile - {$profile[&#x27;firstName&#x27;]} {$profile[&#x27;lastName&#x27;]}&quot; : &#x27;Profile Not Found&#x27;; ?&gt;&lt;/title&gt;</p>
+<p>    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;</p>
+<p>&lt;/head&gt;</p>
+<p>&lt;body&gt;</p>
+<p>    &lt;!-- Navigation Menu --&gt;</p>
+<p>    &lt;header&gt;</p>
+<p>        &lt;nav&gt;</p>
+<p>            &lt;ul class=&quot;menu&quot;&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;index.php&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;profile.php?id=&lt;?php echo $profileId; ?&gt;&quot;&gt;Profile&lt;/a&gt;&lt;/li&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;admin.php&quot;&gt;Admin Panel&lt;/a&gt;&lt;/li&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;logout.php&quot;&gt;Logout&lt;/a&gt;&lt;/li&gt;</p>
+<p>            &lt;/ul&gt;</p>
+<p>        &lt;/nav&gt;</p>
+<p>    &lt;/header&gt;</p>
+<p>    &lt;!-- Hero Section --&gt;</p>
+<p>    &lt;section class=&quot;hero&quot;&gt;</p>
+<p>        &lt;div class=&quot;container&quot;&gt;</p>
+<p>            &lt;?php if ($profile): ?&gt;</p>
+<p>                &lt;h1&gt;Profile of &lt;?php echo &quot;{$profile[&#x27;firstName&#x27;]} {$profile[&#x27;lastName&#x27;]}&quot;; ?&gt;&lt;/h1&gt;</p>
+<p>                &lt;p&gt;Welcome to the profile page of &lt;?php echo $profile[&#x27;firstName&#x27;]; ?&gt;.&lt;/p&gt;</p>
+<p>            &lt;?php else: ?&gt;</p>
+<p>                &lt;h1&gt;Profile Not Found&lt;/h1&gt;</p>
+<p>                &lt;p&gt;We couldn&#x27;t find the profile you&#x27;re looking for. Please check the URL or return to the homepage.&lt;/p&gt;</p>
+<p>            &lt;?php endif; ?&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>    &lt;/section&gt;</p>
+<p>    &lt;!-- Profile Content --&gt;</p>
+<p>    &lt;?php if ($profile): ?&gt;</p>
+<p>        &lt;section class=&quot;profile-content&quot;&gt;</p>
+<p>            &lt;div class=&quot;container&quot;&gt;</p>
+<p>                &lt;div class=&quot;profile-card&quot;&gt;</p>
+<p>                    &lt;img src=&quot;&lt;?php echo $profile[&#x27;profilePicture&#x27;]; ?&gt;&quot; alt=&quot;&lt;?php echo $profile[&#x27;firstName&#x27;]; ?&gt;&#x27;s picture&quot; class=&quot;profile-pic&quot;&gt;</p>
+<p>                    &lt;h2&gt;&lt;?php echo &quot;{$profile[&#x27;firstName&#x27;]} {$profile[&#x27;lastName&#x27;]}&quot;; ?&gt;&lt;/h2&gt;</p>
+<p>                    &lt;p&gt;&lt;strong&gt;Role:&lt;/strong&gt; &lt;?php echo $profile[&#x27;role&#x27;]; ?&gt;&lt;/p&gt;</p>
+<p>                    &lt;p&gt;&lt;strong&gt;Email:&lt;/strong&gt; &lt;?php echo $profile[&#x27;email&#x27;]; ?&gt;&lt;/p&gt;</p>
+<p>                    &lt;p&gt;&lt;?php echo $profile[&#x27;bio&#x27;]; ?&gt;&lt;/p&gt;</p>
+<p>                &lt;/div&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>        &lt;/section&gt;</p>
+<p>    &lt;?php else: ?&gt;</p>
+<p>        &lt;section class=&quot;profile-content&quot;&gt;</p>
+<p>            &lt;div class=&quot;container&quot;&gt;</p>
+<p>                &lt;div class=&quot;profile-card&quot;&gt;</p>
+<p>                    &lt;p&gt;The profile ID you are looking for does not exist.&lt;/p&gt;</p>
+<p>                    &lt;a href=&quot;index.php&quot; class=&quot;btn&quot;&gt;Return to Home&lt;/a&gt;</p>
+<p>                &lt;/div&gt;</p>
+<p>            &lt;/div&gt;</p>
+<p>        &lt;/section&gt;</p>
+<p>    &lt;?php endif; ?&gt;</p>
+<p>    &lt;!-- Footer --&gt;</p>
+<p>    &lt;footer&gt;</p>
+<p>        &lt;div class=&quot;container&quot;&gt;</p>
+<p>            &lt;p&gt;&amp;copy; 2024 Shopping Platform - All Rights Reserved.&lt;/p&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>    &lt;/footer&gt;</p>
+<p>&lt;/body&gt;</p>
+<p>&lt;/html&gt;</p>
+<p>bob@SVCAPP4:/var/www/html/Shopping$ ls</p>
+<p>admin.php  css  decode_jwt.php  index.php  login.php  profile.php  todo.txt</p>
+<p>bob@SVCAPP4:/var/www/html/Shopping$ cat decode_jwt.php </p>
+<p>&lt;?php</p>
+<p>function decodeJWT($jwt) {</p>
+<p>    // Split the JWT into parts (header, payload, signature)</p>
+<p>    $parts = explode(&#x27;.&#x27;, $jwt);</p>
+<p>    if (count($parts) !== 3) {</p>
+<p>        return [&#x27;valid&#x27; =&gt; false, &#x27;message&#x27; =&gt; &#x27;Invalid JWT structure&#x27;];</p>
+<p>    }</p>
+<p>    // Decode the Base64Url header and payload</p>
+<p>    $header = json_decode(base64_decode($parts[0]));</p>
+<p>    $payload = json_decode(base64_decode($parts[1]));</p>
+<p>    $signatureProvided = $parts[2];</p>
+<p>    // Convert the header and payload back to JSON before re-encoding them</p>
+<p>    $headerJson = json_encode($header);</p>
+<p>    $payloadJson = json_encode($payload);</p>
+<p>    // Base64Url encode the header and payload</p>
+<p>    $base64UrlHeader = str_replace([&#x27;+&#x27;, &#x27;/&#x27;, &#x27;=&#x27;], [&#x27;-&#x27;, &#x27;_&#x27;, &#x27;&#x27;], base64_encode($headerJson));</p>
+<p>    $base64UrlPayload = str_replace([&#x27;+&#x27;, &#x27;/&#x27;, &#x27;=&#x27;], [&#x27;-&#x27;, &#x27;_&#x27;, &#x27;&#x27;], base64_encode($payloadJson));</p>
+<p>    // Create the signature using HMAC-SHA256</p>
+<p>    $signature = hash_hmac(&#x27;sha256&#x27;, &quot;$base64UrlHeader.$base64UrlPayload&quot;, &quot;secret&quot;, true);</p>
+<p>    $base64UrlSignature = str_replace([&#x27;+&#x27;, &#x27;/&#x27;, &#x27;=&#x27;], [&#x27;-&#x27;, &#x27;_&#x27;, &#x27;&#x27;], base64_encode($signature));</p>
+<p>    // Check if the provided signature matches the generated signature</p>
+<p>    $isValid = ($base64UrlSignature === $signatureProvided);</p>
+<p>    // Return the decoded payload and the validity of the token</p>
+<p>    return [&#x27;valid&#x27; =&gt; $isValid, &#x27;header&#x27; =&gt; $header, &#x27;payload&#x27; =&gt; $payload, &#x27;signature_valid&#x27; =&gt; $isValid];</p>
+<p>}</p>
+<p>function generateJWT($username, $auth) {</p>
+<p>    // Define JWT header and payload</p>
+<p>    $header = json_encode([&#x27;typ&#x27; =&gt; &#x27;JWT&#x27;, &#x27;alg&#x27; =&gt; &#x27;HS256&#x27;]);</p>
+<p>    $payload = json_encode([&#x27;auth&#x27; =&gt; $auth, &#x27;username&#x27; =&gt; $username]);</p>
+<p>    // Encode header and payload to Base64Url</p>
+<p>    $base64UrlHeader = str_replace([&#x27;+&#x27;, &#x27;/&#x27;, &#x27;=&#x27;], [&#x27;-&#x27;, &#x27;_&#x27;, &#x27;&#x27;], base64_encode($header));</p>
+<p>    $base64UrlPayload = str_replace([&#x27;+&#x27;, &#x27;/&#x27;, &#x27;=&#x27;], [&#x27;-&#x27;, &#x27;_&#x27;, &#x27;&#x27;], base64_encode($payload));</p>
+<p>    // Define a secret key for signing the token</p>
+<p>    $secret = &quot;secret&quot;;</p>
+<p>    // Create the signature using HMAC-SHA256</p>
+<p>    $signature = hash_hmac(&#x27;sha256&#x27;, &quot;$base64UrlHeader.$base64UrlPayload&quot;, $secret, true);</p>
+<p>    $base64UrlSignature = str_replace([&#x27;+&#x27;, &#x27;/&#x27;, &#x27;=&#x27;], [&#x27;-&#x27;, &#x27;_&#x27;, &#x27;&#x27;], base64_encode($signature));</p>
+<p>    // Return the complete JWT</p>
+<p>    return &quot;$base64UrlHeader.$base64UrlPayload.$base64UrlSignature&quot;;</p>
+<p>}</p>
+<p>?&gt;</p>
+<p>bob@SVCAPP4:/var/www/html/Shopping$ ls</p>
+<p>admin.php  css  decode_jwt.php  index.php  login.php  profile.php  todo.txt</p>
+<p>bob@SVCAPP4:/var/www/html/Shopping$ cat todo.txt </p>
+<p>TODO:</p>
+<ul><li>I&#x27;ve just finished to implement the JWT, can someone take a look on how secure it is please ?</li></ul>
+<p>bob@SVCAPP4:/var/www/html/Shopping$ cat login.php </p>
+<p>&lt;!DOCTYPE html&gt;</p>
+<p>&lt;html lang=&quot;en&quot;&gt;</p>
+<p>&lt;head&gt;</p>
+<p>    &lt;meta charset=&quot;UTF-8&quot;&gt;</p>
+<p>    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</p>
+<p>    &lt;title&gt;Login&lt;/title&gt;</p>
+<p>    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;</p>
+<p>&lt;/head&gt;</p>
+<p>&lt;body&gt;</p>
+<p>&lt;?php </p>
+<p>include_once &#x27;decode_jwt.php&#x27;;</p>
+<p>$jwt = $_COOKIE[&#x27;jwt&#x27;] ?? &#x27;&#x27;;</p>
+<p>if ($jwt == &quot;&quot;) {</p>
+<p>        $jwt = generateJWT(&quot;guest&quot;, &quot;false&quot;);</p>
+<p>        setcookie(&#x27;jwt&#x27;, $jwt, time() + (86400 * 7), &quot;/&quot;); // 1-week expiry</p>
+<p>}else {</p>
+<p>        $DecodedJWT = decodeJWT($jwt);</p>
+<p>        #echo get_object_vars($DecodedJWT[&#x27;payload&#x27;])[&#x27;auth&#x27;] == &quot;true&quot;;</p>
+<p>        if ($DecodedJWT[&quot;valid&quot;] and get_object_vars($DecodedJWT[&#x27;payload&#x27;])[&#x27;auth&#x27;] == &quot;true&quot;) {</p>
+<p>            header(&#x27;Location: index.php&#x27;);</p>
+<p>            exit;</p>
+<p>        }</p>
+<p>}</p>
+<p>if (isset($_POST[&#x27;username&#x27;])) {</p>
+<p>        #echo $_POST|&#x27;username&#x27;];</p>
+<p>        $username = $_POST[&#x27;username&#x27;] ?? &#x27;guest&#x27;;</p>
+<p>        $jwt = generateJWT($username, &quot;false&quot;);</p>
+<p>        setcookie(&#x27;jwt&#x27;, $jwt, time() + (86400 * 7), &quot;/&quot;); // 1-week expiry</p>
+<p>}</p>
+<p>?&gt;</p>
+<p>    &lt;!-- Navigation Menu --&gt;</p>
+<p>    &lt;header&gt;</p>
+<p>        &lt;nav&gt;</p>
+<p>            &lt;ul class=&quot;menu&quot;&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;index.php&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;profile.php&quot;&gt;Profiles&lt;/a&gt;&lt;/li&gt;</p>
+<p>                &lt;li&gt;&lt;a href=&quot;logout.php&quot;&gt;Logout&lt;/a&gt;&lt;/li&gt;</p>
+<p>            &lt;/ul&gt;</p>
+<p>        &lt;/nav&gt;</p>
+<p>    &lt;/header&gt;</p>
+<p>    &lt;!-- Hero Section --&gt;</p>
+<p>    &lt;section class=&quot;hero&quot;&gt;</p>
+<p>        &lt;div class=&quot;container&quot;&gt;</p>
+<p>            &lt;h1&gt;Login to Your Account&lt;/h1&gt;</p>
+<p>            &lt;p&gt;Please enter your username and password to log in.&lt;/p&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>    &lt;/section&gt;</p>
+<p>    &lt;!-- Login Form --&gt;</p>
+<p>    &lt;section class=&quot;login-form&quot;&gt;</p>
+<p>        &lt;div class=&quot;container&quot;&gt;</p>
+<p>            &lt;form action=&quot;login.php&quot; method=&quot;POST&quot;&gt;</p>
+<p>                &lt;div class=&quot;form-group&quot;&gt;</p>
+<p>                    &lt;label for=&quot;username&quot;&gt;Username:&lt;/label&gt;</p>
+<p>                    &lt;input type=&quot;text&quot; id=&quot;username&quot; name=&quot;username&quot; required&gt;</p>
+<p>                &lt;/div&gt;</p>
+<p>                &lt;div class=&quot;form-group&quot;&gt;</p>
+<p>                    &lt;label for=&quot;password&quot;&gt;Password:&lt;/label&gt;</p>
+<p>                    &lt;input type=&quot;password&quot; id=&quot;password&quot; name=&quot;password&quot; required&gt;</p>
+<p>                &lt;/div&gt;</p>
+<p>                &lt;button type=&quot;submit&quot;&gt;Login&lt;/button&gt;</p>
+<p>            &lt;/form&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>    &lt;/section&gt;</p>
+<p>    &lt;!-- Footer --&gt;</p>
+<p>    &lt;footer&gt;</p>
+<p>        &lt;div class=&quot;container&quot;&gt;</p>
+<p>            &lt;p&gt;&amp;copy; 2024 Shopping Platform - All Rights Reserved.&lt;/p&gt;</p>
+<p>        &lt;/div&gt;</p>
+<p>    &lt;/footer&gt;</p>
+<p>&lt;/body&gt;</p>
+<p>&lt;/html&gt;</p>
+  </article>
+  <nav class="pager" aria-label="More writeups"><a class="prev" href="interview-prep-questionnaire-2-answers.html">← Interview prep: questionnaire #2, answers</a><a class="next" href="code-review-jwt-shopping-app-exploits.html">JWT shopping app: vulnerability chain →</a></nav>
+</main>
+<footer><div class="wrap"><p>Abdellah El Yazidi, aka MOKIR. For education and legal testing only.</p></div></footer>
+</body>
+</html>

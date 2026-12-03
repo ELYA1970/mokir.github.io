@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPTS notes: Host discovery with Nmap | MOKIR</title>
+<meta name="description" content="How Nmap decides a host is alive: ICMP echo, ARP, packet tracing, and saving every scan for reporting.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/mokir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0f14;--panel:#101620;--line:#1f2b3a;--text:#d5dde8;--dim:#7d8da1;--amber:#ffb454;--red:#ff5f6d;--cyan:#5ccfe6;--violet:#c792ea;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono);max-width:60rem}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--text)}
+.post-head{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.crumb{font:400 .82rem var(--mono);color:var(--dim);margin:0 0 1rem}
+.crumb a{color:var(--dim)}
+h1,h2,h3,h4,h5{font-family:var(--mono);line-height:1.25}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .8rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--amber)}
+h3{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--amber)}
+h4,h5{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--text)}
+.lede{color:var(--dim);margin:0 0 1rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:600 .78rem var(--mono);color:var(--dim)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}
+.tags span{font-weight:400;margin-right:.6rem}
+article p{margin:.35rem 0}
+article ul{margin:.4rem 0 .8rem;padding-left:1.3rem}
+article li{margin:.15rem 0}
+article li::marker{color:var(--amber)}
+article code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.05rem .3rem}
+article pre{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:.8rem 1rem;overflow-x:auto;margin:.8rem 0}
+article pre code{background:none;border:0;padding:0;font-size:.85rem;line-height:1.55;white-space:pre}
+figure{margin:1rem 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000}
+hr{border:0;border-top:1px dashed var(--line);margin:2rem 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:50%}
+th,td{border:1px solid var(--line);padding:.4rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--mono);color:var(--amber);font-weight:600}
+.related{border:1px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.95rem}
+.related b{font:600 .85rem var(--mono);color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;font:600 .85rem var(--mono)}
+.pager a{text-decoration:none;max-width:48%}
+.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+@media (max-width:40rem){.nav .wrap{gap:1rem;font-size:.8rem}.post-head{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">~/elyazidi</a>
+  <a href="../index.html#writeups">Writeups</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#contact">Contact</a>
+</div></header>
+<main class="wrap">
+  <div class="post-head">
+    <p class="crumb"><a href="../index.html#writeups">writeups</a></p>
+    <h1>CPTS notes: Host discovery with Nmap</h1>
+    <p class="lede">How Nmap decides a host is alive: ICMP echo, ARP, packet tracing, and saving every scan for reporting.</p>
+    <div class="meta"><time datetime="2026-08-02">2026-08-02</time><span class="pill">CPTS</span><span class="tags"><span>#nmap</span><span>#host-discovery</span><span>#icmp</span></span></div>
+  </div>
+  
+  <article>
+<p>When we need to conduct an internal penetration test for the entire network of a company, for example, then we should, first of all, get an overview of which systems are online that we can work with. To actively discover such systems on the network, we can use various Nmap host discovery options. There are many options Nmap provides to determine whether our target is alive or not. The most effective host discovery method is to use ICMP echo requests, which we will look into.</p>
+<p>It is always recommended to store every single scan. This can later be used for comparison, documentation, and reporting. After all, different tools may produce different results. Therefore it can be beneficial to distinguish which tool produces which results.</p>
+<p>**************************    SCAN network range   ******************************</p>
+<pre><code>$ sudo nmap 10.129.2.0/24 -sn -oA tnet | grep for | cut -d&quot; &quot; -f5</code></pre>
+<p>10.129.2.0/24 : Network range</p>
+<p>-sn : disables port scanning</p>
+<p>-oA tnet  : stores the results in all formats starting with the name ‘tnet’</p>
+<p>This scanning method works only if the firewalls of the hosts allow it. Otherwise, we can use other scanning techniques to find out if the hosts are active or not. We will take a closer look at these techniques in “Firewall and IDS evasion”.</p>
+<p>****************************** SCAN IP list  ***********************************</p>
+<p>During an internal pentest, it is not uncommon for us to be provided with an IP list with the hsot we need to test. Nmap also gives us the option of working with lists and reading the hosts fro mthis list instead of manually defining or typing them in.</p>
+<p>Such a list could look something like this :</p>
+<p>for examopple we can put all the hostswe  need to test in a file called ‘hosts.txt’</p>
+<p>th1nyunb0y@htb[/htb]$ cat hosts.lst</p>
+<p>10.129.2.4</p>
+<p>10.129.2.10</p>
+<p>10.129.2.11</p>
+<p>10.129.2.18</p>
+<p>10.129.2.19</p>
+<p>10.129.2.20</p>
+<p>10.129.2.28</p>
+<p>If we use the same scanning technique on the predefined list, the command will look like this :</p>
+<p> th1nyunb0y@htb[/htb]$ sudo nmap -sn -oA tnet -iL hosts.lst | grep for | cut -d&quot; &quot; -f5</p>
+<p>10.129.2.18</p>
+<p>10.129.2.19</p>
+<p>10.129.2.20</p>
+<p>-sn : disables port scanning </p>
+<p>-oA : Stores the results in all formats starting with the name ‘tnet’</p>
+<p>-iL : Performs defined scans against targets in provided ‘hosts.lst’ list.</p>
+<p>In this example, we see that only 3 of 7 hosts are active. Remember, this may mean that the other hosts ignore the default ICMP echo requests because of their firewall configurations. Since Nmap does not receive a response, it marks those hosts as inactive.</p>
+<p>************************** Scan multiple IPs ***************************************</p>
+<p>It can also happen that we only need to scan a small part of the network. An alternative to the method we used last time is to specify multiple IP addresses.</p>
+<p>th1nyunb0y@htb[/htb]$ sudo nmap -sn -oA tnet 10.129.2.18 10.129.2.19 10.129.2.20| grep for | cut -d&quot; &quot; -f5</p>
+<p>10.129.2.18</p>
+<p>10.129.2.19</p>
+<p>10.129.2.20</p>
+<p>If these IPs are next to each other, we can also define the range in the respective octet.</p>
+<p>th1nyunb0y@htb[/htb]$ sudo nmap -sn -oA tnet 10.129.2.18-20| grep for | cut -d&quot; &quot; -f510.129.2.18</p>
+<p>10.129.2.19</p>
+<p>10.129.2.20</p>
+<p>***************************  Scan Single IP *****************************************</p>
+<p>Before we scan a single host for open ports and its services, we first have to determine if it is alive or not. For this, we can use the same method as before.</p>
+<p>th1nyunb0y@htb[/htb]$ sudo nmap 10.129.2.18 -sn -oA host </p>
+<p>Starting Nmap 7.80 ( <a href="https://nmap.org" target="_blank" rel="noopener">https://nmap.org</a> ) at 2020-06-14 23:59 CEST</p>
+<p>Nmap scan report for 10.129.2.18</p>
+<p>Host is up (0.087s latency).</p>
+<p>MAC Address: DE:AD:00:00:BE:EF</p>
+<p>Nmap done: 1 IP address (1 host up) scanned in 0.11 seconds</p>
+<p>-sn : disables port scanning</p>
+<p>-oA : Stores the results in all formats starting with the name ‘host’</p>
+<p>If we disable port scan (<code>-sn</code>), Nmap automatically ping scan with <code>ICMP Echo Requests</code> (<code>-PE</code>). Once such a request is sent, we usually expect an <code>ICMP reply</code> if the pinging host is alive. The more interesting fact is that our previous scans did not do that because before Nmap could send an ICMP echo request, it would send an <code>ARP ping</code> resulting in an <code>ARP reply</code>. We can confirm this with the &quot;<code>--packet-trace</code>&quot; option. To ensure that ICMP echo requests are sent, we also define the option (<code>-PE</code>) for this.</p>
+<p>th1nyunb0y@htb[/htb]$ sudo nmap 10.129.2.18 -sn -oA host -PE --packet-trace Starting Nmap 7.80 ( <a href="https://nmap.org" target="_blank" rel="noopener">https://nmap.org</a> ) at 2020-06-15 00:08 CEST</p>
+<p>SENT (0.0074s) ARP who-has 10.129.2.18 tell 10.10.14.2</p>
+<p>RCVD (0.0309s) ARP reply 10.129.2.18 is-at DE:AD:00:00:BE:EF</p>
+<p>Nmap scan report for 10.129.2.18</p>
+<p>Host is up (0.023s latency).</p>
+<p>MAC Address: DE:AD:00:00:BE:EF</p>
+<p>Nmap done: 1 IP address (1 host up) scanned in 0.05 seconds</p>
+<p>-sn : disables port scanning.</p>
+<p>-oA host : Stores the results in all formats starting with the name ‘host’</p>
+<p>-PE : Performs the ping scan by using ‘ICMP echo requests’ against the target.</p>
+<p>--packet-trace : Shows all packets sent and received.</p>
+<p>Another way to determine why Nmap has our target marked as “alive” is with “--reason” option.</p>
+<p>th1nyunb0y@htb[/htb]$ sudo nmap 10.129.2.18 -sn -oA host -PE --reason </p>
+<p>Starting Nmap 7.80 ( <a href="https://nmap.org" target="_blank" rel="noopener">https://nmap.org</a> ) at 2020-06-15 00:10 CEST</p>
+<p>SENT (0.0074s) ARP who-has 10.129.2.18 tell 10.10.14.2</p>
+<p>RCVD (0.0309s) ARP reply 10.129.2.18 is-at DE:AD:00:00:BE:EF</p>
+<p>Nmap scan report for 10.129.2.18</p>
+<p>Host is up, received arp-response (0.028s latency).</p>
+<p>MAC Address: DE:AD:00:00:BE:EF</p>
+<p>Nmap done: 1 IP address (1 host up) scanned in 0.03 seconds</p>
+<p>--reason : Displays the reason for specific result.</p>
+<p>We see here that Nmap does indeed detect whether the hsot is alive or not through the ARP request and ARP reply alone. To disable ARP requests and scan our target with the desired ICMP echo requests, we can disable ARP pings by setting the “--disable-arp-ping” option. Then we can scan our target again and look at the packets sent and received.</p>
+<p>th1nyunb0y@htb[/htb]$ sudo nmap 10.129.2.18 -sn -oA host -PE --packet-trace --disable-arp-ping </p>
+<p>Starting Nmap 7.80 ( <a href="https://nmap.org" target="_blank" rel="noopener">https://nmap.org</a> ) at 2020-06-15 00:12 CEST</p>
+<p>SENT (0.0107s) ICMP [10.10.14.2 &gt; 10.129.2.18 Echo request (type=8/code=0) id=13607 seq=0] IP [ttl=255 id=23541 iplen=28 ]</p>
+<p>RCVD (0.0152s) ICMP [10.129.2.18 &gt; 10.10.14.2 Echo reply (type=0/code=0) id=13607 seq=0] IP [ttl=128 id=40622 iplen=28 ]</p>
+<p>Nmap scan report for 10.129.2.18</p>
+<p>Host is up (0.086s latency).</p>
+<p>MAC Address: DE:AD:00:00:BE:EF</p>
+<p>Nmap done: 1 IP address (1 host up) scanned in 0.11 seconds</p>
+<p>after disabling arp ping we see that Nmap uses Echo pings instead.</p>
+<p>We have already mentioned in the “Learning Process”, and at the beginning of this module, it is essential to pay attention to details. An ICMP echo request can help us ddetermine if our target is alive and identify its system.</p>
+<p>More strategies about host discovery can be found at:</p>
+<p><a href="https://nmap.org/book/host-discovery-strategies.html" target="_blank" rel="noopener">https://nmap.org/book/host-discovery-strategies.html</a></p>
+  </article>
+  <nav class="pager" aria-label="More writeups"><a class="prev" href="thm-breaking-crypto-the-simple-way.html">← TryHackMe: Breaking Crypto the Simple Way</a><a class="next" href="cpts-host-and-port-scanning.html">CPTS notes: Host and port scanning →</a></nav>
+</main>
+<footer><div class="wrap"><p>Abdellah El Yazidi, aka MOKIR. For education and legal testing only.</p></div></footer>
+</body>
+</html>

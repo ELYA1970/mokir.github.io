@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTB Paper | MOKIR</title>
+<meta name="description" content="An X-Backend header reveals a vhost, a WordPress draft leak, a Rocket.Chat bot read files, and polkit to root.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/mokir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0f14;--panel:#101620;--line:#1f2b3a;--text:#d5dde8;--dim:#7d8da1;--amber:#ffb454;--red:#ff5f6d;--cyan:#5ccfe6;--violet:#c792ea;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono);max-width:60rem}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--text)}
+.post-head{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.crumb{font:400 .82rem var(--mono);color:var(--dim);margin:0 0 1rem}
+.crumb a{color:var(--dim)}
+h1,h2,h3,h4,h5{font-family:var(--mono);line-height:1.25}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .8rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--amber)}
+h3{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--amber)}
+h4,h5{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--text)}
+.lede{color:var(--dim);margin:0 0 1rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:600 .78rem var(--mono);color:var(--dim)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}
+.tags span{font-weight:400;margin-right:.6rem}
+article p{margin:.35rem 0}
+article ul{margin:.4rem 0 .8rem;padding-left:1.3rem}
+article li{margin:.15rem 0}
+article li::marker{color:var(--amber)}
+article code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.05rem .3rem}
+article pre{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:.8rem 1rem;overflow-x:auto;margin:.8rem 0}
+article pre code{background:none;border:0;padding:0;font-size:.85rem;line-height:1.55;white-space:pre}
+figure{margin:1rem 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000}
+hr{border:0;border-top:1px dashed var(--line);margin:2rem 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:50%}
+th,td{border:1px solid var(--line);padding:.4rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--mono);color:var(--amber);font-weight:600}
+.related{border:1px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.95rem}
+.related b{font:600 .85rem var(--mono);color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;font:600 .85rem var(--mono)}
+.pager a{text-decoration:none;max-width:48%}
+.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+@media (max-width:40rem){.nav .wrap{gap:1rem;font-size:.8rem}.post-head{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">~/elyazidi</a>
+  <a href="../index.html#writeups">Writeups</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#contact">Contact</a>
+</div></header>
+<main class="wrap">
+  <div class="post-head">
+    <p class="crumb"><a href="../index.html#writeups">writeups</a></p>
+    <h1>HTB Paper</h1>
+    <p class="lede">An X-Backend header reveals a vhost, a WordPress draft leak, a Rocket.Chat bot read files, and polkit to root.</p>
+    <div class="meta"><time datetime="2026-11-02">2026-11-02</time><span class="pill">HTB</span><span class="pill easy">easy</span><span class="tags"><span>#wordpress</span><span>#rocketchat</span><span>#polkit</span></span></div>
+  </div>
+  
+  <article>
+<figure><a href="img/htb-paper-01.webp" target="_blank"><img src="img/htb-paper-01.webp" width="881" height="157" loading="lazy" alt="Screenshot 1 from htb-paper"></a></figure>
+<p>let&#x27;s scan the machine</p>
+<figure><a href="img/htb-paper-02.webp" target="_blank"><img src="img/htb-paper-02.webp" width="952" height="813" loading="lazy" alt="Screenshot 2 from htb-paper"></a></figure>
+<p>We have http and https services (interesting ones)</p>
+<p>and we have ssh (in all these kinds of machines we try to find valid credentials from the web service, and try to access their accounts on target machine using ssh)</p>
+<p> there is a header X-backend with value : office.paper</p>
+<p> this is a sign that there is virtual hosts</p>
+<p> so I am going to point the IP address of the machine to the domain : office.paper</p>
+<figure><a href="img/htb-paper-03.webp" target="_blank"><img src="img/htb-paper-03.webp" width="946" height="113" loading="lazy" alt="Screenshot 3 from htb-paper"></a></figure>
+<p> let&#x27;s scan technologies of the new vhost</p>
+<figure><a href="img/htb-paper-04.webp" target="_blank"><img src="img/htb-paper-04.webp" width="943" height="135" loading="lazy" alt="Screenshot 4 from htb-paper"></a></figure>
+<p> I find the version of Wordpress : 5.2.3, so I search if it&#x27;s vulnerable to something :)</p>
+<figure><a href="img/htb-paper-05.webp" target="_blank"><img src="img/htb-paper-05.webp" width="956" height="80" loading="lazy" alt="Screenshot 5 from htb-paper"></a></figure>
+<p> <a href="https://0day.work/proof-of-concept-for-wordpress-5-2-3-viewing-unauthenticated-posts/" target="_blank" rel="noopener">https://0day.work/proof-of-concept-for-wordpress-5-2-3-viewing-unauthenticated-posts/</a></p>
+<p> to see the exploit of CVE</p>
+<p> <a href="https://www.exploit-db.com/exploits/47690" target="_blank" rel="noopener">https://www.exploit-db.com/exploits/47690</a></p>
+<figure><a href="img/htb-paper-06.webp" target="_blank"><img src="img/htb-paper-06.webp" width="1600" height="734" loading="lazy" alt="Screenshot 6 from htb-paper"></a></figure>
+<p>exploiting the CVE reveals some secret content</p>
+<p>after adding chat.office.paper subdomain in /etc/hosts</p>
+<figure><a href="img/htb-paper-07.webp" target="_blank"><img src="img/htb-paper-07.webp" width="1600" height="741" loading="lazy" alt="Screenshot 7 from htb-paper"></a></figure>
+<p>we can access the chat interface </p>
+<p>we&#x27;re looking for a bot Going to General chat</p>
+<figure><a href="img/htb-paper-08.webp" target="_blank"><img src="img/htb-paper-08.webp" width="1522" height="652" loading="lazy" alt="Screenshot 8 from htb-paper"></a></figure>
+<p>here I see that recyclops is the bot</p>
+<p>and I am going to chat with the bot</p>
+<figure><a href="img/htb-paper-09.webp" target="_blank"><img src="img/htb-paper-09.webp" width="1600" height="739" loading="lazy" alt="Screenshot 9 from htb-paper"></a></figure>
+<figure><a href="img/htb-paper-10.webp" target="_blank"><img src="img/htb-paper-10.webp" width="715" height="257" loading="lazy" alt="Screenshot 10 from htb-paper"></a></figure>
+<p>listing files</p>
+<p>fetching parent directory</p>
+<figure><a href="img/htb-paper-11.webp" target="_blank"><img src="img/htb-paper-11.webp" width="685" height="467" loading="lazy" alt="Screenshot 11 from htb-paper"></a></figure>
+<figure><a href="img/htb-paper-12.webp" target="_blank"><img src="img/htb-paper-12.webp" width="852" height="521" loading="lazy" alt="Screenshot 12 from htb-paper"></a></figure>
+<p>Get the content of the environment file</p>
+<figure><a href="img/htb-paper-13.webp" target="_blank"><img src="img/htb-paper-13.webp" width="710" height="257" loading="lazy" alt="Screenshot 13 from htb-paper"></a></figure>
+<p>let&#x27;s to connect as recyclops user using ssh</p>
+<figure><a href="img/htb-paper-14.webp" target="_blank"><img src="img/htb-paper-14.webp" width="905" height="255" loading="lazy" alt="Screenshot 14 from htb-paper"></a></figure>
+<p>No we can&#x27;t access with these credentials</p>
+<figure><a href="img/htb-paper-15.webp" target="_blank"><img src="img/htb-paper-15.webp" width="498" height="152" loading="lazy" alt="Screenshot 15 from htb-paper"></a></figure>
+<p>using the same password to access dwight account</p>
+<figure><a href="img/htb-paper-16.webp" target="_blank"><img src="img/htb-paper-16.webp" width="838" height="307" loading="lazy" alt="Screenshot 16 from htb-paper"></a></figure>
+<p>and like that we get the user flag</p>
+<p>ddda993f408e07e9639213e3229bd6fb</p>
+<figure><a href="img/htb-paper-17.webp" target="_blank"><img src="img/htb-paper-17.webp" width="793" height="355" loading="lazy" alt="Screenshot 17 from htb-paper"></a></figure>
+<figure><a href="img/htb-paper-18.webp" target="_blank"><img src="img/htb-paper-18.webp" width="1562" height="162" loading="lazy" alt="Screenshot 18 from htb-paper"></a></figure>
+<figure><a href="img/htb-paper-19.webp" target="_blank"><img src="img/htb-paper-19.webp" width="367" height="57" loading="lazy" alt="Screenshot 19 from htb-paper"></a></figure>
+<p>the version of polkit</p>
+<figure><a href="img/htb-paper-20.webp" target="_blank"><img src="img/htb-paper-20.webp" width="878" height="110" loading="lazy" alt="Screenshot 20 from htb-paper"></a></figure>
+<p>it&#x27;s vulnerable to this CVE </p>
+<figure><a href="img/htb-paper-21.webp" target="_blank"><img src="img/htb-paper-21.webp" width="925" height="90" loading="lazy" alt="Screenshot 21 from htb-paper"></a></figure>
+<figure><a href="img/htb-paper-22.webp" target="_blank"><img src="img/htb-paper-22.webp" width="1342" height="583" loading="lazy" alt="Screenshot 22 from htb-paper"></a></figure>
+<p>generating a payload and transfering it to the target machine</p>
+<figure><a href="img/htb-paper-23.webp" target="_blank"><img src="img/htb-paper-23.webp" width="885" height="242" loading="lazy" alt="Screenshot 23 from htb-paper"></a></figure>
+<figure><a href="img/htb-paper-24.webp" target="_blank"><img src="img/htb-paper-24.webp" width="960" height="235" loading="lazy" alt="Screenshot 24 from htb-paper"></a></figure>
+<p>running the listener</p>
+<figure><a href="img/htb-paper-25.webp" target="_blank"><img src="img/htb-paper-25.webp" width="897" height="411" loading="lazy" alt="Screenshot 25 from htb-paper"></a></figure>
+<figure><a href="img/htb-paper-26.webp" target="_blank"><img src="img/htb-paper-26.webp" width="388" height="90" loading="lazy" alt="Screenshot 26 from htb-paper"></a></figure>
+<p>receiving the connection</p>
+<figure><a href="img/htb-paper-27.webp" target="_blank"><img src="img/htb-paper-27.webp" width="941" height="281" loading="lazy" alt="Screenshot 27 from htb-paper"></a></figure>
+<p>now I can use the local exploit to get root priviliges and exploiting the CVE in polkit</p>
+<figure><a href="img/htb-paper-28.webp" target="_blank"><img src="img/htb-paper-28.webp" width="955" height="727" loading="lazy" alt="Screenshot 28 from htb-paper"></a></figure>
+<p>I am going just to set thes session and running the exploit</p>
+<figure><a href="img/htb-paper-29.webp" target="_blank"><img src="img/htb-paper-29.webp" width="947" height="615" loading="lazy" alt="Screenshot 29 from htb-paper"></a></figure>
+<p>exploited successfully</p>
+<figure><a href="img/htb-paper-30.webp" target="_blank"><img src="img/htb-paper-30.webp" width="952" height="327" loading="lazy" alt="Screenshot 30 from htb-paper"></a></figure>
+<p>getting the root flag</p>
+<figure><a href="img/htb-paper-31.webp" target="_blank"><img src="img/htb-paper-31.webp" width="756" height="180" loading="lazy" alt="Screenshot 31 from htb-paper"></a></figure>
+  </article>
+  <nav class="pager" aria-label="More writeups"><a class="prev" href="htb-cicada.html">← HTB Cicada</a><a class="next" href="htb-cohort.html">HTB Cohort →</a></nav>
+</main>
+<footer><div class="wrap"><p>Abdellah El Yazidi, aka MOKIR. For education and legal testing only.</p></div></footer>
+</body>
+</html>

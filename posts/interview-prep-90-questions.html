@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview prep: 90 questions with answers | MOKIR</title>
+<meta name="description" content="90 questions et réponses : réseau, web, cassage de mots de passe, AD, méthodologie, forensics.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/mokir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0f14;--panel:#101620;--line:#1f2b3a;--text:#d5dde8;--dim:#7d8da1;--amber:#ffb454;--red:#ff5f6d;--cyan:#5ccfe6;--violet:#c792ea;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono);max-width:60rem}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--text)}
+.post-head{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.crumb{font:400 .82rem var(--mono);color:var(--dim);margin:0 0 1rem}
+.crumb a{color:var(--dim)}
+h1,h2,h3,h4,h5{font-family:var(--mono);line-height:1.25}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .8rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--amber)}
+h3{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--amber)}
+h4,h5{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--text)}
+.lede{color:var(--dim);margin:0 0 1rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:600 .78rem var(--mono);color:var(--dim)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}
+.tags span{font-weight:400;margin-right:.6rem}
+article p{margin:.35rem 0}
+article ul{margin:.4rem 0 .8rem;padding-left:1.3rem}
+article li{margin:.15rem 0}
+article li::marker{color:var(--amber)}
+article code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.05rem .3rem}
+article pre{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:.8rem 1rem;overflow-x:auto;margin:.8rem 0}
+article pre code{background:none;border:0;padding:0;font-size:.85rem;line-height:1.55;white-space:pre}
+figure{margin:1rem 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000}
+hr{border:0;border-top:1px dashed var(--line);margin:2rem 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:50%}
+th,td{border:1px solid var(--line);padding:.4rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--mono);color:var(--amber);font-weight:600}
+.related{border:1px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.95rem}
+.related b{font:600 .85rem var(--mono);color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;font:600 .85rem var(--mono)}
+.pager a{text-decoration:none;max-width:48%}
+.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+@media (max-width:40rem){.nav .wrap{gap:1rem;font-size:.8rem}.post-head{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">~/elyazidi</a>
+  <a href="../index.html#writeups">Writeups</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#contact">Contact</a>
+</div></header>
+<main class="wrap">
+  <div class="post-head">
+    <p class="crumb"><a href="../index.html#writeups">writeups</a></p>
+    <h1>Interview prep: 90 questions with answers</h1>
+    <p class="lede">90 questions et réponses : réseau, web, cassage de mots de passe, AD, méthodologie, forensics.</p>
+    <div class="meta"><time datetime="2026-11-15">2026-11-15</time><span class="pill">Interview</span><span class="tags"><span>#interview</span><span>#network</span><span>#active-directory</span></span></div>
+  </div>
+  <nav class="related" aria-label="Follow-up notes"><b>Follow-up notes</b><ul><li><a href="interview-prep-200-questions.html">Interview prep: 200 questions with answers</a></li></ul></nav>
+  <article>
+<h2>Préparation entretien technique – Offensive Security / Pentest PFE</h2>
+<p>90 questions avec réponses</p>
+<p> Niveau junior – PFE</p>
+<p>Je vais te préparer une banque de <strong>90 questions techniques avec leurs réponses</strong>, adaptée à un entretien de recrutement pour un stage PFE en Offensive Security / Pentest.</p>
+<p>Je vais me concentrer exclusivement sur les sections techniques de ton document :</p>
+<p>1. Réseau et chiffrement.</p>
+<p>2. Vulnérabilités Web et reconnaissance.</p>
+<p>3. Cassage de mots de passe et élévation de privilèges.</p>
+<p>4. Active Directory et Linux.</p>
+<p>5. Méthodologie de pentest.</p>
+<p>6. Audit de configuration et Forensics.</p>
+<p>J&#x27;exclus les coordonnées du candidat et la culture générale.</p>
+<p>Les réponses sont formulées comme tu pourrais les donner oralement devant un recruteur technique. J&#x27;ajoute des commandes et des exemples pratiques lorsque c&#x27;est pertinent.</p>
+<h2>Section 1 – Fondamentaux : Réseau et chiffrement</h2>
+<p><em>Questions 1 à 12</em></p>
+<h4>1. Quelle est la différence entre TCP et UDP ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>TCP est un protocole orienté connexion qui garantit la livraison et l&#x27;ordre des données grâce à des mécanismes comme les ACK et la retransmission.</p>
+<p>UDP est un protocole sans connexion, plus léger et sans garantie de livraison ou d&#x27;ordre.</p>
+<p>Exemples :</p>
+<ul><li>TCP : HTTP(S), SSH, FTP.</li><li>UDP : DNS (généralement), DHCP, VoIP.</li></ul>
+<h4>2. Expliquez le modèle OSI.</h4>
+<p><strong>Réponse :</strong></p>
+<p>Le modèle OSI est un modèle de communication composé de sept couches :</p>
+<p>1. Physique : transmission des bits.</p>
+<p>2. Liaison : communication entre équipements sur un réseau local, MAC.</p>
+<p>3. Réseau : adressage IP et routage.</p>
+<p>4. Transport : TCP et UDP.</p>
+<p>5. Session : gestion des sessions.</p>
+<p>6. Présentation : formatage et chiffrement des données.</p>
+<p>7. Application : HTTP, DNS, FTP, SMTP.</p>
+<p>Il permet de comprendre et diagnostiquer les communications réseau.</p>
+<h4>3. Quelle est la différence entre une adresse IP privée et publique ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Une adresse privée est utilisée dans un réseau interne et n&#x27;est pas directement routable sur Internet.</p>
+<p>Les plages IPv4 privées sont :</p>
+<p>◇ 10.0.0.0/8</p>
+<p>◇ 172.16.0.0/12</p>
+<p>◇ 192.168.0.0/16</p>
+<p>Une adresse publique est routable sur Internet.</p>
+<h4>4. Quelle est la différence entre un switch et un routeur ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Un switch connecte plusieurs équipements dans un réseau local et utilise principalement les adresses MAC.</p>
+<p>Un routeur permet de connecter différents réseaux et utilise les adresses IP pour acheminer les paquets.</p>
+<h4>5. Expliquez le fonctionnement du DNS.</h4>
+<p><strong>Réponse :</strong></p>
+<p>DNS permet de traduire un nom de domaine en adresse IP.</p>
+<p>Par exemple, lorsqu&#x27;on visite <code>google.com</code>, le navigateur utilise une résolution DNS pour obtenir l&#x27;adresse IP correspondante.</p>
+<p>Les principaux types d&#x27;enregistrements sont :</p>
+<p>◇ A : IPv4.</p>
+<p>◇ AAAA : IPv6.</p>
+<p>◇ MX : serveurs de messagerie.</p>
+<p>◇ CNAME : alias.</p>
+<p>◇ NS : serveurs DNS.</p>
+<p>◇ TXT : informations textuelles, SPF, vérifications, etc.</p>
+<h4>6. Quelle est la différence entre HTTP et HTTPS ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>HTTP transmet les données sans chiffrement au niveau du protocole.</p>
+<p>HTTPS utilise HTTP au-dessus de TLS afin de protéger la confidentialité et l&#x27;intégrité des communications et d&#x27;authentifier le serveur grâce à son certificat.</p>
+<p>Le port HTTPS standard est 443.</p>
+<h4>7. Qu&#x27;est-ce qu&#x27;un handshake TCP ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est le mécanisme d&#x27;établissement d&#x27;une connexion TCP en trois étapes :</p>
+<p>1. SYN : le client demande une connexion.</p>
+<p>2. SYN-ACK : le serveur accepte et répond.</p>
+<p>3. ACK : le client confirme.</p>
+<p>Après ces trois étapes, la connexion est établie.</p>
+<h4>8. Quelle est la différence entre chiffrement symétrique et asymétrique ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Le chiffrement symétrique utilise la même clé pour chiffrer et déchiffrer les données. Exemple : AES.</p>
+<p>Le chiffrement asymétrique utilise une paire de clés :</p>
+<p>◇ Clé publique.</p>
+<p>◇ Clé privée.</p>
+<p>Exemples : RSA et cryptographie sur courbes elliptiques (ECC).</p>
+<h4>9. Quelle est la différence entre hashing et encryption ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Le hashing transforme une donnée en empreinte de taille généralement fixe. Il est conçu pour être à sens unique.</p>
+<p>Le chiffrement transforme une donnée en contenu illisible qui peut être déchiffré avec la clé appropriée.</p>
+<p>Exemples :</p>
+<p>◇ Hashing : SHA-256.</p>
+<p>◇ Encryption : AES.</p>
+<h4>10. Qu&#x27;est-ce qu&#x27;une attaque Man-in-the-Middle ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est une attaque dans laquelle un attaquant se positionne entre deux parties pour intercepter, relayer ou éventuellement modifier leurs communications.</p>
+<p>Exemple : un attaquant sur un réseau Wi-Fi compromis peut tenter d&#x27;intercepter les communications d&#x27;un utilisateur.</p>
+<p>Les protections incluent TLS correctement configuré, la validation des certificats et la sécurisation du réseau.</p>
+<h4>11. Qu&#x27;est-ce qu&#x27;un certificat SSL/TLS ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est un certificat numérique qui associe une identité à une clé publique.</p>
+<p>Il est généralement signé par une autorité de certification (CA).</p>
+<p>Il permet notamment :</p>
+<p>◇ D&#x27;authentifier le serveur.</p>
+<p>◇ D&#x27;établir une connexion TLS.</p>
+<p>◇ De contribuer à la protection des communications.</p>
+<h4>12. Quelle est la différence entre un port TCP ouvert, fermé et filtré ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Avec Nmap :</p>
+<p>◇ Open : un service accepte les connexions.</p>
+<p>◇ Closed : la machine répond, mais aucun service n&#x27;écoute sur ce port.</p>
+<p>◇ Filtered : Nmap ne peut pas déterminer l&#x27;état du port à cause d&#x27;un filtrage réseau ou d&#x27;une absence de réponse exploitable.</p>
+<p>Exemple :</p>
+<pre><code>nmap -sV -sC -p- 192.168.1.10</code></pre>
+<p>Cette commande réalise un scan des ports TCP et tente d&#x27;identifier les services et versions.</p>
+<h2>Section 2 – Tests d&#x27;intrusion : Vulnérabilités Web et Reconnaissance</h2>
+<p><em>Questions 13 à 30</em></p>
+<h4>13. Qu&#x27;est-ce que la reconnaissance dans un test d&#x27;intrusion ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est la première phase du pentest. Elle consiste à collecter des informations sur la cible pour comprendre son infrastructure et identifier les surfaces d&#x27;attaque.</p>
+<p>On distingue :</p>
+<p>◇ Reconnaissance passive : OSINT, DNS public, moteurs de recherche.</p>
+<p>◇ Reconnaissance active : scan de ports, énumération de services et interactions directes avec la cible.</p>
+<h4>14. Quelle est la différence entre reconnaissance passive et active ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>La reconnaissance passive consiste à collecter des informations sans interagir directement avec les systèmes ciblés.</p>
+<p>Exemple : WHOIS, informations DNS publiques et recherches OSINT.</p>
+<p>La reconnaissance active implique des interactions avec la cible.</p>
+<p>Exemple : Nmap, Gobuster et énumération des services.</p>
+<h4>15. Qu&#x27;est-ce que le Subdomain Enumeration ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est le processus permettant de découvrir les sous-domaines associés à un domaine principal.</p>
+<p>Exemple :</p>
+<pre><code>example.com
+dev.example.com
+admin.example.com
+api.example.com
+staging.example.com</code></pre>
+<p>Outils :</p>
+<p>◇ Subfinder.</p>
+<p>◇ Amass.</p>
+<p>◇ Assetfinder.</p>
+<p>◇ Gobuster DNS.</p>
+<h4>16. Qu&#x27;est-ce que le Directory Bruteforcing ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est une technique permettant de découvrir des répertoires et fichiers cachés sur un serveur Web en utilisant une wordlist.</p>
+<p>Exemple :</p>
+<pre><code>ffuf -u https://target.com/FUZZ \
+-w wordlist.txt</code></pre>
+<p>On peut découvrir des chemins comme <code>/admin</code>, <code>/backup</code> ou <code>/api</code>.</p>
+<h4>17. Quelle est la différence entre les codes HTTP 200, 301, 403, 404 et 500 ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>◇ 200 : requête réussie.</p>
+<p>◇ 301 : redirection permanente.</p>
+<p>◇ 403 : accès interdit.</p>
+<p>◇ 404 : ressource introuvable.</p>
+<p>◇ 500 : erreur interne du serveur.</p>
+<h4>18. Qu&#x27;est-ce qu&#x27;une SQL Injection ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est une vulnérabilité qui permet à un attaquant d&#x27;influencer une requête SQL en injectant des données malveillantes dans une entrée utilisateur.</p>
+<p>Elle peut permettre :</p>
+<p>◇ De contourner une authentification.</p>
+<p>◇ De lire des données.</p>
+<p>◇ De modifier ou supprimer des données.</p>
+<p>◇ Dans certaines configurations, d&#x27;obtenir des effets au niveau du système.</p>
+<p>La mitigation principale est l&#x27;utilisation de requêtes préparées et de paramètres liés.</p>
+<h4>19. Quelle est la différence entre XSS Stored, Reflected et DOM-based ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>◇ Stored XSS : le contenu malveillant est stocké dans l&#x27;application puis exécuté lorsqu&#x27;il est affiché.</p>
+<p>◇ Reflected XSS : le contenu malveillant est renvoyé dans la réponse à une requête.</p>
+<p>◇ DOM-based XSS : la vulnérabilité résulte de manipulations dangereuses du DOM côté navigateur.</p>
+<p>Les protections incluent l&#x27;encodage contextuel des sorties, la validation des données et l&#x27;utilisation appropriée des API JavaScript.</p>
+<h4>20. Qu&#x27;est-ce qu&#x27;une vulnérabilité CSRF ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Cross-Site Request Forgery est une attaque qui pousse le navigateur d&#x27;une victime authentifiée à envoyer une requête non souhaitée vers une application.</p>
+<p>Exemple : un utilisateur connecté à son espace bancaire visite une page malveillante qui tente de déclencher un transfert.</p>
+<p>Protections :</p>
+<p>◇ Tokens anti-CSRF.</p>
+<p>◇ Cookies SameSite.</p>
+<p>◇ Vérification de l&#x27;origine des requêtes.</p>
+<h4>21. Qu&#x27;est-ce qu&#x27;une vulnérabilité SSRF ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Server-Side Request Forgery permet à un attaquant de faire effectuer des requêtes HTTP par le serveur vulnérable vers des ressources choisies.</p>
+<p>Exemple : une fonctionnalité permettant de télécharger une image depuis une URL pourrait être détournée pour accéder à un service interne.</p>
+<p>Protections :</p>
+<p>◇ Liste blanche des destinations autorisées.</p>
+<p>◇ Validation des URL et des adresses IP.</p>
+<p>◇ Blocage des plages internes non nécessaires.</p>
+<p>◇ Restrictions réseau côté serveur.</p>
+<h4>22. Quelle est la différence entre LFI et RFI ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>LFI (Local File Inclusion) permet de tenter d&#x27;inclure ou de lire des fichiers locaux à travers une application vulnérable.</p>
+<p>RFI (Remote File Inclusion) permet de tenter d&#x27;inclure une ressource distante.</p>
+<p>Exemple d&#x27;impact LFI : exposition d&#x27;un fichier de configuration contenant des informations sensibles.</p>
+<h4>23. Qu&#x27;est-ce qu&#x27;une vulnérabilité IDOR ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Insecure Direct Object Reference est une vulnérabilité de contrôle d&#x27;accès.</p>
+<p>Exemple :</p>
+<pre><code>/account?id=100
+/account?id=101</code></pre>
+<p>Si l&#x27;utilisateur peut consulter le compte d&#x27;un autre utilisateur en modifiant simplement l&#x27;identifiant, il existe potentiellement une IDOR.</p>
+<p>La protection consiste à vérifier côté serveur les autorisations pour chaque ressource demandée.</p>
+<h4>24. Qu&#x27;est-ce que l&#x27;authentification et l&#x27;autorisation ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>L&#x27;authentification permet de vérifier l&#x27;identité d&#x27;un utilisateur.</p>
+<p>L&#x27;autorisation permet de déterminer les ressources et actions auxquelles cet utilisateur peut accéder.</p>
+<p>Exemple :</p>
+<p>◇ Login et mot de passe : authentification.</p>
+<p>◇ Vérification du rôle administrateur : autorisation.</p>
+<h4>25. Qu&#x27;est-ce qu&#x27;un JWT ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>JSON Web Token est un format de jeton utilisé pour transmettre des informations entre deux parties.</p>
+<p>Il contient trois parties :</p>
+<pre><code>Header.Payload.Signature</code></pre>
+<p>◇ Header : type et algorithme.</p>
+<p>◇ Payload : claims.</p>
+<p>◇ Signature : permet de vérifier l&#x27;intégrité et l&#x27;authenticité du jeton.</p>
+<p>Attention : un JWT classique signé n&#x27;est pas nécessairement chiffré. Son contenu peut être décodé.</p>
+<h4>26. Quelles sont les vulnérabilités courantes d&#x27;une API REST ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Les principales vulnérabilités comprennent :</p>
+<p>◇ BOLA / IDOR.</p>
+<p>◇ Broken Authentication.</p>
+<p>◇ Broken Function Level Authorization.</p>
+<p>◇ Mass Assignment.</p>
+<p>◇ Rate Limiting insuffisant.</p>
+<p>◇ Injection SQL.</p>
+<p>◇ Exposition excessive de données.</p>
+<p>Il faut notamment tester les contrôles d&#x27;accès sur chaque endpoint.</p>
+<h4>27. Qu&#x27;est-ce que le Technology Fingerprinting ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est une technique permettant d&#x27;identifier les technologies utilisées par une application Web.</p>
+<p>On peut identifier :</p>
+<p>◇ Le serveur Web : Apache, Nginx.</p>
+<p>◇ Le langage : PHP, Python, Java.</p>
+<p>◇ Le CMS : WordPress, Joomla.</p>
+<p>◇ Les frameworks : Laravel, Django, React.</p>
+<p>Outils : WhatWeb, Wappalyzer et Nmap.</p>
+<h4>28. Qu&#x27;est-ce qu&#x27;un fichier robots.txt ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est un fichier utilisé pour donner des indications aux robots d&#x27;indexation concernant les chemins qu&#x27;ils peuvent explorer.</p>
+<p>Exemple :</p>
+<pre><code>User-agent: *
+Disallow: /admin/
+Disallow: /private/</code></pre>
+<p>Il ne constitue pas un mécanisme de sécurité. Les chemins mentionnés peuvent rester accessibles.</p>
+<h4>29. Quelle est la différence entre une vulnérabilité d&#x27;authentification et une vulnérabilité de contrôle d&#x27;accès ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Une vulnérabilité d&#x27;authentification concerne la vérification de l&#x27;identité, par exemple une faiblesse dans le mécanisme de connexion.</p>
+<p>Une vulnérabilité de contrôle d&#x27;accès concerne les permissions, par exemple un utilisateur standard qui peut accéder à une fonctionnalité réservée à un administrateur.</p>
+<h4>30. Comment tester la sécurité d&#x27;une application Web ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par comprendre le fonctionnement de l&#x27;application et identifier ses fonctionnalités.</p>
+<p>Ensuite :</p>
+<p>1. J&#x27;effectue la reconnaissance.</p>
+<p>2. J&#x27;identifie les technologies.</p>
+<p>3. J&#x27;énumère les endpoints et les paramètres.</p>
+<p>4. Je teste l&#x27;authentification.</p>
+<p>5. Je teste les autorisations.</p>
+<p>6. Je recherche les injections et les vulnérabilités Web.</p>
+<p>7. Je vérifie les impacts.</p>
+<p>8. Je documente les résultats et les recommandations.</p>
+<p>J&#x27;utilise principalement Burp Suite, Nmap, FFUF et SQLmap dans un environnement autorisé.</p>
+<h2>Section 3 – Cassage de mots de passe et élévation de privilèges</h2>
+<p><em>Questions 31 à 45</em></p>
+<h4>31. Quelle est la différence entre Hashcat et John the Ripper ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Ce sont deux outils utilisés pour tester la résistance des mots de passe à partir de hashes.</p>
+<p>◇ Hashcat : particulièrement performant, avec prise en charge de l&#x27;accélération GPU.</p>
+<p>◇ John the Ripper : outil polyvalent qui prend en charge de nombreux formats de hashes.</p>
+<p>Exemples :</p>
+<pre><code>john --wordlist=rockyou.txt hashes.txt
+hashcat -m 0 hashes.txt rockyou.txt</code></pre>
+<p>Le mode <code>-m 0</code> correspond à MD5.</p>
+<h4>32. Quelle est la différence entre Dictionary Attack et Brute Force ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Une Dictionary Attack teste une liste de mots de passe probables.</p>
+<p>Une attaque Brute Force teste les combinaisons possibles selon un alphabet et une longueur définis.</p>
+<p>L&#x27;attaque dictionnaire est souvent plus rapide si le mot de passe est courant, tandis que le bruteforce peut nécessiter énormément de temps.</p>
+<h4>33. Qu&#x27;est-ce que le Password Spraying ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est une technique qui consiste à tester un petit nombre de mots de passe courants sur plusieurs comptes utilisateurs.</p>
+<p>Exemple conceptuel :</p>
+<pre><code>user1 : Password123
+user2 : Password123
+user3 : Password123</code></pre>
+<p>Contrairement au bruteforce classique, on évite de tester un grand nombre de mots de passe sur un seul compte.</p>
+<p>Cela peut réduire le risque de déclencher les mécanismes de verrouillage, mais reste détectable.</p>
+<h4>34. Quelle est la différence entre NTLM et Net-NTLMv2 ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>NTLM est un mécanisme d&#x27;authentification Windows qui utilise notamment le hash NT du mot de passe.</p>
+<p>Net-NTLMv2 est un mécanisme challenge-response utilisé lors de certaines authentifications réseau.</p>
+<p>Attention : un hash NTLM et une réponse Net-NTLMv2 capturée ne sont pas la même chose.</p>
+<h4>35. Qu&#x27;est-ce qu&#x27;une attaque Pass-the-Hash ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est une technique permettant d&#x27;utiliser un hash NTLM pour s&#x27;authentifier sans connaître le mot de passe en clair.</p>
+<p>Elle exploite le fait que certains mécanismes d&#x27;authentification Windows acceptent le hash comme élément d&#x27;authentification.</p>
+<p>Pour se protéger :</p>
+<p>◇ Limiter les privilèges administratifs.</p>
+<p>◇ Utiliser Credential Guard.</p>
+<p>◇ Réduire l&#x27;utilisation de NTLM lorsque possible.</p>
+<p>◇ Séparer les comptes administrateurs des comptes standards.</p>
+<h4>36. Qu&#x27;est-ce qu&#x27;une élévation de privilèges Linux ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est le processus permettant à un utilisateur d&#x27;obtenir des privilèges supérieurs à ceux qu&#x27;il possède initialement.</p>
+<p>Exemple : un utilisateur <code>www-data</code> qui obtient les privilèges root à cause d&#x27;une mauvaise configuration ou d&#x27;une vulnérabilité.</p>
+<p>Les pistes à examiner :</p>
+<p>◇ Permissions sudo.</p>
+<p>◇ Fichiers SUID/SGID.</p>
+<p>◇ Tâches cron.</p>
+<p>◇ Permissions sur les fichiers.</p>
+<p>◇ Services vulnérables.</p>
+<p>◇ Kernel vulnerabilities.</p>
+<h4>37. Quelles sont les premières commandes à exécuter après avoir obtenu un accès Linux ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par identifier le contexte et les privilèges :</p>
+<pre><code>id
+whoami
+hostname
+uname -a
+cat /etc/os-release
+sudo -l</code></pre>
+<p>Ensuite, je vérifie les processus, les utilisateurs, les permissions et les services.</p>
+<p>L&#x27;objectif est de comprendre l&#x27;environnement avant de chercher une élévation de privilèges.</p>
+<h4>38. Qu&#x27;est-ce que SUID sous Linux ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>SUID est un bit de permission qui permet à un programme de s&#x27;exécuter avec les privilèges effectifs de son propriétaire.</p>
+<p>Exemple : un programme appartenant à root avec le bit SUID activé peut s&#x27;exécuter avec les privilèges de root.</p>
+<p>Pour rechercher les fichiers SUID :</p>
+<pre><code>find / -perm -4000 -type f 2&gt;/dev/null</code></pre>
+<p>Un fichier SUID n&#x27;est pas automatiquement vulnérable. Il faut analyser son comportement et ses permissions.</p>
+<h4>39. Quelle est la différence entre SUID et SGID ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>◇ SUID : le programme s&#x27;exécute avec les privilèges du propriétaire.</p>
+<p>◇ SGID : le programme s&#x27;exécute avec le groupe propriétaire du fichier.</p>
+<p>SGID peut également être utilisé sur un répertoire pour que les nouveaux fichiers héritent de son groupe.</p>
+<h4>40. Qu&#x27;est-ce que la mauvaise configuration de sudo ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est lorsqu&#x27;un utilisateur possède des permissions sudo excessives ou dangereuses.</p>
+<p>Exemple :</p>
+<pre><code>sudo -l</code></pre>
+<p>Cette commande affiche les commandes que l&#x27;utilisateur est autorisé à exécuter avec sudo.</p>
+<p>Une mauvaise configuration peut permettre une élévation de privilèges.</p>
+<h4>41. Qu&#x27;est-ce qu&#x27;un cron job ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Cron est un mécanisme Linux qui permet d&#x27;exécuter des tâches automatiquement selon un calendrier.</p>
+<p>Exemple :</p>
+<pre><code>* * * * * /opt/script.sh</code></pre>
+<p>Cette tâche s&#x27;exécute chaque minute.</p>
+<p>Du point de vue sécurité, je vérifie si le script ou son répertoire est modifiable par un utilisateur non privilégié alors que la tâche s&#x27;exécute avec des privilèges élevés.</p>
+<h4>42. Qu&#x27;est-ce que Linux Capabilities ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Les Linux Capabilities permettent de diviser les privilèges traditionnellement associés à root en permissions plus spécifiques.</p>
+<p>Par exemple :</p>
+<p>◇ <code>CAP_NET_RAW</code> : permet certaines opérations réseau bas niveau.</p>
+<p>◇ <code>CAP_SYS_ADMIN</code> : accorde un ensemble très large de privilèges d&#x27;administration.</p>
+<p>Pour les rechercher :</p>
+<pre><code>getcap -r / 2&gt;/dev/null</code></pre>
+<p>Une capability dangereusement attribuée peut créer un risque d&#x27;élévation de privilèges.</p>
+<h4>43. Quelle est la différence entre Reverse Shell et Bind Shell ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Un Reverse Shell établit une connexion sortante depuis la machine cible vers la machine de l&#x27;attaquant.</p>
+<p>Un Bind Shell ouvre un port sur la machine cible et attend une connexion entrante.</p>
+<p>Le reverse shell est souvent utilisé lorsqu&#x27;une connexion entrante vers la cible est bloquée par un pare-feu.</p>
+<h4>44. Qu&#x27;est-ce qu&#x27;une vulnérabilité de type Kernel Exploit ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est une vulnérabilité qui affecte le noyau Linux ou Windows.</p>
+<p>Dans certains cas, elle peut permettre à un utilisateur local d&#x27;obtenir des privilèges élevés.</p>
+<p>Avant d&#x27;envisager un exploit, il faut vérifier :</p>
+<p>◇ La version exacte du kernel.</p>
+<p>◇ L&#x27;architecture.</p>
+<p>◇ Les correctifs installés.</p>
+<p>◇ Les préconditions de vulnérabilité.</p>
+<p>Un exploit incompatible peut provoquer un crash du système.</p>
+<h4>45. Quelle est la différence entre une vulnérabilité locale et une vulnérabilité distante ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Une vulnérabilité locale nécessite généralement un accès préalable à la machine.</p>
+<p>Exemple : une élévation de privilèges Linux.</p>
+<p>Une vulnérabilité distante peut être exploitée depuis une autre machine via un service réseau exposé.</p>
+<p>Exemple : une vulnérabilité RCE dans un serveur Web accessible à distance.</p>
+<h2>Section 4 – Active Directory et Linux</h2>
+<p><em>Questions 46 à 63</em></p>
+<h4>46. Qu&#x27;est-ce qu&#x27;Active Directory ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Active Directory est un service d&#x27;annuaire Microsoft qui permet de gérer centralement les utilisateurs, ordinateurs, groupes et ressources d&#x27;un domaine Windows.</p>
+<p>Il facilite :</p>
+<p>◇ L&#x27;authentification.</p>
+<p>◇ La gestion des permissions.</p>
+<p>◇ L&#x27;application des stratégies de sécurité.</p>
+<p>◇ L&#x27;administration centralisée.</p>
+<h4>47. Quelle est la différence entre un Workgroup et un Domain ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Un Workgroup est un environnement dans lequel les machines sont généralement administrées individuellement.</p>
+<p>Un Domain est un environnement centralisé dans lequel les utilisateurs et ordinateurs sont administrés par Active Directory.</p>
+<h4>48. Qu&#x27;est-ce qu&#x27;un Domain Controller ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est un serveur Windows qui héberge les services Active Directory Domain Services.</p>
+<p>Il est responsable notamment de l&#x27;authentification des utilisateurs et de la gestion du domaine.</p>
+<h4>49. Qu&#x27;est-ce que Kerberos ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Kerberos est un protocole d&#x27;authentification basé sur des tickets.</p>
+<p>Il permet à un utilisateur de prouver son identité sans transmettre son mot de passe à chaque service.</p>
+<p>Il utilise principalement :</p>
+<p>◇ KDC. Key Distribution Center</p>
+<p>◇ TGT. Ticket Granting Ticket</p>
+<p>◇ TGS. Ticket Granting Service</p>
+<p>◇ Service Ticket.</p>
+<p>Le port standard est 88.</p>
+<h4>50. Expliquez le fonctionnement de Kerberos.</h4>
+<p><strong>Réponse :</strong></p>
+<p>Le processus simplifié est le suivant :</p>
+<p>1. L&#x27;utilisateur demande un TGT au KDC.</p>
+<p>2. Le KDC vérifie l&#x27;authentification et délivre un TGT.</p>
+<p>3. L&#x27;utilisateur utilise ce TGT pour demander un ticket de service.</p>
+<p>4. Le KDC délivre un Service Ticket.</p>
+<p>5. L&#x27;utilisateur présente ce ticket au service demandé.</p>
+<p>Cela permet une authentification centralisée sans envoyer le mot de passe à chaque service.</p>
+<h4>51. Qu&#x27;est-ce qu&#x27;un TGT ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>TGT signifie Ticket Granting Ticket.</p>
+<p>C&#x27;est un ticket délivré par le KDC qui permet à l&#x27;utilisateur de demander des tickets d&#x27;accès aux différents services du domaine.</p>
+<p>Il évite de devoir effectuer une authentification complète pour chaque service.</p>
+<h4>52. Qu&#x27;est-ce qu&#x27;une attaque Kerberoasting ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Kerberoasting consiste à demander des tickets de service Kerberos pour des comptes possédant un SPN (Service Principal Name), puis à tenter de casser hors ligne les données chiffrées du ticket.</p>
+<p>Si le mot de passe du compte de service est faible, il peut être retrouvé.</p>
+<p>La protection consiste à utiliser des mots de passe longs et robustes, des comptes de service gérés (gMSA) et des privilèges minimaux.</p>
+<h4>53. Qu&#x27;est-ce que l&#x27;AS-REP Roasting ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Cette attaque cible les comptes Active Directory pour lesquels la préauthentification Kerberos est désactivée.</p>
+<p>Un attaquant peut récupérer une réponse AS-REP et tenter de casser hors ligne les données d&#x27;authentification.</p>
+<p>La protection consiste à activer la préauthentification Kerberos et à utiliser des mots de passe robustes.</p>
+<h4>54. Quelle est la différence entre SAM et LSA Secrets ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>SAM (Security Account Manager) est une base de données Windows qui stocke les informations relatives aux comptes locaux, notamment leurs hashes de mots de passe.</p>
+<p>LSA Secrets est un mécanisme de stockage de secrets géré par Local Security Authority.</p>
+<p>Il peut contenir notamment :</p>
+<p>◇ Des secrets de comptes de services.</p>
+<p>◇ Certaines informations d&#x27;authentification.</p>
+<p>◇ Des secrets utilisés par Windows pour certaines opérations système.</p>
+<p>Les deux sont sensibles et doivent être protégés contre les accès non autorisés.</p>
+<h4>55. Qu&#x27;est-ce que NTLM ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>NTLM est une famille de mécanismes d&#x27;authentification Microsoft.</p>
+<p>Il utilise notamment des mécanismes challenge-response.</p>
+<p>Il est encore présent dans certains environnements Windows, mais Kerberos est généralement préféré dans les environnements Active Directory.</p>
+<h4>56. Quelle est la différence entre LDAP et LDAPS ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>LDAP est un protocole permettant d&#x27;accéder à un service d&#x27;annuaire et de le gérer.</p>
+<p>LDAPS utilise TLS pour protéger les communications LDAP.</p>
+<p>Ports habituels :</p>
+<p>◇ LDAP : 389.</p>
+<p>◇ LDAPS : 636.</p>
+<h4>57. Qu&#x27;est-ce qu&#x27;une GPO ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Group Policy Object est un ensemble de stratégies permettant d&#x27;appliquer des configurations de sécurité et d&#x27;administration à des utilisateurs et ordinateurs dans Active Directory.</p>
+<p>Exemples :</p>
+<p>◇ Politique de mots de passe.</p>
+<p>◇ Verrouillage de session.</p>
+<p>◇ Restrictions d&#x27;accès.</p>
+<p>◇ Configuration du pare-feu Windows.</p>
+<h4>58. Qu&#x27;est-ce qu&#x27;un mouvement latéral dans Active Directory ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est le déplacement d&#x27;un attaquant depuis une machine compromise vers d&#x27;autres machines ou comptes de l&#x27;environnement.</p>
+<p>Il peut exploiter :</p>
+<p>◇ Des identifiants compromis.</p>
+<p>◇ Des permissions excessives.</p>
+<p>◇ Des relations de confiance.</p>
+<p>◇ Des services accessibles à distance.</p>
+<p>L&#x27;objectif défensif est de limiter les privilèges et de surveiller les authentifications.</p>
+<h4>59. Quel est le rôle de BloodHound ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>BloodHound permet de cartographier les relations et les permissions dans Active Directory.</p>
+<p>Il utilise notamment des graphes pour identifier les chemins d&#x27;accès potentiels vers des comptes privilégiés.</p>
+<p>Il est utile pour les audits de sécurité AD et les tests d&#x27;intrusion autorisés.</p>
+<h4>60. Qu&#x27;est-ce que SMB ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>SMB (Server Message Block) est un protocole permettant le partage de fichiers, d&#x27;imprimantes et d&#x27;autres ressources réseau.</p>
+<p>Il est couramment utilisé dans les environnements Windows.</p>
+<p>Le port principal est 445.</p>
+<h4>61. Comment énumérer les partages SMB ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>On peut utiliser Nmap et smbclient.</p>
+<p>Exemple :</p>
+<pre><code>nmap -p445 --script smb-enum-shares TARGET</code></pre>
+<p>Ou :</p>
+<pre><code>smbclient -L //TARGET -N</code></pre>
+<p>Cela permet d&#x27;identifier les partages accessibles, selon les permissions et la configuration.</p>
+<h4>62. Quelle est la différence entre un utilisateur, un groupe et un administrateur dans Linux ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Un utilisateur est une identité utilisée pour accéder au système.</p>
+<p>Un groupe permet de regrouper plusieurs utilisateurs afin de gérer leurs permissions.</p>
+<p>Un administrateur possède des privilèges élevés, généralement via root ou sudo.</p>
+<h4>63. Quelles sont les commandes Linux importantes pour un pentester ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Voici quelques commandes essentielles :</p>
+<div class="table-wrap"><table><thead><tr><th>Commande</th><th>Utilité</th></tr></thead><tbody><tr><td>id</td><td>Identité et groupes</td></tr><tr><td>whoami</td><td>Utilisateur courant</td></tr><tr><td>uname -a</td><td>Informations kernel</td></tr><tr><td>ip a</td><td>Interfaces réseau</td></tr><tr><td>ss -tulpn</td><td>Ports en écoute</td></tr><tr><td>ps aux</td><td>Processus</td></tr><tr><td>sudo -l</td><td>Permissions sudo</td></tr><tr><td>find</td><td>Recherche de fichiers</td></tr><tr><td>getcap -r /</td><td>Recherche de capabilities</td></tr><tr><td>ls -la</td><td>Permissions des fichiers</td></tr></tbody></table></div>
+<h2>Section 5 – Méthodologie de test d&#x27;intrusion</h2>
+<p><em>Questions 64 à 75</em></p>
+<h4>64. Quelles sont les différentes phases d&#x27;un pentest ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Les principales phases sont :</p>
+<p>1. Préparation et définition du périmètre.</p>
+<p>2. Reconnaissance.</p>
+<p>3. Énumération.</p>
+<p>4. Identification des vulnérabilités.</p>
+<p>5. Exploitation contrôlée.</p>
+<p>6. Évaluation de l&#x27;impact.</p>
+<p>7. Post-exploitation autorisée.</p>
+<p>8. Rédaction du rapport.</p>
+<p>9. Présentation des recommandations.</p>
+<h4>65. Quelle est la différence entre Vulnerability Assessment et Penetration Testing ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Le Vulnerability Assessment consiste à identifier et évaluer les vulnérabilités d&#x27;un système.</p>
+<p>Le Penetration Testing va plus loin en vérifiant, dans les limites autorisées, si certaines vulnérabilités sont réellement exploitables et quel est leur impact.</p>
+<h4>66. Quelle est la différence entre Black Box, Grey Box et White Box ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>◇ Black Box : le pentester possède très peu d&#x27;informations initiales.</p>
+<p>◇ Grey Box : il possède certaines informations ou certains accès.</p>
+<p>◇ White Box : il dispose d&#x27;informations détaillées sur l&#x27;environnement, l&#x27;architecture ou le code source.</p>
+<h4>67. Qu&#x27;est-ce que le Scope d&#x27;un pentest ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Le Scope définit les limites du test.</p>
+<p>Il précise :</p>
+<p>◇ Les adresses IP autorisées.</p>
+<p>◇ Les domaines concernés.</p>
+<p>◇ Les applications à tester.</p>
+<p>◇ Les techniques autorisées.</p>
+<p>◇ Les périodes de test.</p>
+<p>◇ Les actions interdites.</p>
+<p>Il est essentiel de le respecter pour éviter tout impact non autorisé.</p>
+<h4>68. Qu&#x27;est-ce qu&#x27;un Proof of Concept ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Un Proof of Concept est une démonstration technique qui prouve qu&#x27;une vulnérabilité peut être exploitée dans des conditions précises.</p>
+<p>Il doit être aussi limité que possible et ne pas provoquer de dommages inutiles.</p>
+<h4>69. Comment évaluer la criticité d&#x27;une vulnérabilité ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>J&#x27;utilise notamment le CVSS, qui prend en compte plusieurs critères :</p>
+<p>◇ Vecteur d&#x27;attaque.</p>
+<p>◇ Complexité de l&#x27;attaque.</p>
+<p>◇ Privilèges nécessaires.</p>
+<p>◇ Interaction utilisateur.</p>
+<p>◇ Impact sur la confidentialité.</p>
+<p>◇ Impact sur l&#x27;intégrité.</p>
+<p>◇ Impact sur la disponibilité.</p>
+<p>Je prends aussi en considération le contexte métier et l&#x27;exposition réelle du système.</p>
+<h4>70. Qu&#x27;est-ce que le CVSS ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>CVSS signifie Common Vulnerability Scoring System.</p>
+<p>C&#x27;est un standard permettant d&#x27;attribuer un score de sévérité à une vulnérabilité.</p>
+<p>La version actuelle de référence est CVSS 4.0.</p>
+<p>Les catégories de sévérité habituelles sont :</p>
+<p>◇ None : 0.</p>
+<p>◇ Low : 0.1 à 3.9.</p>
+<p>◇ Medium : 4.0 à 6.9.</p>
+<p>◇ High : 7.0 à 8.9.</p>
+<p>◇ Critical : 9.0 à 10.0.</p>
+<h4>71. Que doit contenir un rapport de pentest ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Un rapport professionnel doit contenir :</p>
+<p>1. Résumé exécutif.</p>
+<p>2. Périmètre du test.</p>
+<p>3. Méthodologie utilisée.</p>
+<p>4. Résultats détaillés.</p>
+<p>5. Description des vulnérabilités.</p>
+<p>6. Niveau de criticité.</p>
+<p>7. Preuves techniques.</p>
+<p>8. Impact potentiel.</p>
+<p>9. Recommandations de correction.</p>
+<p>10. Conclusion.</p>
+<h4>72. Comment rédiger une vulnérabilité dans un rapport ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je structure chaque vulnérabilité avec :</p>
+<p>◇ Titre.</p>
+<p>◇ Description.</p>
+<p>◇ Actif concerné.</p>
+<p>◇ Niveau de criticité.</p>
+<p>◇ Étapes de reproduction.</p>
+<p>◇ Preuves et captures d&#x27;écran.</p>
+<p>◇ Impact.</p>
+<p>◇ Recommandations.</p>
+<p>Par exemple : une IDOR permettant à un utilisateur de consulter les informations d&#x27;un autre utilisateur.</p>
+<h4>73. Que faites-vous si vous trouvez une vulnérabilité critique pendant un pentest ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie d&#x27;abord sa validité sans provoquer de dommages.</p>
+<p>Ensuite :</p>
+<p>1. Je documente les preuves.</p>
+<p>2. J&#x27;évalue son impact.</p>
+<p>3. J&#x27;informe rapidement le responsable selon les règles d&#x27;engagement.</p>
+<p>4. Je respecte le périmètre et les limites du test.</p>
+<p>5. Je propose des mesures de remédiation.</p>
+<h4>74. Pourquoi la phase de post-exploitation est-elle importante ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Elle permet de comprendre l&#x27;impact réel d&#x27;une compromission.</p>
+<p>On peut notamment vérifier :</p>
+<p>◇ Le niveau de privilèges obtenu.</p>
+<p>◇ Les ressources accessibles.</p>
+<p>◇ Les possibilités de mouvement latéral.</p>
+<p>◇ Les données exposées.</p>
+<p>Toutes ces actions doivent être explicitement autorisées.</p>
+<h4>75. Quelle est la différence entre Red Team et Pentest ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Un pentest cherche principalement à identifier et démontrer les vulnérabilités d&#x27;un périmètre défini.</p>
+<p>Une opération Red Team simule des adversaires réels afin d&#x27;évaluer la capacité globale d&#x27;une organisation à prévenir, détecter et répondre aux attaques.</p>
+<p>La Red Team peut intégrer :</p>
+<p>◇ Techniques d&#x27;intrusion.</p>
+<p>◇ Ingénierie sociale autorisée.</p>
+<p>◇ Mouvement latéral.</p>
+<p>◇ Évasion des mécanismes de détection.</p>
+<p>◇ Évaluation des capacités du SOC.</p>
+<h2>Section 6 – Audit de configuration et Forensics</h2>
+<p><em>Questions 76 à 90</em></p>
+<h4>76. Qu&#x27;est-ce qu&#x27;un audit de configuration ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est une vérification des configurations d&#x27;un système afin d&#x27;identifier les mauvaises pratiques et les faiblesses de sécurité.</p>
+<p>Exemples :</p>
+<p>◇ Permissions excessives.</p>
+<p>◇ Services inutiles activés.</p>
+<p>◇ Mauvaise configuration SSH.</p>
+<p>◇ Absence de mises à jour.</p>
+<p>◇ Politiques de mots de passe faibles.</p>
+<p>◇ Ports inutilement exposés.</p>
+<h4>77. Quelle est la différence entre Nessus et OpenVAS ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Ce sont deux scanners de vulnérabilités.</p>
+<p>◇ Nessus est une solution développée par Tenable.</p>
+<p>◇ OpenVAS est un scanner de vulnérabilités faisant partie de Greenbone Vulnerability Management.</p>
+<p>Ils permettent notamment d&#x27;identifier des vulnérabilités connues, des versions obsolètes et des erreurs de configuration.</p>
+<h4>78. Qu&#x27;est-ce qu&#x27;un CVE ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>CVE signifie Common Vulnerabilities and Exposures.</p>
+<p>C&#x27;est un identifiant unique attribué à une vulnérabilité connue.</p>
+<p>Exemple :</p>
+<pre><code>CVE-2021-44228</code></pre>
+<p>Il correspond à la vulnérabilité Log4Shell.</p>
+<p>Les CVE permettent aux chercheurs et aux équipes de sécurité de référencer les vulnérabilités de manière standardisée.</p>
+<h4>79. Quelle est la différence entre CVE et CVSS ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>CVE identifie une vulnérabilité.</p>
+<p>CVSS évalue sa sévérité à l&#x27;aide d&#x27;un score.</p>
+<p>Exemple : une vulnérabilité peut avoir un identifiant CVE et un score CVSS de 9.8.</p>
+<h4>80. Qu&#x27;est-ce que le Hardening ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Le Hardening consiste à renforcer la sécurité d&#x27;un système en réduisant sa surface d&#x27;attaque.</p>
+<p>Exemples :</p>
+<p>◇ Désactiver les services inutiles.</p>
+<p>◇ Appliquer les correctifs.</p>
+<p>◇ Configurer correctement le pare-feu.</p>
+<p>◇ Restreindre les permissions.</p>
+<p>◇ Sécuriser SSH.</p>
+<p>◇ Activer les journaux de sécurité.</p>
+<h4>81. Qu&#x27;est-ce qu&#x27;un SIEM ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>SIEM signifie Security Information and Event Management.</p>
+<p>Il permet de centraliser, corréler et analyser les événements de sécurité provenant de différentes sources.</p>
+<p>Exemples :</p>
+<p>◇ Splunk.</p>
+<p>◇ Microsoft Sentinel.</p>
+<p>◇ Elastic Security.</p>
+<p>Il aide les analystes SOC à détecter des activités suspectes.</p>
+<h4>82. Quelle est la différence entre IDS et IPS ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Un IDS (Intrusion Detection System) détecte les activités suspectes et génère des alertes.</p>
+<p>Un IPS (Intrusion Prevention System) peut également bloquer les activités malveillantes.</p>
+<p>Exemple : un IDS détecte une tentative d&#x27;exploitation, tandis qu&#x27;un IPS peut bloquer le trafic correspondant.</p>
+<h4>83. Qu&#x27;est-ce que le Digital Forensics ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>La Digital Forensics est une discipline qui consiste à collecter, préserver, analyser et présenter des preuves numériques dans le cadre d&#x27;une investigation.</p>
+<p>Elle peut concerner :</p>
+<p>◇ Les disques durs.</p>
+<p>◇ La mémoire RAM.</p>
+<p>◇ Les journaux système.</p>
+<p>◇ Les captures réseau.</p>
+<p>◇ Les fichiers suspects.</p>
+<p>◇ Les appareils mobiles.</p>
+<h4>84. Quelle est la différence entre la Forensics mémoire et la Forensics disque ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>La Forensics mémoire analyse la RAM afin de retrouver des informations volatiles.</p>
+<p>Exemples :</p>
+<p>◇ Processus actifs.</p>
+<p>◇ Connexions réseau.</p>
+<p>◇ Certaines données présentes en mémoire.</p>
+<p>◇ Artefacts d&#x27;exécution.</p>
+<p>La Forensics disque analyse les données persistantes.</p>
+<p>Exemples :</p>
+<p>◇ Fichiers supprimés.</p>
+<p>◇ Journaux.</p>
+<p>◇ Métadonnées.</p>
+<p>◇ Historique des fichiers.</p>
+<h4>85. Qu&#x27;est-ce que la Chain of Custody ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>La chaîne de conservation des preuves est un processus permettant de documenter toutes les opérations effectuées sur une preuve numérique.</p>
+<p>Elle permet de garantir :</p>
+<p>◇ L&#x27;origine de la preuve.</p>
+<p>◇ Son intégrité.</p>
+<p>◇ Les personnes qui l&#x27;ont manipulée.</p>
+<p>◇ Les dates des opérations.</p>
+<p>◇ Les transferts et accès.</p>
+<p>Elle est essentielle pour préserver la valeur probante des éléments collectés.</p>
+<h4>86. Pourquoi utiliser SHA-256 pendant une investigation Forensics ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>SHA-256 permet de calculer une empreinte numérique d&#x27;un fichier ou d&#x27;une image disque.</p>
+<p>On peut comparer les empreintes avant et après une opération afin de vérifier que les données n&#x27;ont pas été modifiées.</p>
+<p>Exemple :</p>
+<pre><code>sha256sum evidence.img</code></pre>
+<p>Si les empreintes sont identiques, cela constitue un indicateur fort que le contenu est resté identique.</p>
+<h4>87. Qu&#x27;est-ce qu&#x27;un IOC ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>IOC signifie Indicator of Compromise.</p>
+<p>C&#x27;est un indicateur pouvant signaler une compromission d&#x27;un système.</p>
+<p>Exemples :</p>
+<p>◇ Adresse IP malveillante.</p>
+<p>◇ Domaine suspect.</p>
+<p>◇ Hash d&#x27;un malware.</p>
+<p>◇ Fichier malveillant.</p>
+<p>◇ Clé de registre suspecte.</p>
+<p>◇ Artefact d&#x27;exécution.</p>
+<p>Les IOC sont utilisés pour rechercher des traces d&#x27;attaque.</p>
+<h4>88. Qu&#x27;est-ce que Volatility ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Volatility est un framework utilisé pour analyser les dumps mémoire.</p>
+<p>Il permet notamment d&#x27;identifier :</p>
+<p>◇ Les processus.</p>
+<p>◇ Les connexions réseau.</p>
+<p>◇ Les modules chargés.</p>
+<p>◇ Les informations système.</p>
+<p>◇ Certains artefacts liés aux activités malveillantes.</p>
+<p>Exemple avec Volatility 3 :</p>
+<pre><code>vol -f memory.dmp windows.pslist</code></pre>
+<p>Cette commande permet d&#x27;énumérer les processus présents dans une capture mémoire Windows.</p>
+<h4>89. Qu&#x27;est-ce que Wireshark et à quoi sert-il ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Wireshark est un outil d&#x27;analyse du trafic réseau.</p>
+<p>Il permet de capturer et d&#x27;analyser les paquets échangés entre différentes machines.</p>
+<p>Il est utile pour :</p>
+<p>◇ Identifier les protocoles.</p>
+<p>◇ Analyser les connexions TCP.</p>
+<p>◇ Examiner les requêtes DNS.</p>
+<p>◇ Diagnostiquer des problèmes réseau.</p>
+<p>◇ Détecter des communications suspectes.</p>
+<p>Exemple de filtre :</p>
+<pre><code>ip.addr == 192.168.1.10</code></pre>
+<p>Ce filtre affiche les paquets impliquant cette adresse IP.</p>
+<h4>90. Comment réagir face à un incident de sécurité ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je suivrais une méthodologie structurée de réponse à incident :</p>
+<p>1. <strong>Préparation :</strong> disposer des procédures et outils nécessaires.</p>
+<p>2. <strong>Identification :</strong> détecter et analyser l&#x27;incident.</p>
+<p>3. <strong>Containment :</strong> limiter la propagation de l&#x27;attaque.</p>
+<p>4. <strong>Éradication :</strong> supprimer la cause de la compromission.</p>
+<p>5. <strong>Recovery :</strong> restaurer les systèmes de manière sécurisée.</p>
+<p>6. <strong>Lessons Learned :</strong> analyser l&#x27;incident et améliorer les défenses.</p>
+<p>Il faut également préserver les preuves numériques et documenter toutes les actions.</p>
+<h2>Conseils pour réussir ton entretien PFE Offensive Security</h2>
+<p>Pour un poste junior en sécurité offensive, le recruteur ne cherche pas nécessairement quelqu&#x27;un qui connaît tous les exploits par cœur.</p>
+<p>Il veut surtout vérifier que tu sais :</p>
+<p>◇ Expliquer les fondamentaux réseau et système.</p>
+<p>◇ Comprendre les vulnérabilités Web.</p>
+<p>◇ Utiliser correctement Nmap, Burp Suite, FFUF et SQLmap.</p>
+<p>◇ Effectuer une reconnaissance méthodique.</p>
+<p>◇ Comprendre les mécanismes d&#x27;authentification Windows et Linux.</p>
+<p>◇ Identifier des pistes d&#x27;élévation de privilèges.</p>
+<p>◇ Expliquer l&#x27;impact d&#x27;une vulnérabilité.</p>
+<p>◇ Rédiger un rapport de pentest compréhensible.</p>
+<p>◇ Respecter le périmètre et les règles d&#x27;engagement.</p>
+<h3>Les 15 sujets que je te conseille de maîtriser en priorité</h3>
+<p><strong>Progression de révision</strong></p>
+<h2>0/15</h2>
+<p>TCP, UDP, DNS, ARP et modèle OSI</p>
+<p>Nmap : scan de ports, services et versions</p>
+<p>Reconnaissance passive et active</p>
+<p>Subdomain Enumeration</p>
+<p>FFUF et Directory Bruteforcing</p>
+<p>SQL Injection, XSS, SSRF et IDOR</p>
+<p>JWT et sécurité des API</p>
+<p>Hashcat, John et NTLM</p>
+<p>Linux : SUID, sudo, cron et capabilities</p>
+<p>Linux Privilege Escalation</p>
+<p>Active Directory et Kerberos</p>
+<p>Kerberoasting et AS-REP Roasting</p>
+<p>SMB, LDAP, SAM et LSA Secrets</p>
+<p>Méthodologie et rédaction d&#x27;un rapport de pentest</p>
+<p>CVSS, CVE et recommandations de remédiation</p>
+<p><strong>Mon conseil pour ton PFE :</strong> ne mémorise pas uniquement les réponses. Pour chaque sujet, sois capable de donner une définition, d&#x27;expliquer son fonctionnement, de citer un outil et de donner un exemple pratique.</p>
+<p>Tu peux ainsi montrer au recruteur que tu as une véritable démarche de pentester junior, et pas simplement des connaissances théoriques.</p>
+  </article>
+  <nav class="pager" aria-label="More writeups"><a class="prev" href="code-review-jwt-shopping-app-report.html">← JWT shopping app: pentest report</a><a class="next" href="interview-prep-200-questions.html">Interview prep: 200 questions with answers →</a></nav>
+</main>
+<footer><div class="wrap"><p>Abdellah El Yazidi, aka MOKIR. For education and legal testing only.</p></div></footer>
+</body>
+</html>

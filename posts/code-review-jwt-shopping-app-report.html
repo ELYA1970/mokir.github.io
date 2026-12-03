@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JWT shopping app: pentest report | MOKIR</title>
+<meta name="description" content="Rapport de test d&#x27;intrusion black box complet : résumé exécutif, vulnérabilités, preuves et remédiations.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/mokir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0f14;--panel:#101620;--line:#1f2b3a;--text:#d5dde8;--dim:#7d8da1;--amber:#ffb454;--red:#ff5f6d;--cyan:#5ccfe6;--violet:#c792ea;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono);max-width:60rem}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--text)}
+.post-head{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.crumb{font:400 .82rem var(--mono);color:var(--dim);margin:0 0 1rem}
+.crumb a{color:var(--dim)}
+h1,h2,h3,h4,h5{font-family:var(--mono);line-height:1.25}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .8rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--amber)}
+h3{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--amber)}
+h4,h5{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--text)}
+.lede{color:var(--dim);margin:0 0 1rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:600 .78rem var(--mono);color:var(--dim)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}
+.tags span{font-weight:400;margin-right:.6rem}
+article p{margin:.35rem 0}
+article ul{margin:.4rem 0 .8rem;padding-left:1.3rem}
+article li{margin:.15rem 0}
+article li::marker{color:var(--amber)}
+article code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.05rem .3rem}
+article pre{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:.8rem 1rem;overflow-x:auto;margin:.8rem 0}
+article pre code{background:none;border:0;padding:0;font-size:.85rem;line-height:1.55;white-space:pre}
+figure{margin:1rem 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000}
+hr{border:0;border-top:1px dashed var(--line);margin:2rem 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:50%}
+th,td{border:1px solid var(--line);padding:.4rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--mono);color:var(--amber);font-weight:600}
+.related{border:1px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.95rem}
+.related b{font:600 .85rem var(--mono);color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;font:600 .85rem var(--mono)}
+.pager a{text-decoration:none;max-width:48%}
+.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+@media (max-width:40rem){.nav .wrap{gap:1rem;font-size:.8rem}.post-head{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">~/elyazidi</a>
+  <a href="../index.html#writeups">Writeups</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#contact">Contact</a>
+</div></header>
+<main class="wrap">
+  <div class="post-head">
+    <p class="crumb"><a href="../index.html#writeups">writeups</a> / <a href="code-review-jwt-shopping-app.html">Code review challenge: JWT shopping app</a></p>
+    <h1>JWT shopping app: pentest report</h1>
+    <p class="lede">Rapport de test d&#x27;intrusion black box complet : résumé exécutif, vulnérabilités, preuves et remédiations.</p>
+    <div class="meta"><time datetime="2026-11-12">2026-11-12</time><span class="pill">CTF</span><span class="pill medium">medium</span><span class="tags"><span>#report</span><span>#jwt</span><span>#rce</span></span></div>
+  </div>
+  
+  <article>
+<p>Voici un exemple complet de rapport de pentest, formulé intégralement en méthodologie black box, intégrant toutes les étapes qu&#x27;on a validées ensemble (reconnaissance, JWT, RCE confirmée par lecture de fichiers).</p>
+<h2>Rapport de Test d&#x27;Intrusion</h2>
+<p><strong>Client :</strong> [Nom de l&#x27;entreprise]</p>
+<p> <strong>Système cible :</strong> SVCAPP4 — Application web &quot;Shopping Platform&quot;</p>
+<p> <strong>Adresse IP cible :</strong> 192.168.56.120</p>
+<p> <strong>Date du test :</strong> [date]</p>
+<p> <strong>Testeur :</strong> [Votre nom]</p>
+<p> <strong>Type d&#x27;évaluation :</strong> Test d&#x27;intrusion black box</p>
+<p> <strong>Portée :</strong> Application web et système hôte associé</p>
+<h3>1. Résumé exécutif</h3>
+<p>Un test d&#x27;intrusion black box a été mené sur l&#x27;application web &quot;Shopping Platform&quot; hébergée sur la machine cible 192.168.56.120. L&#x27;évaluation a révélé plusieurs vulnérabilités critiques permettant un contournement complet de l&#x27;authentification, une élévation de privilèges vers un compte administrateur, et l&#x27;exécution de commandes arbitraires sur le système sous-jacent (RCE), confirmée par la lecture de fichiers système sensibles tels que <code>/etc/passwd</code>.</p>
+<p><strong>Niveau de risque global : Critique</strong></p>
+<p>La chaîne d&#x27;exploitation complète ne nécessite aucun identifiant valide au départ et peut être reproduite par un attaquant externe disposant d&#x27;un simple accès réseau à l&#x27;application.</p>
+<h3>2. Méthodologie</h3>
+<p>Le test a suivi une approche structurée en boîte noire, sans connaissance préalable de l&#x27;infrastructure ni accès aux identifiants ou au code source :</p>
+<p>1. Reconnaissance réseau (scan de ports, identification des services)</p>
+<p>2. Énumération de l&#x27;application web</p>
+<p>3. Analyse du mécanisme de session (cookie JWT)</p>
+<p>4. Tests d&#x27;authentification et de contrôle d&#x27;accès</p>
+<p>5. Fuzzing des paramètres applicatifs</p>
+<p>6. Exploitation des vulnérabilités identifiées</p>
+<p>7. Post-exploitation et vérification d&#x27;impact</p>
+<h3>3. Reconnaissance</h3>
+<h4>3.1 Scan de ports</h4>
+<pre><code>nmap -sV -p- 192.168.56.120</code></pre>
+<p>Résultats pertinents :</p>
+<div class="table-wrap"><table><thead><tr><th>Port</th><th>Service</th></tr></thead><tbody><tr><td>22/tcp</td><td>SSH (OpenSSH)</td></tr><tr><td>8080/tcp</td><td>HTTP (application web)</td></tr></tbody></table></div>
+<h4>3.2 Énumération de l&#x27;application</h4>
+<p>Navigation manuelle de l&#x27;application a révélé les points d&#x27;entrée suivants :</p>
+<ul><li><code>/login.php</code> — formulaire d&#x27;authentification</li><li><code>/index.php</code> — page d&#x27;accueil (protégée par session)</li><li><code>/profile.php?id=</code> — pages de profil utilisateur, paramètre <code>id</code> manipulable</li><li><code>/admin.php</code> — panneau d&#x27;administration (accès restreint)</li><li><code>/logout.php</code></li></ul>
+<h4>3.3 Analyse du cookie de session</h4>
+<p>Après connexion avec un identifiant arbitraire sur <code>/login.php</code>, un cookie <code>jwt</code> est émis. Le décodage Base64 des deux premiers segments (header, payload — sans vérification de signature) révèle la structure :</p>
+<pre><code>Header:  {&quot;typ&quot;:&quot;JWT&quot;,&quot;alg&quot;:&quot;HS256&quot;}
+Payload: {&quot;auth&quot;:&quot;false&quot;,&quot;username&quot;:&quot;&lt;valeur_soumise&gt;&quot;}</code></pre>
+<p>Observation clé : le champ <code>username</code> reflète exactement la valeur soumise dans le formulaire, sans aucune validation contre une base d&#x27;utilisateurs existante, et le champ <code>auth</code> reste à <code>&quot;false&quot;</code> quelle que soit la valeur fournie — aucun mécanisme de vérification de mot de passe n&#x27;est observable.</p>
+<h3>4. Vulnérabilités identifiées</h3>
+<h4>4.1 Authentification insuffisante (Critique)</h4>
+<p><strong>Description :</strong> Le formulaire de connexion émet un token de session valide pour n&#x27;importe quel nom d&#x27;utilisateur soumis, sans vérification effective du mot de passe fourni.</p>
+<p> <strong>Impact :</strong> Un attaquant peut obtenir une session pour n&#x27;importe quelle identité sans connaître aucun mot de passe.</p>
+<p> <strong>Recommandation :</strong> Implémenter une vérification serveur réelle des identifiants (hash + sel).</p>
+<h4>4.2 Clé de signature JWT faible (Critique)</h4>
+<p><strong>Description :</strong> Le token de session intercepté a été soumis à une attaque par dictionnaire hors-ligne contre sa signature HMAC-SHA256 (<code>hashcat -m 16500</code>, wordlist rockyou.txt). La clé secrète s&#x27;est révélée triviale à deviner.</p>
+<p> <strong>Impact :</strong> Possibilité de forger n&#x27;importe quel token valide, avec n&#x27;importe quelle valeur de <code>username</code> et <code>auth</code>, sans jamais passer par le formulaire de connexion.</p>
+<p> <strong>Preuve de concept :</strong> Un token forgé avec <code>auth: true</code> a permis l&#x27;accès à <code>/index.php</code>, auparavant protégé.</p>
+<p> <strong>Recommandation :</strong> Utiliser une clé de signature aléatoire d&#x27;au moins 256 bits, stockée de façon sécurisée (variable d&#x27;environnement, gestionnaire de secrets), et envisager un algorithme asymétrique (RS256).</p>
+<h4>4.3 Contrôle d&#x27;accès basé uniquement sur des données côté client (Critique)</h4>
+<p><strong>Description :</strong> L&#x27;accès au panneau <code>/admin.php</code> est conditionné uniquement par la valeur du champ <code>username</code> contenue dans le token de session — une donnée entièrement falsifiable une fois la clé de signature obtenue (cf. 4.2).</p>
+<p> <strong>Impact :</strong> Élévation de privilèges vers un rôle administrateur sans autorisation légitime, après identification du nom d&#x27;utilisateur administrateur via l&#x27;énumération des profils (<code>/profile.php?id=</code>).</p>
+<p> <strong>Recommandation :</strong> Lier les autorisations à une source de vérité côté serveur (base de données, session stockée serveur), jamais à une donnée présente dans un token côté client.</p>
+<h4>4.4 Exécution de commande arbitraire via la fonctionnalité &quot;Ping Scan&quot; (Critique)</h4>
+<p><strong>Description :</strong> Une fois l&#x27;accès administrateur obtenu, la fonctionnalité de ping du panneau d&#x27;administration s&#x27;est révélée vulnérable à une injection de commande système. Un filtrage par liste noire de caractères et de sous-chaînes a été entièrement contourné via la technique d&#x27;expansion de variable shell <code>${IFS}</code>, qui permet de substituer les espaces interdits sans utiliser le caractère littéral bloqué.</p>
+<p><strong>Preuve de concept :</strong></p>
+<pre><code>127.0.0.1;nl${IFS}/etc/passwd</code></pre>
+<p>Résultat obtenu : affichage complet du contenu de <code>/etc/passwd</code>, confirmant une exécution de commande arbitraire dans le contexte du serveur web (utilisateur <code>www-data</code>).</p>
+<p><strong>Impact :</strong> Compromission complète de la confidentialité et de l&#x27;intégrité du système hôte. Capacité à lire tout fichier accessible au compte <code>www-data</code>, à énumérer la structure du système, et à exécuter toute commande supplémentaire dans ce contexte.</p>
+<p><strong>Recommandation :</strong></p>
+<p>◇ Ne jamais construire de commande shell à partir d&#x27;une entrée utilisateur brute.</p>
+<p>◇ Remplacer le filtrage par liste noire par une validation stricte par liste blanche (expression régulière validant un format IP/hostname).</p>
+<p>◇ Utiliser <code>escapeshellarg()</code> à minima, ou une bibliothèque réseau native ne passant pas par un shell.</p>
+<p>◇ Exécuter les processus serveur avec le principe du moindre privilège.</p>
+<h4>4.5 Scripts intersites (XSS) via le nom d&#x27;utilisateur (Élevé)</h4>
+<p><strong>Description :</strong> Le nom d&#x27;utilisateur, entièrement contrôlé par le client lors de la connexion, est réaffiché sans échappement HTML sur plusieurs pages de l&#x27;application.</p>
+<p> <strong>Recommandation :</strong> Échapper systématiquement (<code>htmlspecialchars()</code>) toute donnée utilisateur avant son affichage.</p>
+<h4>4.6 XSS réfléchi via le paramètre id (Moyen)</h4>
+<p><strong>Description :</strong> Le paramètre <code>id</code> de <code>/profile.php</code> est réinjecté sans échappement dans un attribut HTML.</p>
+<p> <strong>Recommandation :</strong> Échapper les sorties, valider strictement le type de donnée attendu (entier).</p>
+<h4>4.7 Attributs de cookie de session manquants (Moyen)</h4>
+<p><strong>Description :</strong> Le cookie de session JWT est émis sans les attributs <code>HttpOnly</code>, <code>Secure</code>, et <code>SameSite</code>.</p>
+<p> <strong>Impact :</strong> Aggrave l&#x27;impact d&#x27;un XSS (vol de session possible) et expose à des attaques CSRF.</p>
+<p> <strong>Recommandation :</strong> Ajouter ces attributs lors de l&#x27;émission du cookie.</p>
+<h4>4.8 Absence de protection CSRF (Moyen)</h4>
+<p><strong>Description :</strong> Aucun jeton anti-CSRF n&#x27;est présent sur les formulaires sensibles, notamment celui du panneau d&#x27;administration.</p>
+<p> <strong>Recommandation :</strong> Implémenter un jeton CSRF unique par session/formulaire.</p>
+<h4>4.9 Divulgation d&#x27;informations via messages d&#x27;erreur (Faible)</h4>
+<p><strong>Description :</strong> Les erreurs PHP détaillées (chemins de fichiers, traces) sont visibles publiquement.</p>
+<p> <strong>Recommandation :</strong> Désactiver l&#x27;affichage des erreurs en environnement de production ; journaliser côté serveur uniquement.</p>
+<h3>5. Chaîne d&#x27;exploitation (Proof of Concept)</h3>
+<p>1. Connexion au formulaire de login avec un identifiant arbitraire → obtention d&#x27;un cookie JWT non authentifié.</p>
+<p>2. Interception et décodage du JWT, identification de la structure du payload.</p>
+<p>3. Craquage hors-ligne de la clé de signature HMAC via attaque par dictionnaire.</p>
+<p>4. Énumération des profils utilisateurs via <code>/profile.php?id=</code> pour identifier le compte administrateur légitime.</p>
+<p>5. Forge d&#x27;un nouveau JWT avec <code>auth: true</code> et le nom d&#x27;utilisateur administrateur identifié.</p>
+<p>6. Accès au panneau <code>/admin.php</code> grâce au token forgé.</p>
+<p>7. Exploitation de l&#x27;injection de commande via le champ de ping (bypass <code>${IFS}</code>).</p>
+<p>8. Confirmation de l&#x27;exécution de commande arbitraire par lecture de <code>/etc/passwd</code>.</p>
+<p>9. [Étape suivante à documenter selon votre progression : élévation de privilèges, accès root, récupération du flag]</p>
+<h3>6. Tableau récapitulatif des risques</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Vulnérabilité</th><th>Sévérité</th><th>CVSS approx.</th></tr></thead><tbody><tr><td>1</td><td>Authentification insuffisante</td><td>Critique</td><td>9.1</td></tr><tr><td>2</td><td>Clé de signature JWT faible</td><td>Critique</td><td>9.8</td></tr><tr><td>3</td><td>Contrôle d&#x27;accès côté client</td><td>Critique</td><td>9.1</td></tr><tr><td>4</td><td>Injection de commande (RCE)</td><td>Critique</td><td>10.0</td></tr><tr><td>5</td><td>XSS via nom d&#x27;utilisateur</td><td>Élevé</td><td>7.2</td></tr><tr><td>6</td><td>XSS réfléchi (paramètre id)</td><td>Moyen</td><td>6.1</td></tr><tr><td>7</td><td>Cookies non sécurisés</td><td>Moyen</td><td>5.4</td></tr><tr><td>8</td><td>Absence CSRF</td><td>Moyen</td><td>5.4</td></tr><tr><td>9</td><td>Divulgation d&#x27;erreurs</td><td>Faible</td><td>3.1</td></tr></tbody></table></div>
+<h3>7. Recommandations générales</h3>
+<p>◇ Revue de sécurité du code avant toute mise en production</p>
+<p>◇ Mise en place d&#x27;un WAF en défense complémentaire (jamais en remplacement des correctifs)</p>
+<p>◇ Formation de l&#x27;équipe de développement sur l&#x27;OWASP Top 10</p>
+<p>◇ Mise en place d&#x27;un processus de gestion des secrets (vault, variables d&#x27;environnement chiffrées)</p>
+<p>◇ Tests de sécurité automatisés intégrés au pipeline CI/CD</p>
+<p>Voulez-vous que je transforme ce rapport en document Word formaté, prêt à être présenté le jour de l&#x27;entretien ?</p>
+<figure><a href="img/code-review-jwt-shopping-app-report-01.webp" target="_blank"><img src="img/code-review-jwt-shopping-app-report-01.webp" width="888" height="453" loading="lazy" alt="Screenshot 1 from code-review-jwt-shopping-app-report"></a></figure>
+<p>Hadi 7tina biha executable f target system</p>
+<figure><a href="img/code-review-jwt-shopping-app-report-02.webp" target="_blank"><img src="img/code-review-jwt-shopping-app-report-02.webp" width="881" height="477" loading="lazy" alt="Screenshot 2 from code-review-jwt-shopping-app-report"></a></figure>
+<p>hadi executina bih rev shell</p>
+<p>bach y7el lina port 8080 d ssh</p>
+<p>hadi li te7t raha sab9a lilfo9 we run the listener and then we connect from the command injected in web service</p>
+<figure><a href="img/code-review-jwt-shopping-app-report-03.webp" target="_blank"><img src="img/code-review-jwt-shopping-app-report-03.webp" width="900" height="117" loading="lazy" alt="Screenshot 3 from code-review-jwt-shopping-app-report"></a></figure>
+<p>hna gal lia bli binding tra f local host exactly on port 8888</p>
+<figure><a href="img/code-review-jwt-shopping-app-report-04.webp" target="_blank"><img src="img/code-review-jwt-shopping-app-report-04.webp" width="656" height="173" loading="lazy" alt="Screenshot 4 from code-review-jwt-shopping-app-report"></a></figure>
+<p>ssh-keygen -f &#x27;/home/kali/.ssh/known_hosts&#x27; -R &#x27;[127.0.0.1]:8888&#x27;</p>
+<figure><a href="img/code-review-jwt-shopping-app-report-05.webp" target="_blank"><img src="img/code-review-jwt-shopping-app-report-05.webp" width="782" height="300" loading="lazy" alt="Screenshot 5 from code-review-jwt-shopping-app-report"></a></figure>
+<p>uploading linpeas to target machine to scan for possible attack vectors to privesc</p>
+<figure><a href="img/code-review-jwt-shopping-app-report-06.webp" target="_blank"><img src="img/code-review-jwt-shopping-app-report-06.webp" width="552" height="105" loading="lazy" alt="Screenshot 6 from code-review-jwt-shopping-app-report"></a></figure>
+<figure><a href="img/code-review-jwt-shopping-app-report-07.webp" target="_blank"><img src="img/code-review-jwt-shopping-app-report-07.webp" width="982" height="573" loading="lazy" alt="Screenshot 7 from code-review-jwt-shopping-app-report"></a></figure>
+<p>echo &#x27;os.execute(&quot;chmod +s /bin/bash&quot;)&#x27; &gt; /tmp/x.lua</p>
+<p>pandoc /dev/null -L /tmp/x.lua -o /dev/null</p>
+<p>/bin/bash -p</p>
+<p>id</p>
+<figure><a href="img/code-review-jwt-shopping-app-report-08.webp" target="_blank"><img src="img/code-review-jwt-shopping-app-report-08.webp" width="692" height="315" loading="lazy" alt="Screenshot 8 from code-review-jwt-shopping-app-report"></a></figure>
+<figure><a href="img/code-review-jwt-shopping-app-report-09.webp" target="_blank"><img src="img/code-review-jwt-shopping-app-report-09.webp" width="520" height="57" loading="lazy" alt="Screenshot 9 from code-review-jwt-shopping-app-report"></a></figure>
+<p>abusing pandoc to upload my ssh keys onto bob home directory</p>
+<figure><a href="img/code-review-jwt-shopping-app-report-10.webp" target="_blank"><img src="img/code-review-jwt-shopping-app-report-10.webp" width="833" height="351" loading="lazy" alt="Screenshot 10 from code-review-jwt-shopping-app-report"></a></figure>
+<p>generating the key</p>
+<p>take the part from ssh-ed.....kali@kali and put inside a file </p>
+<figure><a href="img/code-review-jwt-shopping-app-report-11.webp" target="_blank"><img src="img/code-review-jwt-shopping-app-report-11.webp" width="810" height="77" loading="lazy" alt="Screenshot 11 from code-review-jwt-shopping-app-report"></a></figure>
+<p>abusing file write on this SUID binary executed with Bob priviliges I can write to Bob directory, Si I put the key inside it.</p>
+<p>now common and let&#x27;s connect </p>
+<figure><a href="img/code-review-jwt-shopping-app-report-12.webp" target="_blank"><img src="img/code-review-jwt-shopping-app-report-12.webp" width="947" height="537" loading="lazy" alt="Screenshot 12 from code-review-jwt-shopping-app-report"></a></figure>
+<p>and here we are</p>
+<figure><a href="img/code-review-jwt-shopping-app-report-13.webp" target="_blank"><img src="img/code-review-jwt-shopping-app-report-13.webp" width="958" height="255" loading="lazy" alt="Screenshot 13 from code-review-jwt-shopping-app-report"></a></figure>
+  </article>
+  <nav class="pager" aria-label="More writeups"><a class="prev" href="code-review-jwt-shopping-app-more.html">← JWT shopping app: more vulnerabilities</a><a class="next" href="interview-prep-90-questions.html">Interview prep: 90 questions with answers →</a></nav>
+</main>
+<footer><div class="wrap"><p>Abdellah El Yazidi, aka MOKIR. For education and legal testing only.</p></div></footer>
+</body>
+</html>

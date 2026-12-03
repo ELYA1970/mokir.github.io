@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TryHackMe: Breaking Crypto the Simple Way | MOKIR</title>
+<meta name="description" content="Why weak keys break crypto: RSA maths, factoring small primes, and recovering secrets from badly generated keys.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/mokir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0f14;--panel:#101620;--line:#1f2b3a;--text:#d5dde8;--dim:#7d8da1;--amber:#ffb454;--red:#ff5f6d;--cyan:#5ccfe6;--violet:#c792ea;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono);max-width:60rem}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--text)}
+.post-head{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.crumb{font:400 .82rem var(--mono);color:var(--dim);margin:0 0 1rem}
+.crumb a{color:var(--dim)}
+h1,h2,h3,h4,h5{font-family:var(--mono);line-height:1.25}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .8rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--amber)}
+h3{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--amber)}
+h4,h5{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--text)}
+.lede{color:var(--dim);margin:0 0 1rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:600 .78rem var(--mono);color:var(--dim)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}
+.tags span{font-weight:400;margin-right:.6rem}
+article p{margin:.35rem 0}
+article ul{margin:.4rem 0 .8rem;padding-left:1.3rem}
+article li{margin:.15rem 0}
+article li::marker{color:var(--amber)}
+article code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.05rem .3rem}
+article pre{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:.8rem 1rem;overflow-x:auto;margin:.8rem 0}
+article pre code{background:none;border:0;padding:0;font-size:.85rem;line-height:1.55;white-space:pre}
+figure{margin:1rem 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000}
+hr{border:0;border-top:1px dashed var(--line);margin:2rem 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:50%}
+th,td{border:1px solid var(--line);padding:.4rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--mono);color:var(--amber);font-weight:600}
+.related{border:1px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.95rem}
+.related b{font:600 .85rem var(--mono);color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;font:600 .85rem var(--mono)}
+.pager a{text-decoration:none;max-width:48%}
+.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+@media (max-width:40rem){.nav .wrap{gap:1rem;font-size:.8rem}.post-head{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">~/elyazidi</a>
+  <a href="../index.html#writeups">Writeups</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#contact">Contact</a>
+</div></header>
+<main class="wrap">
+  <div class="post-head">
+    <p class="crumb"><a href="../index.html#writeups">writeups</a></p>
+    <h1>TryHackMe: Breaking Crypto the Simple Way</h1>
+    <p class="lede">Why weak keys break crypto: RSA maths, factoring small primes, and recovering secrets from badly generated keys.</p>
+    <div class="meta"><time datetime="2026-07-17">2026-07-17</time><span class="pill">THM</span><span class="pill easy">easy</span><span class="tags"><span>#crypto</span><span>#rsa</span><span>#weak-keys</span></span></div>
+  </div>
+  
+  <article>
+<p>**************************** Try Hack Me Room : Breaking Crypto the Simple Way ***********************************</p>
+<p>Cryptography relies on the premise that keys used in encryption are computationally infeasible to guess. A “strong” key is one that provides a high level of entropy (unpredictability) and sufficient length to make brute-force attacks impractical. For example, a 128-bit key has 2^128 possible combinations, which would take centuries to brute-force using modern hardware.</p>
+<p>Characteristics of Strong Keys:</p>
+<p>1. Length</p>
+<p>2. Entropy : keys must be truly random, not derived from predictable inputs like timestamps or user data.</p>
+<p>3. Uniqueness: keys must be unique across different encryptions or systems to prevent correlation attacks.</p>
+<p>When these principles are violated, keys become vulnerable to brute-force or mathematical attacks.</p>
+<p>Math of RSA </p>
+<p>RSA encryption, named after its inventors Rivest, Shamir, and Adleman, is based on the difficulty of factoring large numbers.</p>
+<p>A public key consists of: </p>
+<ul><li>n = p* q : the product of two large prime numbers, (p) and (q)</li><li>e: A small public exponent (commonly (e = 65537))</li></ul>
+<p>The private key is derived from:</p>
+<figure><a href="img/thm-breaking-crypto-the-simple-way-01.webp" target="_blank"><img src="img/thm-breaking-crypto-the-simple-way-01.webp" width="867" height="132" loading="lazy" alt="Screenshot 1 from thm-breaking-crypto-the-simple-way"></a></figure>
+<p>The security of RSA depends on the difficulty of factoring (n) into its prime components (p) and (q). However, if (p) or (q) is poorly generated or shared across keys, this foundational assumption breaks down.</p>
+<p>How Factorisation Time increases Exponentially</p>
+<p>To demonstrate how factoring time grows with larger primes, we will test factorisation for different values of (n= p* q) using Python.</p>
+<pre><code>import time
+from sympy.ntheory import factorint
+
+# Small n (product of two small primes)
+n_small = 253  # 11 × 23
+start = time.time()
+factorint(n_small)
+print(f&quot;Time to factor {n_small}: {time.time() - start:.6f} seconds&quot;)
+
+# Medium n
+n_medium = 988027  # 941 × 1051
+start = time.time()
+factorint(n_medium)
+print(f&quot;Time to factor {n_medium}: {time.time() - start:.6f} seconds&quot;)
+
+# Large n
+n_large = 2147483647  # A large prime
+start = time.time()
+factorint(n_large)
+print(f&quot;Time to factor {n_large}: {time.time() - start:.6f} seconds&quot;)</code></pre>
+<p>and this the result : </p>
+<figure><a href="img/thm-breaking-crypto-the-simple-way-02.webp" target="_blank"><img src="img/thm-breaking-crypto-the-simple-way-02.webp" width="406" height="107" loading="lazy" alt="Screenshot 2 from thm-breaking-crypto-the-simple-way"></a></figure>
+<p>As prime numbers grow larger, factorisation time increases exponeentially, making brute-force factorisation infeasible for properly generated RSA keys.</p>
+<p>What is ‘P’s and ‘Q’s ?</p>
+<p>The paper “P&#x27;s and Q&#x27;s” by Ross Anderson and Serge Vaudenay explores how poor randomness in RSA key generation can lead to severe vulnerabilities. It outlines key weaknesses that attackers can exploit :</p>
+<p>-Predictable Primes</p>
+<p>-Shared Primes Across Keys</p>
+<p>-Small Differences Between Primes</p>
+<p>Mathematical Exploits using GCD</p>
+<figure><a href="img/thm-breaking-crypto-the-simple-way-03.webp" target="_blank"><img src="img/thm-breaking-crypto-the-simple-way-03.webp" width="857" height="108" loading="lazy" alt="Screenshot 3 from thm-breaking-crypto-the-simple-way"></a></figure>
+<p>We break RSA</p>
+<figure><a href="img/thm-breaking-crypto-the-simple-way-04.webp" target="_blank"><img src="img/thm-breaking-crypto-the-simple-way-04.webp" width="870" height="407" loading="lazy" alt="Screenshot 4 from thm-breaking-crypto-the-simple-way"></a></figure>
+<p>Nice now we go to next topic which is Break Hashs</p>
+<p>Hashing is a cryptographic process that transforms an input (eg, a password or a message) into a fixed-size string, often called a hash. The transformation is one-way, meaning it&#x27;s not feasible to reverse the hash to recover the original input. hashing is used for :</p>
+<ul><li>Password Storage</li><li>Data Integrity</li><li>Message Authentication (HMAC) : Hashes combined with a secret key verify that a message hasn&#x27;t been tampered with.</li></ul>
+<p>Common Vulnerabilities in Hashing</p>
+<p>1 ) Weak Hash Algorithms </p>
+<p>Older algorithms like MD5 and SHA-1 are considered insecure due to their susceptibility to collisions (two inputs producing the same hash). Attackers can exploit this to craft malicious data with the same hash.</p>
+<p>2 ) Lack of Salting</p>
+<p>When the same input consistently produces the same hash, attackers can use precomputed databases (rainbow tables) to reverse the hash to its original value. Salting --- adding a unique,random value to each input before hashing -- prevents this.</p>
+<p>3 ) Insecure HMACs </p>
+<p>Hash-Based Message Authentiction Codes (HMACs) rely on a hash function combined with a secret key to ensure message authenticity. Weaknesses arise when:</p>
+<ul><li>the hash function is insecure</li><li>the key is short, predictable, or reused.</li></ul>
+<p>SHA-256	isn&#x27;t ideal for password hashing </p>
+<p>sha-256 is a widely used cryptographic hash function, particularly for verifying data integrity in digital signatures and file verification. It&#x27;s designed to be fast and efficient, which is perfect for those applications. However, when it comes to password hashin, speed is the enemy.</p>
+<p>Attackers rely on brute-force and dictionary attacks to guess passwords. The faster a hash function runs, the faster it can test password guesses, sha-256, like MD5 and SHA-1, is optimised for speed, making it a poor choice for password storage.</p>
+<p>On modern GPUs, attackers can compute billions of SHA-256 hashes per second, making brute-force attacks highly effective. This is why Password Hashing Schemes (PHS) like Argon2, bcrypt, and PBKDF2 exist. These functions are specifically designed to be computationally expensive, slowing down brute-force attacks.</p>
+<figure><a href="img/thm-breaking-crypto-the-simple-way-05.webp" target="_blank"><img src="img/thm-breaking-crypto-the-simple-way-05.webp" width="1600" height="652" loading="lazy" alt="Screenshot 5 from thm-breaking-crypto-the-simple-way"></a></figure>
+<figure><a href="img/thm-breaking-crypto-the-simple-way-06.webp" target="_blank"><img src="img/thm-breaking-crypto-the-simple-way-06.webp" width="1332" height="278" loading="lazy" alt="Screenshot 6 from thm-breaking-crypto-the-simple-way"></a></figure>
+<p>after tampering role from ‘0&#x27; to ‘1’</p>
+<figure><a href="img/thm-breaking-crypto-the-simple-way-07.webp" target="_blank"><img src="img/thm-breaking-crypto-the-simple-way-07.webp" width="700" height="237" loading="lazy" alt="Screenshot 7 from thm-breaking-crypto-the-simple-way"></a></figure>
+<figure><a href="img/thm-breaking-crypto-the-simple-way-08.webp" target="_blank"><img src="img/thm-breaking-crypto-the-simple-way-08.webp" width="1253" height="775" loading="lazy" alt="Screenshot 8 from thm-breaking-crypto-the-simple-way"></a></figure>
+<p>That&#x27;s the code and with that we end this room.</p>
+  </article>
+  <nav class="pager" aria-label="More writeups"><a class="prev" href="starting-point-archetype.html">← Starting Point: Archetype</a><a class="next" href="cpts-host-discovery.html">CPTS notes: Host discovery with Nmap →</a></nav>
+</main>
+<footer><div class="wrap"><p>Abdellah El Yazidi, aka MOKIR. For education and legal testing only.</p></div></footer>
+</body>
+</html>

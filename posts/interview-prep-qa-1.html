@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview prep: pentest Q&amp;A, part 1 | MOKIR</title>
+<meta name="description" content="Questions et réponses pour un entretien de pentester junior : méthodologie, web, réseau, Active Directory.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/mokir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0f14;--panel:#101620;--line:#1f2b3a;--text:#d5dde8;--dim:#7d8da1;--amber:#ffb454;--red:#ff5f6d;--cyan:#5ccfe6;--violet:#c792ea;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono);max-width:60rem}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--text)}
+.post-head{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.crumb{font:400 .82rem var(--mono);color:var(--dim);margin:0 0 1rem}
+.crumb a{color:var(--dim)}
+h1,h2,h3,h4,h5{font-family:var(--mono);line-height:1.25}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .8rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--amber)}
+h3{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--amber)}
+h4,h5{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--text)}
+.lede{color:var(--dim);margin:0 0 1rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:600 .78rem var(--mono);color:var(--dim)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}
+.tags span{font-weight:400;margin-right:.6rem}
+article p{margin:.35rem 0}
+article ul{margin:.4rem 0 .8rem;padding-left:1.3rem}
+article li{margin:.15rem 0}
+article li::marker{color:var(--amber)}
+article code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.05rem .3rem}
+article pre{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:.8rem 1rem;overflow-x:auto;margin:.8rem 0}
+article pre code{background:none;border:0;padding:0;font-size:.85rem;line-height:1.55;white-space:pre}
+figure{margin:1rem 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000}
+hr{border:0;border-top:1px dashed var(--line);margin:2rem 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:50%}
+th,td{border:1px solid var(--line);padding:.4rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--mono);color:var(--amber);font-weight:600}
+.related{border:1px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.95rem}
+.related b{font:600 .85rem var(--mono);color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;font:600 .85rem var(--mono)}
+.pager a{text-decoration:none;max-width:48%}
+.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+@media (max-width:40rem){.nav .wrap{gap:1rem;font-size:.8rem}.post-head{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">~/elyazidi</a>
+  <a href="../index.html#writeups">Writeups</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#contact">Contact</a>
+</div></header>
+<main class="wrap">
+  <div class="post-head">
+    <p class="crumb"><a href="../index.html#writeups">writeups</a></p>
+    <h1>Interview prep: pentest Q&amp;A, part 1</h1>
+    <p class="lede">Questions et réponses pour un entretien de pentester junior : méthodologie, web, réseau, Active Directory.</p>
+    <div class="meta"><time datetime="2026-10-14">2026-10-14</time><span class="pill">Interview</span><span class="tags"><span>#interview</span><span>#pentest</span><span>#fundamentals</span></span></div>
+  </div>
+  
+  <article>
+<h4>1. Qu&#x27;est-ce qu&#x27;un pentest ?</h4>
+<p>Réponse :</p>
+<p>Un test d&#x27;intrusion, ou pentest, est une évaluation de sécurité réalisée avec une autorisation explicite afin d&#x27;identifier et de valider les vulnérabilités d&#x27;un système, d&#x27;une application ou d&#x27;un réseau.</p>
+<p>Les principales étapes sont :</p>
+<p>1. Définition du périmètre et des règles d&#x27;engagement.</p>
+<p>2. Reconnaissance et collecte d&#x27;informations.</p>
+<p>3. Énumération et identification des vulnérabilités.</p>
+<p>4. Exploitation contrôlée des vulnérabilités.</p>
+<p>5. Évaluation de l&#x27;impact et, si autorisé, vérification des possibilités d&#x27;élévation de privilèges.</p>
+<p>6. Rédaction du rapport et recommandations de correction.</p>
+<p>Un pentest ne consiste pas simplement à lancer des outils : il faut analyser les résultats, valider les risques et proposer des corrections.</p>
+<h4>2. Quelle est la différence entre une vulnérabilité, une menace et un risque ?</h4>
+<p>Réponse :</p>
+<ul><li>Vulnérabilité : faiblesse technique ou organisationnelle, par exemple une requête SQL construite de manière dangereuse.</li><li>Menace : événement ou acteur susceptible d&#x27;exploiter cette faiblesse, par exemple un attaquant.</li><li>Risque : combinaison de la probabilité d&#x27;exploitation et de l&#x27;impact potentiel.</li></ul>
+<p>Exemple : une application vulnérable à une SQL Injection représente une vulnérabilité. Un attaquant capable de l&#x27;exploiter constitue une menace. Le risque dépend notamment des données accessibles et des privilèges du compte de base de données.</p>
+<h4>3. Qu&#x27;est-ce que l&#x27;OWASP Top 10 ?</h4>
+<p>Réponse :</p>
+<p>L&#x27;OWASP Top 10 est une référence qui présente les principales catégories de risques de sécurité des applications Web. Elle aide les développeurs et les pentesters à identifier les faiblesses importantes.</p>
+<p>Parmi les catégories de l&#x27;édition 2021, on trouve :</p>
+<ul><li>Broken Access Control.</li><li>Cryptographic Failures.</li><li>Injection.</li><li>Insecure Design.</li><li>Security Misconfiguration.</li><li>Identification and Authentication Failures.</li></ul>
+<p>Je l&#x27;utilise comme référence pour orienter mes tests, mais je ne me limite pas à cette liste : le périmètre et les fonctionnalités de l&#x27;application déterminent également les tests nécessaires.</p>
+<h4>5. Quelle est la différence entre une SQL Injection et une XSS ?</h4>
+<p>Réponse :</p>
+<p>La SQL Injection cible principalement la manière dont l&#x27;application construit et exécute ses requêtes SQL.</p>
+<p>La Cross-Site Scripting (XSS) cible le navigateur de l&#x27;utilisateur en permettant l&#x27;exécution de contenu JavaScript malveillant dans le contexte d&#x27;un site vulnérable.</p>
+<p>Exemple :</p>
+<ul><li>SQLi : accès non autorisé aux données d&#x27;une base de données.</li><li>XSS : exécution de JavaScript dans le navigateur d&#x27;une victime.</li></ul>
+<p>Pour prévenir la SQLi, j&#x27;utilise notamment des requêtes préparées. Pour prévenir la XSS, j&#x27;utilise un encodage de sortie adapté au contexte, une gestion sûre du DOM et, en complément, une Content Security Policy (CSP).</p>
+<h4>6. Quels sont les types de XSS ?</h4>
+<p>Réponse :</p>
+<p>Il existe trois catégories classiques :</p>
+<ul><li>Reflected XSS : le contenu malveillant est renvoyé immédiatement dans la réponse du serveur.</li><li>Stored XSS : le contenu est enregistré, par exemple dans une base de données, puis présenté à d&#x27;autres utilisateurs.</li><li>DOM-based XSS : la vulnérabilité résulte de la manipulation dangereuse du DOM côté client.</li></ul>
+<p>Pour les identifier, j&#x27;examine les points d&#x27;entrée, la façon dont les données sont réinjectées dans la page et le contexte dans lequel elles sont interprétées.</p>
+<h4>7. Qu&#x27;est-ce qu&#x27;une IDOR ?</h4>
+<p>Réponse :</p>
+<p>IDOR signifie Insecure Direct Object Reference. C&#x27;est un problème de contrôle d&#x27;accès dans lequel une application permet d&#x27;accéder à un objet en manipulant son identifiant, sans vérifier correctement les autorisations.</p>
+<p>Par exemple, un utilisateur authentifié consulte <code>/api/invoices/1001</code>. En remplaçant <code>1001</code> par <code>1002</code>, il peut accéder à une facture qui appartient à un autre utilisateur si le serveur ne vérifie pas les droits.</p>
+<p>La correction consiste à vérifier côté serveur que l&#x27;utilisateur est autorisé à accéder à chaque objet demandé. Masquer ou rendre les identifiants imprévisibles ne suffit pas.</p>
+<h4>8. Qu&#x27;est-ce qu&#x27;une SSRF ?</h4>
+<p>Réponse :</p>
+<p>La Server-Side Request Forgery (SSRF) est une vulnérabilité qui permet à un attaquant d&#x27;influencer les requêtes réseau effectuées par le serveur.</p>
+<p>Par exemple, une fonctionnalité qui récupère une image depuis une URL fournie par l&#x27;utilisateur pourrait être détournée pour tenter d&#x27;accéder à des services internes.</p>
+<p>Les impacts possibles comprennent l&#x27;accès à des ressources internes et, dans certains environnements cloud, l&#x27;accès à des services de métadonnées.</p>
+<p>Pour la prévenir, je recommande une liste d&#x27;autorisation des destinations, une validation stricte des URL et des adresses IP, le contrôle des redirections et une segmentation réseau appropriée.</p>
+<h4>9. Quelle est la différence entre LFI et RFI ?</h4>
+<p>Réponse :</p>
+<ul><li>LFI — Local File Inclusion : l&#x27;application inclut ou lit de manière dangereuse un fichier local à partir d&#x27;une entrée contrôlée par l&#x27;utilisateur.</li><li>RFI — Remote File Inclusion : l&#x27;application inclut une ressource distante contrôlée par l&#x27;utilisateur. Cette possibilité dépend du langage, de sa configuration et du mécanisme d&#x27;inclusion.</li></ul>
+<p>La LFI peut exposer des fichiers sensibles. Dans certaines conditions, elle peut également participer à une chaîne d&#x27;exploitation plus importante.</p>
+<p>Les mesures correctives comprennent la suppression des chemins contrôlés directement par l&#x27;utilisateur, l&#x27;utilisation d&#x27;identifiants de fichiers prédéfinis et la restriction de l&#x27;accès au système de fichiers.</p>
+<h4>10. Comment tester une fonctionnalité d&#x27;upload de fichiers ?</h4>
+<p>Réponse :</p>
+<p>Je vérifie plusieurs éléments :</p>
+<p>1. Les extensions autorisées.</p>
+<p>2. Le type MIME et la signature réelle du fichier.</p>
+<p>3. La génération du nom et du chemin de stockage.</p>
+<p>4. Les permissions sur le fichier et le répertoire.</p>
+<p>5. La possibilité d&#x27;écraser des fichiers existants.</p>
+<p>6. La possibilité d&#x27;exécuter un fichier téléversé.</p>
+<p>7. Les limites de taille et les mécanismes de traitement des fichiers.</p>
+<p>Une extension autorisée ou un type MIME déclaré par le client ne garantit pas qu&#x27;un fichier est sûr.</p>
+<p>La correction repose sur une liste d&#x27;autorisation, une validation côté serveur, un nom de fichier généré par l&#x27;application et, si possible, un stockage hors du répertoire Web public.</p>
+<h4>11. Qu&#x27;est-ce que JWT et quels sont ses risques de sécurité ?</h4>
+<p>Réponse :</p>
+<p>JWT signifie JSON Web Token. Il permet de transporter des claims, c&#x27;est-à-dire des informations sur un utilisateur ou une session.</p>
+<p>Un JWT signé possède généralement trois parties : l&#x27;en-tête, le payload et la signature.</p>
+<p>La signature permet de vérifier l&#x27;intégrité du token, mais elle ne chiffre pas automatiquement son contenu.</p>
+<p>Les problèmes possibles incluent une mauvaise validation de la signature, une mauvaise gestion de l&#x27;algorithme, des expirations absentes ou trop longues et une confiance excessive dans les claims.</p>
+<p>Pour sécuriser un JWT, je valide la signature, impose les algorithmes attendus, vérifie <code>exp</code>, <code>iss</code> et <code>aud</code> selon le contexte, et ne place pas de secrets dans le payload.</p>
+<h4>12. Qu&#x27;est-ce que CSRF ?</h4>
+<p>Réponse :</p>
+<p>Cross-Site Request Forgery est une attaque qui pousse le navigateur d&#x27;un utilisateur authentifié à envoyer une requête non souhaitée à une application.</p>
+<p>Elle est particulièrement pertinente lorsque l&#x27;application utilise automatiquement des cookies de session pour authentifier les requêtes.</p>
+<p>Les défenses comprennent les tokens anti-CSRF, les cookies <code>SameSite</code>, la vérification de l&#x27;origine lorsque cela convient et l&#x27;absence d&#x27;opérations modifiant l&#x27;état via des requêtes GET.</p>
+<p>CSRF et XSS sont différents : CSRF abuse de l&#x27;authentification du navigateur pour déclencher une action, tandis que XSS permet d&#x27;exécuter du contenu script dans le contexte du site vulnérable.</p>
+<h4>13. Qu&#x27;est-ce qu&#x27;une faille de contrôle d&#x27;accès ?</h4>
+<p>Réponse :</p>
+<p>C&#x27;est une faiblesse dans l&#x27;application qui permet à un utilisateur d&#x27;effectuer une action ou d&#x27;accéder à une ressource au-delà de ses autorisations.</p>
+<p>On distingue notamment :</p>
+<ul><li>L&#x27;accès horizontal : accéder aux données d&#x27;un autre utilisateur ayant un niveau de privilèges similaire.</li><li>L&#x27;accès vertical : effectuer une action réservée à un rôle plus privilégié.</li></ul>
+<p>Je teste les autorisations sur les différentes fonctionnalités, API et méthodes HTTP, avec des comptes de rôles différents.</p>
+<h4>14. Quelle est la différence entre authentification et autorisation ?</h4>
+<p>Réponse :</p>
+<ul><li>Authentification : vérifier l&#x27;identité d&#x27;un utilisateur. Exemple : vérifier son mot de passe.</li><li>Autorisation : vérifier les actions et ressources auxquelles cet utilisateur peut accéder.</li></ul>
+<p>Un utilisateur peut être correctement authentifié, mais ne pas être autorisé à consulter les factures d&#x27;un autre compte ou à accéder à une interface d&#x27;administration.</p>
+<h4>15. Comment utiliser Burp Suite pendant un pentest Web ?</h4>
+<p>Réponse :</p>
+<p>Burp Suite agit comme un proxy d&#x27;interception entre le navigateur et l&#x27;application Web.</p>
+<p>Je l&#x27;utilise pour :</p>
+<ul><li>Intercepter et modifier les requêtes HTTP/HTTPS.</li><li>Analyser les paramètres, cookies, en-têtes et tokens.</li><li>Rejouer des requêtes avec Repeater.</li><li>Automatiser des tests autorisés avec Intruder.</li><li>Observer les réponses et comparer les comportements.</li></ul>
+<p>Je commence généralement par explorer les fonctionnalités de l&#x27;application, puis je teste méthodiquement les entrées, les mécanismes d&#x27;authentification et les contrôles d&#x27;accès. Les fonctions d&#x27;analyse automatisée dépendent de l&#x27;édition de Burp utilisée.</p>
+<h3>Partie 2 — Active Directory et Windows (questions 16 à 28)</h3>
+<p>Cette partie est particulièrement importante pour ton CV, car tu cites Kerberos, BloodHound, PowerView, Impacket, les abus d&#x27;ACL et DCSync. EL-YAZIDI-ABDELLAH-Pentester.pdf</p>
+<h4>16. Qu&#x27;est-ce qu&#x27;Active Directory ?</h4>
+<p>Réponse :</p>
+<p>Active Directory Domain Services (AD DS) est un service d&#x27;annuaire Microsoft qui permet de centraliser la gestion des utilisateurs, des ordinateurs, des groupes, des politiques et des autorisations dans un domaine Windows.</p>
+<p>Les principaux composants sont :</p>
+<ul><li>Les Domain Controllers (DC).</li><li>Les utilisateurs et groupes.</li><li>Les ordinateurs membres du domaine.</li><li>Les Organizational Units (OU).</li><li>Les Group Policy Objects (GPO).</li><li>Les protocoles comme LDAP, Kerberos et DNS.</li></ul>
+<p>En pentest, l&#x27;objectif est de comprendre les relations de confiance et les permissions pour déterminer si une faiblesse permet une escalade de privilèges ou un accès non autorisé.</p>
+<h4>17. Qu&#x27;est-ce qu&#x27;un Domain Controller ?</h4>
+<p>Réponse :</p>
+<p>Un Domain Controller est un serveur qui héberge les services Active Directory du domaine. Il participe à l&#x27;authentification, applique les mécanismes de sécurité du domaine et fournit les informations de l&#x27;annuaire.</p>
+<p>Il utilise notamment Kerberos pour l&#x27;authentification, LDAP pour interroger l&#x27;annuaire et DNS pour la localisation des services du domaine.</p>
+<p>Un Domain Controller est une cible particulièrement sensible, car sa compromission peut affecter l&#x27;ensemble du domaine.</p>
+<h4>18. Quel est le rôle de Kerberos dans Active Directory ?</h4>
+<p>Réponse :</p>
+<p>Kerberos est un protocole d&#x27;authentification basé sur des tickets.</p>
+<p>Le flux simplifié comprend :</p>
+<p>1. L&#x27;utilisateur demande un Ticket-Granting Ticket (TGT) au KDC.</p>
+<p>2. Le KDC vérifie la demande et délivre le TGT si l&#x27;authentification réussit.</p>
+<p>3. L&#x27;utilisateur demande un ticket de service pour accéder à une ressource.</p>
+<p>4. Le ticket de service est présenté au service concerné.</p>
+<p>Dans Active Directory, le Key Distribution Center (KDC) est hébergé sur les Domain Controllers et comprend notamment les services d&#x27;authentification et d&#x27;émission des tickets.</p>
+<p>Kerberos évite d&#x27;envoyer le mot de passe en clair à chaque accès à un service.</p>
+<h4>19. Quelle est la différence entre Kerberos et NTLM ?</h4>
+<p>Réponse :</p>
+<p>Kerberos est un protocole basé sur des tickets et prend en charge l&#x27;authentification mutuelle dans les conditions appropriées.</p>
+<p>NTLM repose sur un mécanisme de challenge-response.</p>
+<p>Dans un environnement Active Directory moderne, Kerberos est généralement privilégié pour les authentifications de domaine lorsque les conditions sont réunies. NTLM reste présent pour la compatibilité et certains scénarios spécifiques.</p>
+<p>Lors d&#x27;un pentest, j&#x27;identifie le protocole réellement utilisé avant d&#x27;analyser les risques : les attaques possibles et les mesures de protection ne sont pas les mêmes.</p>
+<h4>20. Qu&#x27;est-ce que le Kerberoasting ?</h4>
+<p>Réponse :</p>
+<p>Le Kerberoasting consiste à demander des tickets de service Kerberos associés à des comptes possédant un Service Principal Name (SPN), puis à tenter de retrouver hors ligne le mot de passe du compte à partir des données chiffrées du ticket.</p>
+<p>L&#x27;attaque est possible sans que le compte de l&#x27;attaquant soit nécessairement administrateur du domaine.</p>
+<p>Le risque augmente lorsque les comptes de service utilisent des mots de passe faibles ou prévisibles.</p>
+<p>Les mesures de protection incluent des mots de passe longs et aléatoires, des comptes de service gérés lorsque c&#x27;est possible, une surveillance des demandes anormales de tickets et le principe du moindre privilège.</p>
+<h4>21. Qu&#x27;est-ce que l&#x27;AS-REP Roasting ?</h4>
+<p>Réponse :</p>
+<p>L&#x27;AS-REP Roasting cible les comptes pour lesquels la préauthentification Kerberos est désactivée.</p>
+<p>Dans ce cas, un attaquant peut obtenir des données de réponse Kerberos permettant une tentative de cassage hors ligne du secret du compte.</p>
+<p>La différence essentielle avec le Kerberoasting est la suivante :</p>
+<ul><li>Kerberoasting : cible les tickets de service associés aux SPN.</li><li>AS-REP Roasting : cible les comptes dont la préauthentification Kerberos est désactivée.</li></ul>
+<p>La mesure de protection principale est de réactiver la préauthentification, sauf exception justifiée, et d&#x27;utiliser des mots de passe robustes.</p>
+<h4>22. Qu&#x27;est-ce que Pass-the-Hash ?</h4>
+<p>Réponse :</p>
+<p>Pass-the-Hash est une technique qui permet, dans certains scénarios NTLM, d&#x27;utiliser un hash NTLM pour s&#x27;authentifier sans connaître le mot de passe en clair.</p>
+<p>Le hash devient alors une donnée d&#x27;authentification sensible.</p>
+<p>Les mesures de réduction du risque comprennent la limitation des comptes administrateurs locaux, la réduction de la réutilisation des mots de passe, la protection des identifiants et l&#x27;utilisation des protections Windows adaptées, comme Credential Guard lorsque l&#x27;environnement le permet.</p>
+<h4>23. Qu&#x27;est-ce que Pass-the-Ticket ?</h4>
+<p>Réponse :</p>
+<p>Pass-the-Ticket consiste à réutiliser un ticket Kerberos obtenu précédemment pour accéder à un service dans les conditions permises par ce ticket.</p>
+<p>Cette technique est différente de Pass-the-Hash, qui concerne notamment les mécanismes d&#x27;authentification NTLM.</p>
+<p>Pour s&#x27;en protéger, il faut sécuriser les postes et les sessions, limiter les privilèges, protéger les identifiants et surveiller les comportements d&#x27;authentification anormaux.</p>
+<h4>24. Qu&#x27;est-ce que DCSync ?</h4>
+<p>Réponse :</p>
+<p>DCSync est une technique qui abuse des mécanismes de réplication Active Directory pour demander des données d&#x27;identification au Domain Controller en se faisant passer, du point de vue de la réplication, pour un partenaire autorisé.</p>
+<p>Elle nécessite des permissions spécifiques, notamment les droits de réplication du domaine.</p>
+<p>Elle peut permettre de récupérer des données d&#x27;authentification très sensibles, selon les comptes et les secrets accessibles.</p>
+<p>La prévention consiste à contrôler strictement les droits de réplication, surveiller leur utilisation et limiter les privilèges administratifs.</p>
+<h4>25. Qu&#x27;est-ce que BloodHound ?</h4>
+<p>Réponse :</p>
+<p>BloodHound est un outil d&#x27;analyse des relations et des chemins de privilèges dans Active Directory et certains environnements d&#x27;identité associés.</p>
+<p>Il permet de visualiser des relations entre utilisateurs, groupes, ordinateurs, sessions et permissions.</p>
+<p>Par exemple, il peut révéler qu&#x27;un utilisateur standard dispose indirectement d&#x27;un chemin vers un compte privilégié à travers plusieurs relations de contrôle.</p>
+<p>Je l&#x27;utilise pour analyser les chemins d&#x27;attaque possibles, puis je vérifie les permissions et les conditions réelles avant de conclure qu&#x27;une compromission est possible.</p>
+<h4>26. Qu&#x27;est-ce qu&#x27;un abus d&#x27;ACL dans Active Directory ?</h4>
+<p>Réponse :</p>
+<p>Une Access Control List (ACL) définit les permissions sur un objet. Dans Active Directory, certaines permissions accordées à un utilisateur ou à un groupe peuvent être dangereuses si elles permettent de modifier des objets sensibles ou les droits qui leur sont associés.</p>
+<p>Par exemple, un droit de contrôle excessif sur un compte privilégié peut permettre de modifier ses attributs ou ses permissions, selon le droit exact.</p>
+<p>Je cherche les relations de contrôle excessives et je vérifie leur exploitabilité réelle. La correction consiste à appliquer le moindre privilège et à supprimer les permissions inutiles.</p>
+<h4>27. Quels sont les rôles de LDAP, SMB et DNS dans Active Directory ?</h4>
+<p>Réponse :</p>
+<ul><li>LDAP : interroger et, selon les droits, modifier les objets de l&#x27;annuaire.</li><li>SMB : partager des fichiers et fournir certains mécanismes de communication réseau Windows.</li><li>DNS : résoudre les noms et permettre notamment aux clients de localiser les services du domaine.</li></ul>
+<p>Ces services sont complémentaires. Une mauvaise configuration de l&#x27;un d&#x27;eux peut exposer des informations ou faciliter une attaque, mais la présence d&#x27;un port ouvert ne constitue pas à elle seule une vulnérabilité.</p>
+<h4>28. Qu&#x27;est-ce qu&#x27;une GPO et pourquoi est-elle importante en sécurité ?</h4>
+<p>Réponse :</p>
+<p>Une Group Policy Object (GPO) permet d&#x27;appliquer de manière centralisée des configurations aux utilisateurs et aux ordinateurs d&#x27;un domaine.</p>
+<p>Elle peut notamment définir des paramètres de sécurité, des stratégies de mot de passe, des restrictions système et des configurations Windows.</p>
+<p>Une GPO mal configurée, ou modifiable par un utilisateur qui ne devrait pas en avoir le droit, peut introduire des risques importants.</p>
+<p>Je vérifie les paramètres appliqués, les droits de modification et le périmètre d&#x27;application des stratégies.</p>
+<h3>Partie 3 — OSINT, reconnaissance et Red Team (questions 29 à 36)</h3>
+<p>Cette partie te permet de valoriser directement ton stage PFA consacré à la méthodologie OSINT pour la reconnaissance Red Team. EL-YAZIDI-ABDELLAH-Pentester.pdf</p>
+<h4>29. Qu&#x27;est-ce que l&#x27;OSINT ?</h4>
+<p>Réponse :</p>
+<p>OSINT signifie Open Source Intelligence. Il s&#x27;agit de collecter, analyser et corréler des informations issues de sources accessibles légalement et publiquement.</p>
+<p>En cybersécurité, l&#x27;OSINT peut servir à identifier :</p>
+<ul><li>Les domaines et sous-domaines d&#x27;une organisation.</li><li>Les technologies utilisées.</li><li>Les adresses e-mail professionnelles publiquement exposées.</li><li>Les informations publiées par les employés.</li><li>Les infrastructures et services exposés sur Internet.</li></ul>
+<p>L&#x27;objectif est de comprendre la surface d&#x27;attaque sans confondre la collecte passive d&#x27;informations avec une exploitation active.</p>
+<h4>30. Quelle est la différence entre reconnaissance passive et reconnaissance active ?</h4>
+<p>Réponse :</p>
+<p>La reconnaissance passive utilise des informations déjà disponibles sans interagir directement avec la cible de la même manière qu&#x27;un scan technique.</p>
+<p>Exemples : consulter des sources publiques, des certificats TLS enregistrés dans des bases publiques ou des archives Web.</p>
+<p>La reconnaissance active implique des interactions directes avec l&#x27;infrastructure ciblée, par exemple un scan Nmap ou une vérification de services.</p>
+<p>La reconnaissance passive réduit généralement les interactions directes, mais cela ne signifie pas que toutes les sources sont sans journalisation ni que toutes les activités passives sont automatiquement autorisées.</p>
+<h4>31. Comment effectuer une énumération de sous-domaines ?</h4>
+<p>Réponse :</p>
+<p>Je commence par identifier les domaines autorisés, puis je combine plusieurs sources :</p>
+<p>1. Sources OSINT et moteurs de recherche.</p>
+<p>2. Certificate Transparency.</p>
+<p>3. Bases de données DNS et archives publiques.</p>
+<p>4. Outils d&#x27;énumération comme Subfinder ou Amass.</p>
+<p>5. Vérification et déduplication des résultats.</p>
+<p>6. Résolution DNS et validation des sous-domaines pertinents.</p>
+<p>Je distingue les sous-domaines découverts, les sous-domaines résolus et les services réellement accessibles. Je vérifie également le périmètre autorisé avant de lancer des scans actifs.</p>
+<h4>32. Qu&#x27;est-ce que le footprinting technologique ?</h4>
+<p>Réponse :</p>
+<p>Le footprinting technologique consiste à identifier les technologies utilisées par une application ou une infrastructure.</p>
+<p>Je peux chercher à identifier :</p>
+<ul><li>Le serveur Web : Nginx, Apache ou IIS.</li><li>Le CMS : WordPress, Drupal ou Craft CMS.</li><li>Les frameworks et bibliothèques.</li><li>Les technologies côté serveur.</li><li>Les versions exposées et les composants tiers.</li></ul>
+<p>J&#x27;utilise des outils comme WhatWeb, Wappalyzer et les fonctionnalités de développement du navigateur, ainsi que l&#x27;analyse des en-têtes HTTP et des réponses de l&#x27;application.</p>
+<p>Une empreinte technologique reste une hypothèse tant qu&#x27;elle n&#x27;est pas suffisamment vérifiée : les en-têtes peuvent être modifiés ou masquer la technologie réelle.</p>
+<h4>33. Comment identifier les services réseau exposés ?</h4>
+<p>Réponse :</p>
+<p>J&#x27;utilise Nmap pour identifier les ports ouverts, détecter les services et, lorsque cela est autorisé, tenter d&#x27;identifier leurs versions.</p>
+<p>Par exemple, dans un environnement de laboratoire autorisé :</p>
+<pre><code>nmap -sV -sC -oN scan.txt TARGET_IP</code></pre>
+<ul><li><code>-sV</code> : détection des versions des services.</li><li><code>-sC</code> : exécution des scripts NSE par défaut.</li><li><code>-oN</code> : enregistrement des résultats dans un fichier texte.</li></ul>
+<p>J&#x27;analyse ensuite les services détectés, leur exposition, leur configuration et les risques potentiels. Je ne conclus pas qu&#x27;un service est vulnérable simplement parce qu&#x27;il utilise un port connu.</p>
+<h4>34. Comment collecter des informations sur les employés dans une mission OSINT ?</h4>
+<p>Réponse :</p>
+<p>Je travaille uniquement dans le périmètre autorisé et je privilégie les sources professionnelles publiques : pages institutionnelles, profils professionnels publics, publications techniques et offres d&#x27;emploi.</p>
+<p>Les informations recherchées peuvent inclure les fonctions, les technologies utilisées, l&#x27;organisation des équipes et les formats d&#x27;adresses e-mail publiés.</p>
+<p>Ces données peuvent aider à identifier des risques de phishing ciblé ou d&#x27;exposition d&#x27;informations. Je limite la collecte aux informations pertinentes pour la mission et je respecte les exigences de confidentialité et de protection des données.</p>
+<h4>35. Qu&#x27;est-ce que la surface d&#x27;attaque ?</h4>
+<p>Réponse :</p>
+<p>La surface d&#x27;attaque représente l&#x27;ensemble des points par lesquels un système pourrait être atteint ou influencé par un attaquant.</p>
+<p>Elle peut comprendre les applications Web, les API, les services réseau, les identités, les comptes utilisateurs et les systèmes accessibles depuis Internet.</p>
+<p>Pour la cartographier, je recense les actifs, les domaines, les services, les applications et les points d&#x27;entrée, puis je vérifie leur pertinence et leur exposition.</p>
+<p>Une surface d&#x27;attaque importante ne signifie pas automatiquement que l&#x27;organisation est vulnérable, mais elle augmente le nombre de points à contrôler.</p>
+<h4>36. Comment présenter les résultats d&#x27;une mission OSINT Red Team ?</h4>
+<p>Réponse :</p>
+<p>Je structure le rapport autour de cinq éléments :</p>
+<p>1. Périmètre : actifs et sources autorisés.</p>
+<p>2. Méthodologie : sources utilisées et étapes de collecte.</p>
+<p>3. Résultats : domaines, technologies, informations humaines et services identifiés.</p>
+<p>4. Analyse : exposition, risques et corrélations pertinentes.</p>
+<p>5. Recommandations : réduction de l&#x27;exposition, sécurisation des configurations et amélioration des processus.</p>
+<h3>Partie 4 — Réseaux, Linux et outils (questions 37 à 45)</h3>
+<h4>37. Quelle est la différence entre TCP et UDP ?</h4>
+<p>Réponse :</p>
+<p>TCP est un protocole orienté connexion qui fournit notamment une livraison fiable et un contrôle de l&#x27;ordre des données.</p>
+<p>UDP est un protocole sans connexion qui n&#x27;assure pas lui-même la livraison ni l&#x27;ordre des datagrammes.</p>
+<p>TCP est notamment utilisé par HTTPS, SSH et SMB. UDP est notamment utilisé par certaines communications DNS, DHCP et certaines applications temps réel.</p>
+<p>Le choix dépend des besoins de l&#x27;application. UDP n&#x27;est pas automatiquement plus rapide dans toutes les situations, et TCP ne garantit pas à lui seul la sécurité des communications.</p>
+<h4>38. Quelle est la différence entre un port ouvert, fermé et filtré dans Nmap ?</h4>
+<p>Réponse :</p>
+<ul><li>Open : un service accepte les connexions sur ce port.</li><li>Closed : la cible est joignable, mais aucun service n&#x27;écoute sur ce port selon le résultat du scan.</li><li>Filtered : Nmap ne peut pas déterminer clairement si le port est ouvert, notamment à cause d&#x27;un pare-feu ou d&#x27;un filtrage réseau.</li></ul>
+<p>Ces états décrivent le résultat du scan depuis le point d&#x27;observation. Ils ne constituent pas, à eux seuls, une évaluation complète de la sécurité du service.</p>
+<h4>39. Qu&#x27;est-ce que le modèle OSI ?</h4>
+<p>Réponse :</p>
+<p>Le modèle OSI comporte sept couches :</p>
+<p>1. Physique.</p>
+<p>2. Liaison de données.</p>
+<p>3. Réseau.</p>
+<p>4. Transport.</p>
+<p>5. Session.</p>
+<p>6. Présentation.</p>
+<p>7. Application.</p>
+<p>Il permet de comprendre les fonctions du réseau et de localiser les problèmes. Par exemple, IP intervient à la couche réseau, TCP à la couche transport et HTTP à la couche application.</p>
+<p>En pratique, le modèle TCP/IP est également très utilisé pour expliquer les communications réseau.</p>
+<h4>40. Quelle est la différence entre chiffrement, hachage et encodage ?</h4>
+<p>Réponse :</p>
+<p>◇ Chiffrement : protège la confidentialité et permet de retrouver les données avec la clé appropriée.</p>
+<p>◇ Hachage : transforme une donnée en empreinte, généralement sans mécanisme de retour à l&#x27;original.</p>
+<p>◇ Encodage : transforme les données en une représentation différente, sans fournir nécessairement de sécurité.</p>
+<p>Exemple : AES est un algorithme de chiffrement symétrique, SHA-256 est une fonction de hachage et Base64 est un encodage.</p>
+<p>Pour stocker les mots de passe, je privilégie des fonctions dédiées comme Argon2id, bcrypt ou scrypt, avec des paramètres adaptés et un sel unique.</p>
+<h4>41. À quoi sert Wireshark ?</h4>
+<p>Réponse :</p>
+<p>Wireshark est un analyseur de trafic réseau. Il permet de capturer ou d&#x27;examiner des paquets et de comprendre les communications entre les systèmes.</p>
+<p>Je peux l&#x27;utiliser pour analyser les échanges TCP, les résolutions DNS, les négociations TLS, les erreurs de communication ou les protocoles réseau.</p>
+<p>Par exemple, le filtre d&#x27;affichage <code>dns</code> permet d&#x27;afficher les paquets DNS. Le filtre <code>tcp.port == 443</code> permet d&#x27;afficher les paquets TCP utilisant le port 443.</p>
+<p>Le contenu des communications chiffrées TLS n&#x27;est pas automatiquement lisible : il faut disposer des éléments appropriés pour le déchiffrer.</p>
+<h4>42. Quelle est la différence entre un hash et un mot de passe ?</h4>
+<p>Réponse :</p>
+<p>Le mot de passe est le secret choisi par l&#x27;utilisateur. Le hash est le résultat d&#x27;une fonction appliquée à une donnée, par exemple un mot de passe.</p>
+<p>Lors d&#x27;une authentification, le système vérifie généralement le mot de passe en comparant le résultat d&#x27;une fonction de vérification avec les données enregistrées.</p>
+<p>Un hash de mot de passe faible ou rapide à calculer peut être testé hors ligne à partir de nombreuses hypothèses. C&#x27;est pourquoi des algorithmes adaptés au stockage des mots de passe sont nécessaires.</p>
+<p>Il faut également distinguer un hash de mot de passe d&#x27;un hash NTLM utilisé dans certains mécanismes d&#x27;authentification Windows.</p>
+<h4>43. À quoi servent Metasploit et ses modules ?</h4>
+<p>Réponse :</p>
+<p>Metasploit est un framework de sécurité qui permet notamment de tester des vulnérabilités et de réaliser des validations d&#x27;exploitation dans un environnement autorisé.</p>
+<p>Il propose plusieurs catégories de modules :</p>
+<p>◇ Auxiliary : tâches comme l&#x27;énumération ou certains tests de services.</p>
+<p>◇ Exploit : modules qui tentent d&#x27;exploiter une vulnérabilité.</p>
+<p>◇ Payload : code exécuté dans le cadre d&#x27;une exploitation réussie.</p>
+<p>◇ Post : opérations post-exploitation.</p>
+<p>◇ Encoder : transformations de payloads, historiquement utilisées dans certains contextes.</p>
+<p>Un module qui démarre ne signifie pas nécessairement que l&#x27;exploitation a réussi. Je vérifie les conditions de vulnérabilité, les options, les résultats et l&#x27;existence réelle d&#x27;une session.</p>
+<h4>44. Qu&#x27;est-ce que la différence entre un reverse shell et un bind shell ?</h4>
+<p>Réponse :</p>
+<p>Un reverse shell établit une connexion depuis la machine cible vers une machine contrôlée par l&#x27;opérateur.</p>
+<p>Un bind shell ouvre un service sur la machine cible auquel l&#x27;opérateur tente ensuite de se connecter.</p>
+<p>Le reverse shell est souvent utilisé lorsque les connexions sortantes sont possibles mais que les connexions entrantes sont filtrées. Toutefois, les règles réseau, les pare-feu et les mécanismes de détection peuvent bloquer les deux types de connexion.</p>
+<p>Dans une mission réelle, ces tests doivent être explicitement autorisés et leur impact contrôlé.</p>
+<h4>45. Qu&#x27;est-ce que le principe du moindre privilège ?</h4>
+<p>Réponse :</p>
+<p>Le principe du moindre privilège consiste à accorder à chaque utilisateur, service ou application uniquement les permissions nécessaires à ses fonctions.</p>
+<p>Par exemple, une application Web qui doit lire des données ne devrait pas utiliser un compte administrateur de base de données.</p>
+<p>Ce principe réduit les conséquences d&#x27;une compromission, limite les mouvements latéraux et simplifie le contrôle des accès.</p>
+<p>En pentest, je recherche les permissions excessives et je propose leur réduction.</p>
+<h3>Partie 5 — Questions pratiques, stage PFA et entretien RH (questions 46 à 50)</h3>
+<p>Ces questions sont particulièrement importantes : le recruteur ne veut pas seulement vérifier tes connaissances, il veut savoir comment tu raisonnes et si tu peux expliquer ce que tu as réellement réalisé.</p>
+<h4>46. Comment réalises-tu un pentest Web du début à la fin ?</h4>
+<p>Réponse :</p>
+<p>Je commence par définir le périmètre, les objectifs et les règles d&#x27;engagement avec le client.</p>
+<p>Ensuite, je procède par étapes :</p>
+<p>1. Reconnaissance et cartographie de l&#x27;application.</p>
+<p>2. Énumération des fonctionnalités, paramètres, API et technologies.</p>
+<p>3. Identification des vulnérabilités potentielles.</p>
+<p>4. Validation contrôlée des vulnérabilités dans le respect du périmètre.</p>
+<p>5. Évaluation de l&#x27;impact et vérification des possibilités d&#x27;enchaînement.</p>
+<p>6. Rédaction du rapport avec preuves, niveau de risque et recommandations.</p>
+<p>7. Restitution des résultats et accompagnement de la remédiation.</p>
+<p>Je priorise les vulnérabilités selon leur impact, leur exploitabilité et le contexte métier. Je veille également à ne pas provoquer d&#x27;indisponibilité ou d&#x27;exposition inutile de données.</p>
+<h4>47. Un scan Nmap révèle plusieurs ports ouverts. Que fais-tu ensuite ?</h4>
+<p>Réponse :</p>
+<p>Je ne passe pas directement à l&#x27;exploitation. Je commence par analyser chaque service pour comprendre son rôle et déterminer s&#x27;il appartient au périmètre autorisé.</p>
+<p>Par exemple :</p>
+<p>◇ HTTP/HTTPS : j&#x27;examine les applications, les technologies et les mécanismes d&#x27;authentification.</p>
+<p>◇ SMB : je vérifie la configuration des partages et les permissions accessibles.</p>
+<p>◇ SSH : j&#x27;identifie la configuration du service et les méthodes d&#x27;authentification exposées.</p>
+<p>◇ LDAP/Kerberos : dans un environnement Active Directory, j&#x27;analyse les informations accessibles et les relations d&#x27;identité.</p>
+<p>Ensuite, je vérifie les versions, les configurations et les vulnérabilités pertinentes. Je cherche à établir un scénario démontrable plutôt qu&#x27;à multiplier les outils sans objectif précis.</p>
+<h4>48. Peux-tu expliquer ton stage PFA chez DataProtect ?</h4>
+<p>Réponse modèle à adapter à ton travail réel, sans inventer de résultats ni de réalisations.</p>
+<p>Réponse :</p>
+<p>Mon stage PFA portait sur une méthodologie de reconnaissance OSINT pour la phase de pré-engagement d&#x27;une mission Red Team.</p>
+<p>L&#x27;objectif était de structurer la collecte d&#x27;informations publiques afin de mieux comprendre l&#x27;infrastructure, l&#x27;exposition technologique et la surface d&#x27;attaque d&#x27;une organisation.</p>
+<p>La méthodologie couvrait trois axes principaux : l&#x27;énumération de l&#x27;infrastructure, la collecte d&#x27;informations humaines accessibles publiquement et la cartographie de la surface d&#x27;attaque.</p>
+<p>L&#x27;enjeu était de rendre cette phase plus structurée, reproductible et exploitable pour préparer les étapes suivantes d&#x27;une mission Red Team.</p>
+<p>Pour présenter cette expérience, je peux détailler les outils réellement utilisés, les difficultés rencontrées, les méthodes de validation des résultats et les recommandations formulées.</p>
+<p>Prépare-toi à répondre aux questions de suivi suivantes :</p>
+<p>◇ Quels outils as-tu utilisés et pourquoi ?</p>
+<p>◇ Comment as-tu vérifié la fiabilité des informations collectées ?</p>
+<p>◇ Quelle est la différence entre OSINT et scan actif ?</p>
+<p>◇ Comment as-tu évité les doublons et les faux positifs ?</p>
+<p>◇ Quel livrable as-tu produit à la fin du stage ?</p>
+<h4>49. Comment expliquerais-tu un scénario d&#x27;attaque combinant Web et Active Directory ?</h4>
+<p>Réponse :</p>
+<p>Je présenterais un scénario hypothétique dans lequel une vulnérabilité Web permet d&#x27;obtenir un premier accès limité à un système.</p>
+<p>À partir de là, un test autorisé pourrait chercher à déterminer si des erreurs de configuration ou des permissions excessives permettent d&#x27;accéder à d&#x27;autres ressources. Si l&#x27;application communique avec un environnement Active Directory, j&#x27;examinerais les relations de confiance, les comptes de service et les permissions pertinentes.</p>
+<p>L&#x27;objectif est de comprendre si plusieurs faiblesses indépendantes peuvent être combinées pour produire un impact plus important.</p>
+<p>Je ne considérerais pas la compromission du domaine comme acquise : chaque étape doit être démontrée et documentée, et l&#x27;accès aux systèmes sensibles doit respecter les règles d&#x27;engagement.</p>
+  </article>
+  <nav class="pager" aria-label="More writeups"><a class="prev" href="htb-grandpa.html">← HTB Grandpa</a><a class="next" href="htb-granny.html">HTB Granny →</a></nav>
+</main>
+<footer><div class="wrap"><p>Abdellah El Yazidi, aka MOKIR. For education and legal testing only.</p></div></footer>
+</body>
+</html>

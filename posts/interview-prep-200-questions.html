@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview prep: 200 questions with answers | MOKIR</title>
+<meta name="description" content="200 questions progressives pour un entretien de pentester junior.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/mokir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0f14;--panel:#101620;--line:#1f2b3a;--text:#d5dde8;--dim:#7d8da1;--amber:#ffb454;--red:#ff5f6d;--cyan:#5ccfe6;--violet:#c792ea;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono);max-width:60rem}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--text)}
+.post-head{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.crumb{font:400 .82rem var(--mono);color:var(--dim);margin:0 0 1rem}
+.crumb a{color:var(--dim)}
+h1,h2,h3,h4,h5{font-family:var(--mono);line-height:1.25}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .8rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--amber)}
+h3{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--amber)}
+h4,h5{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--text)}
+.lede{color:var(--dim);margin:0 0 1rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:600 .78rem var(--mono);color:var(--dim)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}
+.tags span{font-weight:400;margin-right:.6rem}
+article p{margin:.35rem 0}
+article ul{margin:.4rem 0 .8rem;padding-left:1.3rem}
+article li{margin:.15rem 0}
+article li::marker{color:var(--amber)}
+article code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.05rem .3rem}
+article pre{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:.8rem 1rem;overflow-x:auto;margin:.8rem 0}
+article pre code{background:none;border:0;padding:0;font-size:.85rem;line-height:1.55;white-space:pre}
+figure{margin:1rem 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000}
+hr{border:0;border-top:1px dashed var(--line);margin:2rem 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:50%}
+th,td{border:1px solid var(--line);padding:.4rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--mono);color:var(--amber);font-weight:600}
+.related{border:1px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.95rem}
+.related b{font:600 .85rem var(--mono);color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;font:600 .85rem var(--mono)}
+.pager a{text-decoration:none;max-width:48%}
+.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+@media (max-width:40rem){.nav .wrap{gap:1rem;font-size:.8rem}.post-head{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">~/elyazidi</a>
+  <a href="../index.html#writeups">Writeups</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#contact">Contact</a>
+</div></header>
+<main class="wrap">
+  <div class="post-head">
+    <p class="crumb"><a href="../index.html#writeups">writeups</a> / <a href="interview-prep-90-questions.html">Interview prep: 90 questions with answers</a></p>
+    <h1>Interview prep: 200 questions with answers</h1>
+    <p class="lede">200 questions progressives pour un entretien de pentester junior.</p>
+    <div class="meta"><time datetime="2026-11-17">2026-11-17</time><span class="pill">Interview</span><span class="tags"><span>#interview</span><span>#fundamentals</span></span></div>
+  </div>
+  
+  <article>
+<p>Avec grand plaisir ! Je vais te préparer un véritable support de préparation pour un entretien technique de <strong>Pentester Junior / Stagiaire PFE en sécurité offensive</strong>.</p>
+<p>L&#x27;objectif est de couvrir les connaissances attendues dans une équipe de sécurité offensive comme celles de Deloitte, Data Protect ou d&#x27;autres cabinets de cybersécurité.</p>
+<p>Je vais organiser les <strong>200 questions avec leurs réponses</strong>, en commençant par les fondamentaux, puis en allant progressivement vers des sujets plus techniques.</p>
+<h2>Préparation entretien technique – 200 questions Pentester Junior</h2>
+<h2>200 questions</h2>
+<p>Questions et réponses · Niveau junior à intermédiaire</p>
+<p><strong>1. Fondamentaux réseau et cybersécurité</strong></p>
+<p>30 questions</p>
+<p><strong>2. Linux et Windows</strong></p>
+<p>20 questions</p>
+<p><strong>3. Reconnaissance et méthodologie Pentest</strong></p>
+<p>20 questions</p>
+<p><strong>4. Sécurité Web</strong></p>
+<p>45 questions</p>
+<p><strong>5. Active Directory</strong></p>
+<p>35 questions</p>
+<p><strong>6. Exploitation et élévation de privilèges</strong></p>
+<p>15 questions</p>
+<p><strong>7. Pwning et Reverse Engineering</strong></p>
+<p>10 questions</p>
+<p><strong>8. Cryptographie et sécurité des données</strong></p>
+<p>10 questions</p>
+<p><strong>9. SOC et réponse aux incidents</strong></p>
+<p>10 questions</p>
+<p><strong>10. Reporting et méthodologie professionnelle</strong></p>
+<p>5 questions</p>
+<p>Les réponses seront formulées de manière simple, comme tu devrais les expliquer oralement devant un recruteur.</p>
+<h2>Partie 1 – Fondamentaux réseau et cybersécurité (1–30)</h2>
+<h4>A. Les bases de la cybersécurité</h4>
+<p><strong>1. Qu&#x27;est-ce que la cybersécurité ?</strong></p>
+<p>La cybersécurité consiste à protéger les systèmes informatiques, les réseaux, les applications et les données contre les attaques, les accès non autorisés et les compromissions.</p>
+<p><strong>2. Qu&#x27;est-ce qu&#x27;un pentest ?</strong></p>
+<p>Un test d&#x27;intrusion est une simulation d&#x27;attaque réalisée avec une autorisation afin d&#x27;identifier et d&#x27;exploiter les vulnérabilités d&#x27;un système pour évaluer son niveau de sécurité.</p>
+<p><strong>3. Quelle est la différence entre un pentest et un vulnerability assessment ?</strong></p>
+<ul><li>Vulnerability Assessment : identifier et analyser les vulnérabilités.</li><li>Pentest : identifier les vulnérabilités et tenter de les exploiter pour démontrer leur impact réel.</li></ul>
+<p><strong>4. Quelle est la différence entre Red Team et Blue Team ?</strong></p>
+<p>◇ Red Team : simule les attaquants et teste les défenses.</p>
+<p>◇ Blue Team : détecte les attaques, défend les systèmes et répond aux incidents.</p>
+<p>◇ Purple Team : favorise la collaboration entre les deux équipes.</p>
+<p><strong>5. Qu&#x27;est-ce que la triade CIA ?</strong></p>
+<p>Elle représente les trois principes fondamentaux de la sécurité :</p>
+<p>◇ Confidentiality : confidentialité.</p>
+<p>◇ Integrity : intégrité.</p>
+<p>◇ Availability : disponibilité.</p>
+<p><strong>6. Quelle est la différence entre une menace, une vulnérabilité et un risque ?</strong></p>
+<p>◇ Menace : événement ou acteur pouvant causer un dommage.</p>
+<p>◇ Vulnérabilité : faiblesse exploitable.</p>
+<p>◇ Risque : combinaison de la probabilité d&#x27;exploitation et de son impact.</p>
+<p><strong>7. Qu&#x27;est-ce qu&#x27;un exploit ?</strong></p>
+<p>Un exploit est un code ou une technique permettant d&#x27;utiliser une vulnérabilité pour obtenir un comportement non prévu par le système.</p>
+<p><strong>8. Qu&#x27;est-ce qu&#x27;un payload ?</strong></p>
+<p>Un payload est la partie d&#x27;un exploit qui réalise l&#x27;action recherchée, par exemple ouvrir une session distante ou exécuter une commande.</p>
+<p><strong>9. Quelle est la différence entre un exploit et un payload ?</strong></p>
+<p>L&#x27;exploit utilise une vulnérabilité pour obtenir une possibilité d&#x27;exécution ou d&#x27;accès. Le payload réalise l&#x27;action souhaitée après cette étape.</p>
+<p><strong>10. Qu&#x27;est-ce qu&#x27;une attaque Zero-Day ?</strong></p>
+<p>C&#x27;est une attaque exploitant une vulnérabilité inconnue ou pour laquelle aucun correctif n&#x27;est encore disponible au moment de l&#x27;exploitation.</p>
+<h4>B. Fondamentaux réseau</h4>
+<p><strong>11. Qu&#x27;est-ce qu&#x27;une adresse IP ?</strong></p>
+<p>Une adresse IP est un identifiant logique permettant d&#x27;identifier une interface réseau et de communiquer avec d&#x27;autres équipements sur un réseau IP.</p>
+<p><strong>12. Quelle est la différence entre IPv4 et IPv6 ?</strong></p>
+<p>◇ IPv4 utilise 32 bits, par exemple <code>192.168.1.10</code>.</p>
+<p>◇ IPv6 utilise 128 bits, par exemple <code>2001:db8::1</code>.</p>
+<p><strong>13. Quelle est la différence entre une adresse IP publique et privée ?</strong></p>
+<p>◇ Publique : routable sur Internet.</p>
+<p>◇ Privée : utilisée dans les réseaux internes.</p>
+<p>Les plages privées IPv4 sont :</p>
+<p>◇ <code>10.0.0.0/8</code></p>
+<p>◇ <code>172.16.0.0/12</code></p>
+<p>◇ <code>192.168.0.0/16</code></p>
+<p><strong>14. Qu&#x27;est-ce qu&#x27;un masque de sous-réseau ?</strong></p>
+<p>Il permet de distinguer la partie réseau et la partie hôte d&#x27;une adresse IP.</p>
+<p>Exemple : <code>192.168.1.10/24</code> signifie que les 24 premiers bits identifient le réseau.</p>
+<p><strong>15. Quelle est la différence entre TCP et UDP ?</strong></p>
+<div class="table-wrap"><table><thead><tr><th>TCP</th><th>UDP</th></tr></thead><tbody><tr><td>Orienté connexion</td><td>Sans connexion</td></tr><tr><td>Fiable</td><td>Pas de garantie de livraison</td></tr><tr><td>Contrôle de livraison</td><td>Plus léger</td></tr><tr><td>Handshake</td><td>Pas de handshake TCP</td></tr></tbody></table></div>
+<p><strong>16. Explique le TCP Three-Way Handshake.</strong></p>
+<p>Il permet d&#x27;établir une connexion TCP en trois étapes :</p>
+<p>1. SYN : le client demande une connexion.</p>
+<p>2. SYN-ACK : le serveur accepte.</p>
+<p>3. ACK : le client confirme.</p>
+<p><strong>17. Qu&#x27;est-ce qu&#x27;un port réseau ?</strong></p>
+<p>Un port est un identifiant logique permettant de distinguer les services qui communiquent sur une machine.</p>
+<p><strong>18. Quels sont les ports les plus importants à connaître en pentest ?</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Port</th><th>Service</th></tr></thead><tbody><tr><td>21</td><td>FTP</td></tr><tr><td>22</td><td>SSH</td></tr><tr><td>23</td><td>Telnet</td></tr><tr><td>25</td><td>SMTP</td></tr><tr><td>53</td><td>DNS</td></tr><tr><td>80</td><td>HTTP</td></tr><tr><td>88</td><td>Kerberos</td></tr><tr><td>110</td><td>POP3</td></tr><tr><td>135</td><td>MSRPC</td></tr><tr><td>139</td><td>NetBIOS</td></tr><tr><td>143</td><td>IMAP</td></tr><tr><td>389</td><td>LDAP</td></tr><tr><td>443</td><td>HTTPS</td></tr><tr><td>445</td><td>SMB</td></tr><tr><td>3306</td><td>MySQL</td></tr><tr><td>3389</td><td>RDP</td></tr><tr><td>5432</td><td>PostgreSQL</td></tr><tr><td>5985</td><td>WinRM</td></tr><tr><td>8080</td><td>HTTP alternatif</td></tr></tbody></table></div>
+<p><strong>19. Qu&#x27;est-ce que DNS ?</strong></p>
+<p>DNS (Domain Name System) permet de traduire les noms de domaine en adresses IP.</p>
+<p><strong>20. Quelle est la différence entre les enregistrements DNS A, AAAA, CNAME et MX ?</strong></p>
+<p>◇ A : associe un nom à une adresse IPv4.</p>
+<p>◇ AAAA : associe un nom à une adresse IPv6.</p>
+<p>◇ CNAME : crée un alias vers un autre nom DNS.</p>
+<p>◇ MX : indique les serveurs de messagerie.</p>
+<p><strong>21. Qu&#x27;est-ce que DHCP ?</strong></p>
+<p>DHCP attribue automatiquement aux machines des paramètres réseau tels que l&#x27;adresse IP, la passerelle et les serveurs DNS.</p>
+<p><strong>22. Qu&#x27;est-ce que ARP ?</strong></p>
+<p>ARP permet de découvrir l&#x27;adresse MAC correspondant à une adresse IPv4 sur un réseau local.</p>
+<p><strong>23. Qu&#x27;est-ce qu&#x27;une adresse MAC ?</strong></p>
+<p>C&#x27;est une adresse utilisée au niveau de la couche liaison pour identifier une interface réseau.</p>
+<p><strong>24. Quelle est la différence entre un switch et un routeur ?</strong></p>
+<p>◇ Switch : connecte les équipements d&#x27;un réseau local.</p>
+<p>◇ Routeur : permet la communication entre différents réseaux.</p>
+<p><strong>25. Qu&#x27;est-ce qu&#x27;un VLAN ?</strong></p>
+<p>Un VLAN permet de segmenter logiquement un réseau physique en plusieurs réseaux locaux virtuels.</p>
+<p><strong>26. Qu&#x27;est-ce qu&#x27;un pare-feu (Firewall) ?</strong></p>
+<p>Un firewall contrôle les communications réseau selon des règles de sécurité : adresses IP, ports, protocoles ou applications.</p>
+<p><strong>27. Quelle est la différence entre IDS et IPS ?</strong></p>
+<p>◇ IDS : détecte et signale les activités suspectes.</p>
+<p>◇ IPS : détecte et peut bloquer automatiquement les activités malveillantes.</p>
+<p><strong>28. Qu&#x27;est-ce qu&#x27;un VPN ?</strong></p>
+<p>Un VPN établit un tunnel de communication sécurisé entre deux équipements ou réseaux, généralement à travers un réseau non fiable.</p>
+<p><strong>29. Qu&#x27;est-ce qu&#x27;un proxy ?</strong></p>
+<p>Un proxy agit comme intermédiaire entre un client et un serveur. Il peut filtrer, journaliser ou modifier les requêtes.</p>
+<p><strong>30. Qu&#x27;est-ce qu&#x27;une attaque Man-in-the-Middle (MITM) ?</strong></p>
+<p>C&#x27;est une attaque dans laquelle un attaquant intercepte potentiellement les communications entre deux parties pour lire ou modifier les échanges.</p>
+<h2>Partie 2 – Linux et Windows (31–50)</h2>
+<h4>A. Linux</h4>
+<p><strong>31. Quelle est la différence entre Linux et Windows ?</strong></p>
+<p>Linux est un système d&#x27;exploitation open source, tandis que Windows est un système propriétaire développé par Microsoft. Linux est très utilisé dans les serveurs et les environnements de cybersécurité.</p>
+<p><strong>32. Comment afficher les interfaces réseau sous Linux ?</strong></p>
+<pre><code>ip a</code></pre>
+<p>Cette commande affiche les interfaces réseau et leurs adresses IP.</p>
+<p><strong>33. Comment afficher les ports ouverts sur une machine Linux ?</strong></p>
+<pre><code>ss -tulnp</code></pre>
+<p>◇ <code>t</code> : TCP.</p>
+<p>◇ <code>u</code> : UDP.</p>
+<p>◇ <code>l</code> : ports en écoute.</p>
+<p>◇ <code>n</code> : format numérique.</p>
+<p>◇ <code>p</code> : processus associé.</p>
+<p><strong>34. Quelle est la différence entre chmod et chown ?</strong></p>
+<p>◇ <code>chmod</code> : modifie les permissions.</p>
+<p>◇ <code>chown</code> : modifie le propriétaire d&#x27;un fichier.</p>
+<p><strong>35. Explique les permissions Linux.</strong></p>
+<p>Les permissions principales sont :</p>
+<p>◇ <code>r</code> : lecture.</p>
+<p>◇ <code>w</code> : écriture.</p>
+<p>◇ <code>x</code> : exécution.</p>
+<p>Elles s&#x27;appliquent au propriétaire, au groupe et aux autres utilisateurs.</p>
+<p><strong>36. Qu&#x27;est-ce que SUID ?</strong></p>
+<p>SUID est un bit spécial qui permet à un programme de s&#x27;exécuter avec les privilèges du propriétaire du fichier, généralement root.</p>
+<p>Exemple :</p>
+<pre><code>find / -perm -4000 -type f 2&gt;/dev/null</code></pre>
+<p><strong>37. Qu&#x27;est-ce que sudo ?</strong></p>
+<p><code>sudo</code> permet à un utilisateur autorisé d&#x27;exécuter une commande avec les privilèges d&#x27;un autre utilisateur, souvent root.</p>
+<p><strong>38. À quoi sert </strong><code>sudo -l</code><strong> ?</strong></p>
+<p>Cette commande affiche les commandes qu&#x27;un utilisateur peut exécuter avec sudo. En pentest, elle permet de rechercher des possibilités d&#x27;élévation de privilèges.</p>
+<p><strong>39. Qu&#x27;est-ce que cron ?</strong></p>
+<p>Cron est un planificateur de tâches sous Linux permettant d&#x27;exécuter automatiquement des commandes à des moments définis.</p>
+<p><strong>40. Comment rechercher un fichier sous Linux ?</strong></p>
+<pre><code>find / -name &quot;file.txt&quot; 2&gt;/dev/null</code></pre>
+<h4>B. Windows</h4>
+<p><strong>41. Qu&#x27;est-ce que le registre Windows ?</strong></p>
+<p>C&#x27;est une base de données hiérarchique qui stocke les paramètres du système, des utilisateurs et des applications.</p>
+<p><strong>42. Qu&#x27;est-ce que le SAM ?</strong></p>
+<p>SAM (Security Account Manager) est une base de données Windows qui stocke les informations des comptes utilisateurs locaux et leurs empreintes de mots de passe.</p>
+<p><strong>43. Qu&#x27;est-ce que LSA Secrets ?</strong></p>
+<p>LSA Secrets est un mécanisme de Windows permettant de stocker des secrets sensibles, comme certains mots de passe de services, dans une zone protégée du système.</p>
+<p><strong>44. Quelle est la différence entre SAM et LSA Secrets ?</strong></p>
+<p>◇ SAM : informations d&#x27;authentification des comptes locaux.</p>
+<p>◇ LSA Secrets : secrets système, notamment certaines informations d&#x27;identification utilisées par les services.</p>
+<p><strong>45. Qu&#x27;est-ce que LSASS ?</strong></p>
+<p>LSASS (Local Security Authority Subsystem Service) est un processus Windows qui gère notamment les politiques de sécurité et certaines opérations d&#x27;authentification.</p>
+<p><strong>46. Qu&#x27;est-ce que PowerShell ?</strong></p>
+<p>PowerShell est un environnement de ligne de commande et un langage de scripting permettant d&#x27;administrer et d&#x27;automatiser Windows.</p>
+<p><strong>47. Comment afficher les utilisateurs locaux sous Windows ?</strong></p>
+<pre><code>net user</code></pre>
+<p><strong>48. Comment afficher les informations d&#x27;un utilisateur ?</strong></p>
+<pre><code>net user username</code></pre>
+<p><strong>49. Qu&#x27;est-ce que Windows Defender ?</strong></p>
+<p>C&#x27;est une solution de sécurité intégrée à Windows qui fournit notamment des fonctions antivirus et de protection contre les menaces.</p>
+<p><strong>50. Quelle est la différence entre un utilisateur standard et un administrateur Windows ?</strong></p>
+<p>Un utilisateur standard possède des permissions limitées, tandis qu&#x27;un administrateur peut effectuer des opérations sensibles sur le système, selon les mécanismes de contrôle d&#x27;accès Windows.</p>
+<h2>Partie 3 – Reconnaissance et méthodologie Pentest (51–70)</h2>
+<h4>A. Reconnaissance</h4>
+<p><strong>51. Qu&#x27;est-ce que la reconnaissance en pentest ?</strong></p>
+<p>C&#x27;est la première phase qui consiste à collecter des informations sur la cible afin de comprendre son infrastructure, ses technologies et sa surface d&#x27;attaque.</p>
+<p><strong>52. Quelle est la différence entre reconnaissance passive et active ?</strong></p>
+<p>◇ Passive : collecte d&#x27;informations sans interagir directement avec les systèmes cibles.</p>
+<p>◇ Active : interaction directe avec les systèmes, par exemple avec Nmap.</p>
+<p><strong>53. Qu&#x27;est-ce que l&#x27;OSINT ?</strong></p>
+<p>OSINT (Open Source Intelligence) est la collecte et l&#x27;analyse d&#x27;informations accessibles publiquement.</p>
+<p><strong>54. Quels outils peut-on utiliser pour l&#x27;OSINT ?</strong></p>
+<p>◇ Maltego.</p>
+<p>◇ theHarvester.</p>
+<p>◇ Amass.</p>
+<p>◇ Shodan.</p>
+<p>◇ Google Dorks.</p>
+<p>◇ WHOIS.</p>
+<p><strong>55. Qu&#x27;est-ce que le WHOIS ?</strong></p>
+<p>WHOIS permet de consulter des informations d&#x27;enregistrement concernant un nom de domaine ou une adresse IP.</p>
+<p><strong>56. Qu&#x27;est-ce que la reconnaissance des sous-domaines ?</strong></p>
+<p>C&#x27;est la recherche des sous-domaines associés à un domaine principal, par exemple <code>dev.example.com</code> ou <code>mail.example.com</code>.</p>
+<p><strong>57. Quels outils permettent l&#x27;énumération des sous-domaines ?</strong></p>
+<p>Amass, Subfinder, Assetfinder et Certificate Transparency.</p>
+<p><strong>58. Qu&#x27;est-ce que le fingerprinting technologique ?</strong></p>
+<p>C&#x27;est l&#x27;identification des technologies utilisées par une application : serveur Web, langage de programmation, CMS, frameworks et bibliothèques.</p>
+<p><strong>59. Quels outils permettent d&#x27;identifier les technologies d&#x27;un site Web ?</strong></p>
+<p>WhatWeb, Wappalyzer, BuiltWith et les outils développeur du navigateur.</p>
+<p><strong>60. Qu&#x27;est-ce que le port scanning ?</strong></p>
+<p>C&#x27;est une technique permettant d&#x27;identifier les ports ouverts, fermés ou filtrés sur une machine.</p>
+<h4>B. Nmap et énumération</h4>
+<p><strong>61. Qu&#x27;est-ce que Nmap ?</strong></p>
+<p>Nmap est un outil de reconnaissance réseau permettant de découvrir les hôtes, identifier les ports ouverts, détecter les services et parfois identifier les systèmes d&#x27;exploitation.</p>
+<p><strong>62. Quelle est la différence entre un scan SYN et un scan TCP Connect ?</strong></p>
+<p>◇ SYN scan : envoie un paquet SYN et analyse la réponse sans terminer normalement la connexion TCP.</p>
+<p>◇ TCP Connect : utilise l&#x27;établissement complet de la connexion TCP.</p>
+<p><strong>63. Quelle commande permet de scanner tous les ports TCP avec Nmap ?</strong></p>
+<pre><code>nmap -p- 192.168.1.10</code></pre>
+<p><strong>64. Comment détecter les versions des services ?</strong></p>
+<pre><code>nmap -sV 192.168.1.10</code></pre>
+<p><strong>65. Comment tenter d&#x27;identifier le système d&#x27;exploitation ?</strong></p>
+<pre><code>nmap -O 192.168.1.10</code></pre>
+<p><strong>66. Qu&#x27;est-ce que l&#x27;énumération SMB ?</strong></p>
+<p>C&#x27;est la collecte d&#x27;informations sur les partages, utilisateurs, groupes et services accessibles via SMB.</p>
+<p><strong>67. Quels outils permettent d&#x27;énumérer SMB ?</strong></p>
+<p>◇ smbclient.</p>
+<p>◇ enum4linux-ng.</p>
+<p>◇ Nmap.</p>
+<p>◇ CrackMapExec ou NetExec.</p>
+<p><strong>68. Qu&#x27;est-ce que le service FTP ?</strong></p>
+<p>FTP est un protocole de transfert de fichiers. Il utilise traditionnellement les ports 21 pour le contrôle et 20 pour le transfert actif.</p>
+<p><strong>69. Qu&#x27;est-ce qu&#x27;un transfert de zone DNS (AXFR) ?</strong></p>
+<p>C&#x27;est une opération permettant de transférer les enregistrements d&#x27;une zone DNS depuis un serveur DNS vers un autre. Une mauvaise configuration peut exposer des informations sur l&#x27;infrastructure.</p>
+<p><strong>70. Quelles sont les étapes générales d&#x27;un pentest ?</strong></p>
+<p>1. Définition du périmètre et autorisation.</p>
+<p>2. Reconnaissance.</p>
+<p>3. Énumération.</p>
+<p>4. Identification des vulnérabilités.</p>
+<p>5. Exploitation contrôlée.</p>
+<p>6. Évaluation de l&#x27;impact.</p>
+<p>7. Rapport et recommandations.</p>
+<h2>Partie 4 – Sécurité Web (71–115)</h2>
+<p>Partie essentielle pour un pentester junior</p>
+<h4>A. Fondamentaux Web</h4>
+<p><strong>71. Quelle est la différence entre HTTP et HTTPS ?</strong></p>
+<p>HTTP transmet les données sans chiffrement au niveau du protocole. HTTPS utilise TLS pour protéger les communications.</p>
+<p><strong>72. Qu&#x27;est-ce qu&#x27;une requête HTTP ?</strong></p>
+<p>C&#x27;est un message envoyé par un client à un serveur Web pour demander une ressource ou effectuer une opération.</p>
+<p><strong>73. Quels sont les principaux verbes HTTP ?</strong></p>
+<p>◇ GET : récupérer une ressource.</p>
+<p>◇ POST : envoyer des données.</p>
+<p>◇ PUT : remplacer une ressource.</p>
+<p>◇ PATCH : modifier partiellement une ressource.</p>
+<p>◇ DELETE : supprimer une ressource.</p>
+<p>◇ OPTIONS : découvrir les méthodes autorisées.</p>
+<p><strong>74. Quelle est la différence entre GET et POST ?</strong></p>
+<p>GET sert généralement à récupérer des données, tandis que POST sert à envoyer des données au serveur. POST n&#x27;est pas automatiquement plus sécurisé que GET.</p>
+<p><strong>75. Quels sont les principaux codes de statut HTTP ?</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Signification</th></tr></thead><tbody><tr><td>200</td><td>OK</td></tr><tr><td>201</td><td>Created</td></tr><tr><td>301</td><td>Redirection permanente</td></tr><tr><td>302</td><td>Redirection temporaire</td></tr><tr><td>400</td><td>Bad Request</td></tr><tr><td>401</td><td>Unauthorized</td></tr><tr><td>403</td><td>Forbidden</td></tr><tr><td>404</td><td>Not Found</td></tr><tr><td>500</td><td>Internal Server Error</td></tr><tr><td>502</td><td>Bad Gateway</td></tr><tr><td>503</td><td>Service Unavailable</td></tr></tbody></table></div>
+<p><strong>76. Quelle est la différence entre 401 et 403 ?</strong></p>
+<p>◇ 401 : authentification nécessaire ou invalide.</p>
+<p>◇ 403 : accès refusé, même si le serveur a identifié le demandeur.</p>
+<p><strong>77. Qu&#x27;est-ce qu&#x27;un cookie ?</strong></p>
+<p>Un cookie est une petite donnée stockée par le navigateur et renvoyée au serveur lors de certaines requêtes.</p>
+<p><strong>78. Qu&#x27;est-ce qu&#x27;une session ?</strong></p>
+<p>Une session permet au serveur de conserver l&#x27;état d&#x27;un utilisateur entre plusieurs requêtes HTTP, généralement grâce à un identifiant de session.</p>
+<p><strong>79. Qu&#x27;est-ce que le flag HttpOnly ?</strong></p>
+<p>Il empêche normalement l&#x27;accès au cookie via JavaScript côté navigateur, ce qui réduit certains risques de vol de session par XSS.</p>
+<p><strong>80. Qu&#x27;est-ce que le flag Secure ?</strong></p>
+<p>Il indique que le cookie doit être transmis uniquement via une connexion HTTPS.</p>
+<p><strong>81. Qu&#x27;est-ce que SameSite ?</strong></p>
+<p>C&#x27;est un attribut de cookie qui contrôle son envoi dans les contextes cross-site et aide à réduire les attaques CSRF.</p>
+<p><strong>82. Qu&#x27;est-ce que CORS ?</strong></p>
+<p>CORS (Cross-Origin Resource Sharing) est un mécanisme qui permet à un serveur de définir quelles origines peuvent accéder à ses ressources depuis un navigateur.</p>
+<p><strong>83. Qu&#x27;est-ce qu&#x27;une API REST ?</strong></p>
+<p>C&#x27;est une architecture permettant à des applications de communiquer à travers des ressources et des méthodes HTTP.</p>
+<p><strong>84. Qu&#x27;est-ce que JSON ?</strong></p>
+<p>JSON est un format léger d&#x27;échange de données utilisant des objets et des tableaux.</p>
+<p><strong>85. Qu&#x27;est-ce que l&#x27;authentification ?</strong></p>
+<p>C&#x27;est le processus qui permet de vérifier l&#x27;identité d&#x27;un utilisateur.</p>
+<p><strong>86. Qu&#x27;est-ce que l&#x27;autorisation ?</strong></p>
+<p>C&#x27;est le processus qui détermine ce qu&#x27;un utilisateur authentifié a le droit de faire.</p>
+<h4>B. Vulnérabilités Web – OWASP</h4>
+<p><strong>87. Qu&#x27;est-ce que l&#x27;OWASP Top 10 ?</strong></p>
+<p>C&#x27;est une liste de référence présentant les principales catégories de risques de sécurité des applications Web. La version 2025 est la dernière édition publiée.</p>
+<p><strong>88. Qu&#x27;est-ce qu&#x27;une SQL Injection ?</strong></p>
+<p>C&#x27;est une vulnérabilité permettant à un attaquant d&#x27;influencer une requête SQL en injectant des données interprétées comme du code SQL.</p>
+<p><strong>89. Comment prévenir une SQL Injection ?</strong></p>
+<p>◇ Utiliser les requêtes préparées.</p>
+<p>◇ Utiliser les paramètres liés.</p>
+<p>◇ Valider les entrées.</p>
+<p>◇ Appliquer le principe du moindre privilège aux comptes de base de données.</p>
+<p><strong>90. Quelle est la différence entre SQLi Error-Based et Blind SQLi ?</strong></p>
+<p>◇ Error-Based : exploite les erreurs SQL pour obtenir des informations.</p>
+<p>◇ Blind SQLi : déduit les informations à partir des différences de comportement de l&#x27;application.</p>
+<p><strong>91. Qu&#x27;est-ce qu&#x27;une XSS ?</strong></p>
+<p>Cross-Site Scripting est une vulnérabilité permettant d&#x27;injecter du contenu JavaScript ou HTML malveillant dans une page consultée par d&#x27;autres utilisateurs.</p>
+<p><strong>92. Quels sont les types de XSS ?</strong></p>
+<p>◇ Reflected XSS.</p>
+<p>◇ Stored XSS.</p>
+<p>◇ DOM-Based XSS.</p>
+<p><strong>93. Quelle est la différence entre Stored XSS et Reflected XSS ?</strong></p>
+<p>◇ Stored : le contenu malveillant est enregistré côté serveur.</p>
+<p>◇ Reflected : le contenu est renvoyé immédiatement dans la réponse à une requête.</p>
+<p><strong>94. Comment prévenir une XSS ?</strong></p>
+<p>◇ Encoder les sorties selon leur contexte.</p>
+<p>◇ Éviter les injections HTML non maîtrisées.</p>
+<p>◇ Utiliser une Content Security Policy.</p>
+<p>◇ Valider les entrées lorsque cela est nécessaire.</p>
+<p><strong>95. Qu&#x27;est-ce qu&#x27;une CSRF ?</strong></p>
+<p>Cross-Site Request Forgery est une attaque qui pousse le navigateur d&#x27;une victime authentifiée à envoyer une requête non souhaitée à une application.</p>
+<p><strong>96. Comment prévenir une CSRF ?</strong></p>
+<p>Utiliser des tokens CSRF, configurer correctement SameSite et vérifier l&#x27;origine des requêtes lorsque cela est pertinent.</p>
+<p><strong>97. Qu&#x27;est-ce qu&#x27;une SSRF ?</strong></p>
+<p>Server-Side Request Forgery est une vulnérabilité permettant à un attaquant de pousser le serveur à effectuer des requêtes vers des ressources internes ou externes.</p>
+<p><strong>98. Qu&#x27;est-ce qu&#x27;une IDOR ?</strong></p>
+<p>Insecure Direct Object Reference est une faille de contrôle d&#x27;accès qui permet d&#x27;accéder à une ressource en modifiant un identifiant sans vérifier les permissions.</p>
+<p><strong>99. Qu&#x27;est-ce qu&#x27;une Broken Access Control ?</strong></p>
+<p>C&#x27;est une mauvaise application des règles d&#x27;autorisation permettant à un utilisateur d&#x27;effectuer des actions ou d&#x27;accéder à des ressources qui ne lui sont pas destinées.</p>
+<p><strong>100. Quelle est la différence entre Authentication Bypass et Authorization Bypass ?</strong></p>
+<p>◇ Authentication Bypass : contourner la vérification d&#x27;identité.</p>
+<p>◇ Authorization Bypass : accéder à une ressource ou une fonctionnalité sans disposer des permissions nécessaires.</p>
+<p><strong>101. Qu&#x27;est-ce qu&#x27;une Directory Traversal ?</strong></p>
+<p>C&#x27;est une vulnérabilité permettant d&#x27;accéder à des fichiers situés en dehors du répertoire prévu en manipulant les chemins.</p>
+<p>Exemple de séquence : <code>../</code></p>
+<p><strong>102. Qu&#x27;est-ce qu&#x27;une Local File Inclusion (LFI) ?</strong></p>
+<p>C&#x27;est une vulnérabilité permettant d&#x27;inclure ou de lire des fichiers locaux à travers une application vulnérable.</p>
+<p><strong>103. Qu&#x27;est-ce qu&#x27;une Remote File Inclusion (RFI) ?</strong></p>
+<p>C&#x27;est une vulnérabilité permettant à une application d&#x27;inclure une ressource distante contrôlée par un attaquant, lorsque la configuration le permet.</p>
+<p><strong>104. Qu&#x27;est-ce qu&#x27;une Command Injection ?</strong></p>
+<p>C&#x27;est une vulnérabilité permettant d&#x27;influencer les commandes exécutées par le système d&#x27;exploitation à travers une application.</p>
+<p><strong>105. Comment prévenir une Command Injection ?</strong></p>
+<p>Éviter l&#x27;exécution de commandes système lorsque possible, utiliser des API adaptées, séparer les arguments et appliquer une validation stricte.</p>
+<p><strong>106. Qu&#x27;est-ce qu&#x27;une SSTI ?</strong></p>
+<p>Server-Side Template Injection est une vulnérabilité dans laquelle une entrée contrôlée par l&#x27;utilisateur est interprétée par un moteur de templates côté serveur.</p>
+<p><strong>107. Qu&#x27;est-ce qu&#x27;une désérialisation non sécurisée ?</strong></p>
+<p>C&#x27;est le traitement de données sérialisées non fiables sans contrôles suffisants, pouvant entraîner des manipulations de données, des accès non autorisés ou parfois une exécution de code.</p>
+<p><strong>108. Qu&#x27;est-ce qu&#x27;un JWT ?</strong></p>
+<p>JSON Web Token est un format de jeton permettant de transmettre des informations sous forme de claims, généralement signé.</p>
+<p><strong>109. Quelles sont les trois parties d&#x27;un JWT ?</strong></p>
+<p>◇ Header.</p>
+<p>◇ Payload.</p>
+<p>◇ Signature.</p>
+<p>Elles sont séparées par des points.</p>
+<p><strong>110. Pourquoi un JWT peut-il être vulnérable ?</strong></p>
+<p>À cause d&#x27;une mauvaise validation de signature, d&#x27;une gestion incorrecte de l&#x27;algorithme, d&#x27;une mauvaise vérification des claims ou d&#x27;une exposition du secret de signature.</p>
+<p><strong>111. Qu&#x27;est-ce qu&#x27;une attaque Brute Force ?</strong></p>
+<p>C&#x27;est une tentative de découvrir un mot de passe en testant de nombreuses combinaisons.</p>
+<p><strong>112. Quelle est la différence entre Brute Force et Password Spraying ?</strong></p>
+<p>◇ Brute Force : tester de nombreux mots de passe sur un compte.</p>
+<p>◇ Password Spraying : tester un petit nombre de mots de passe courants sur plusieurs comptes.</p>
+<p><strong>113. Qu&#x27;est-ce que le Directory Busting ?</strong></p>
+<p>C&#x27;est la recherche de répertoires et fichiers cachés ou non référencés sur un serveur Web.</p>
+<p><strong>114. Quels outils sont utilisés pour tester la sécurité Web ?</strong></p>
+<p>◇ Burp Suite.</p>
+<p>◇ OWASP ZAP.</p>
+<p>◇ Nmap.</p>
+<p>◇ Nikto.</p>
+<p>◇ ffuf.</p>
+<p>◇ sqlmap.</p>
+<p>◇ Gobuster.</p>
+<p><strong>115. Qu&#x27;est-ce que Burp Suite et à quoi sert-il ?</strong></p>
+<p>Burp Suite est une plateforme de test de sécurité Web qui permet d&#x27;intercepter, analyser, modifier et rejouer des requêtes HTTP et HTTPS.</p>
+<h2>Partie 5 – Active Directory (116–150)</h2>
+<p>Très important pour les entretiens en sécurité offensive</p>
+<p><strong>116. Qu&#x27;est-ce qu&#x27;Active Directory ?</strong></p>
+<p>Active Directory est un service d&#x27;annuaire Microsoft permettant de centraliser la gestion des utilisateurs, ordinateurs, groupes et politiques de sécurité dans un domaine Windows.</p>
+<p><strong>117. Qu&#x27;est-ce qu&#x27;un Domain Controller ?</strong></p>
+<p>C&#x27;est un serveur qui héberge les services Active Directory et qui gère notamment l&#x27;authentification des utilisateurs et des machines du domaine.</p>
+<p><strong>118. Qu&#x27;est-ce qu&#x27;un domaine Active Directory ?</strong></p>
+<p>C&#x27;est un ensemble logique d&#x27;objets administrés centralement, partageant une base d&#x27;annuaire et des politiques de sécurité.</p>
+<p><strong>119. Qu&#x27;est-ce qu&#x27;une forêt Active Directory ?</strong></p>
+<p>Une forêt est la structure logique de plus haut niveau d&#x27;Active Directory. Elle peut contenir plusieurs domaines partageant un schéma et un catalogue global.</p>
+<p><strong>120. Quelle est la différence entre Domain, Tree et Forest ?</strong></p>
+<p>◇ Domain : unité administrative et logique.</p>
+<p>◇ Tree : ensemble de domaines reliés par un espace de noms contigu.</p>
+<p>◇ Forest : ensemble de domaines et d&#x27;arbres partageant une même structure de forêt.</p>
+<p><strong>121. Qu&#x27;est-ce qu&#x27;une OU ?</strong></p>
+<p>Une Organizational Unit est un conteneur permettant d&#x27;organiser les objets et de leur appliquer des politiques via les GPO.</p>
+<p><strong>122. Qu&#x27;est-ce qu&#x27;une GPO ?</strong></p>
+<p>Group Policy Object est un ensemble de paramètres permettant d&#x27;administrer et de configurer les utilisateurs et ordinateurs d&#x27;un domaine.</p>
+<p><strong>123. Qu&#x27;est-ce que Kerberos ?</strong></p>
+<p>Kerberos est un protocole d&#x27;authentification réseau utilisant des tickets pour permettre à un utilisateur de prouver son identité sans envoyer son mot de passe à chaque service.</p>
+<p><strong>124. Quels sont les principaux composants de Kerberos ?</strong></p>
+<p>◇ Client.</p>
+<p>◇ KDC (Key Distribution Center).</p>
+<p>◇ Authentication Service (AS).</p>
+<p>◇ Ticket Granting Service (TGS).</p>
+<p>◇ Service cible.</p>
+<p><strong>125. Qu&#x27;est-ce qu&#x27;un TGT ?</strong></p>
+<p>Ticket Granting Ticket : un ticket obtenu après authentification, permettant de demander d&#x27;autres tickets d&#x27;accès aux services.</p>
+<p><strong>126. Qu&#x27;est-ce qu&#x27;un TGS ?</strong></p>
+<p>Ticket Granting Service : service Kerberos qui délivre les tickets permettant d&#x27;accéder aux services du domaine.</p>
+<p><strong>127. Quelle est la différence entre Kerberos et NTLM ?</strong></p>
+<p>Kerberos repose sur des tickets et un KDC. NTLM est un mécanisme d&#x27;authentification challenge-response basé sur des empreintes et des échanges cryptographiques.</p>
+<p><strong>128. Qu&#x27;est-ce que le Kerberoasting ?</strong></p>
+<p>C&#x27;est une technique d&#x27;attaque qui consiste à demander des tickets de service Kerberos associés à des comptes disposant d&#x27;un SPN, puis à tenter de casser hors ligne leur protection cryptographique.</p>
+<p><strong>129. Qu&#x27;est-ce qu&#x27;un SPN ?</strong></p>
+<p>Service Principal Name : identifiant unique associé à une instance de service dans Active Directory, utilisé notamment par Kerberos.</p>
+<p><strong>130. Qu&#x27;est-ce que l&#x27;AS-REP Roasting ?</strong></p>
+<p>C&#x27;est une technique qui cible des comptes configurés sans préauthentification Kerberos, permettant de récupérer des données pouvant être attaquées hors ligne.</p>
+<p><strong>131. Quelle est la différence entre Kerberoasting et AS-REP Roasting ?</strong></p>
+<p>◇ Kerberoasting : cible des tickets de service associés aux SPN.</p>
+<p>◇ AS-REP Roasting : cible les comptes pour lesquels la préauthentification Kerberos est désactivée.</p>
+<p><strong>132. Qu&#x27;est-ce que Pass-the-Hash ?</strong></p>
+<p>C&#x27;est une technique permettant d&#x27;utiliser une empreinte NTLM volée pour s&#x27;authentifier dans certains contextes sans connaître le mot de passe en clair.</p>
+<p><strong>133. Qu&#x27;est-ce que Pass-the-Ticket ?</strong></p>
+<p>C&#x27;est une technique consistant à réutiliser un ticket Kerberos volé pour accéder à un service ou à une ressource.</p>
+<p><strong>134. Qu&#x27;est-ce que NTLM ?</strong></p>
+<p>NTLM est une famille de mécanismes d&#x27;authentification Microsoft reposant sur un échange challenge-response.</p>
+<p><strong>135. Qu&#x27;est-ce que l&#x27;empreinte NTLM ?</strong></p>
+<p>C&#x27;est une empreinte cryptographique calculée à partir d&#x27;un mot de passe avec l&#x27;algorithme MD4 après encodage UTF-16LE. Elle ne doit pas être confondue avec le protocole NTLM.</p>
+<p><strong>136. Qu&#x27;est-ce que DCSync ?</strong></p>
+<p>C&#x27;est une technique permettant d&#x27;abuser de permissions de réplication Active Directory pour demander des données d&#x27;authentification au contrôleur de domaine.</p>
+<p><strong>137. Qu&#x27;est-ce que Golden Ticket ?</strong></p>
+<p>C&#x27;est un faux TGT Kerberos forgé à partir du secret du compte KRBTGT, permettant de créer des tickets d&#x27;authentification frauduleux.</p>
+<p><strong>138. Qu&#x27;est-ce que Silver Ticket ?</strong></p>
+<p>C&#x27;est un faux ticket de service Kerberos construit à partir du secret du compte de service cible.</p>
+<p><strong>139. Quelle est la différence entre Golden Ticket et Silver Ticket ?</strong></p>
+<p>◇ Golden Ticket : permet de forger des TGT.</p>
+<p>◇ Silver Ticket : permet de forger des tickets de service pour un service spécifique.</p>
+<p><strong>140. Qu&#x27;est-ce que BloodHound ?</strong></p>
+<p>BloodHound est un outil d&#x27;analyse d&#x27;Active Directory qui représente les relations et permissions afin d&#x27;identifier des chemins potentiels de compromission et d&#x27;élévation de privilèges.</p>
+<p><strong>141. Qu&#x27;est-ce que SharpHound ?</strong></p>
+<p>C&#x27;est le collecteur de données utilisé par BloodHound pour récupérer des informations sur l&#x27;environnement Active Directory.</p>
+<p><strong>142. Qu&#x27;est-ce que l&#x27;énumération Active Directory ?</strong></p>
+<p>C&#x27;est la collecte d&#x27;informations concernant les utilisateurs, groupes, ordinateurs, permissions, GPO et relations de confiance.</p>
+<p><strong>143. Quels outils permettent l&#x27;énumération Active Directory ?</strong></p>
+<p>◇ BloodHound.</p>
+<p>◇ SharpHound.</p>
+<p>◇ PowerView.</p>
+<p>◇ ldapsearch.</p>
+<p>◇ NetExec.</p>
+<p>◇ Impacket.</p>
+<p><strong>144. Qu&#x27;est-ce que LDAP ?</strong></p>
+<p>LDAP est un protocole permettant d&#x27;accéder et de rechercher des informations dans un service d&#x27;annuaire.</p>
+<p><strong>145. Quelle est la différence entre LDAP et LDAPS ?</strong></p>
+<p>LDAP utilise généralement le port 389. LDAPS utilise généralement le port 636 avec TLS pour protéger les communications.</p>
+<p><strong>146. Qu&#x27;est-ce que SMB ?</strong></p>
+<p>Server Message Block est un protocole permettant le partage de fichiers, d&#x27;imprimantes et d&#x27;autres ressources réseau, notamment dans les environnements Windows.</p>
+<p><strong>147. Quel est le port SMB ?</strong></p>
+<p>Le port TCP 445 est le port standard de SMB moderne.</p>
+<p><strong>148. Qu&#x27;est-ce que LLMNR Poisoning ?</strong></p>
+<p>C&#x27;est une attaque consistant à répondre frauduleusement aux requêtes LLMNR pour capturer des tentatives d&#x27;authentification sur un réseau local.</p>
+<p><strong>149. Qu&#x27;est-ce que NTLM Relay ?</strong></p>
+<p>C&#x27;est une attaque qui consiste à relayer une authentification NTLM vers un autre service, sans nécessairement casser le mot de passe ou son empreinte.</p>
+<p><strong>150. Comment sécuriser Active Directory ?</strong></p>
+<p>◇ Utiliser des mots de passe robustes.</p>
+<p>◇ Désactiver NTLM lorsque possible.</p>
+<p>◇ Activer SMB signing.</p>
+<p>◇ Réduire les privilèges administratifs.</p>
+<p>◇ Surveiller les événements d&#x27;authentification.</p>
+<p>◇ Protéger le compte KRBTGT.</p>
+<p>◇ Désactiver LLMNR et NetBIOS lorsque possible.</p>
+<p>◇ Appliquer les mises à jour de sécurité.</p>
+<h2>Partie 6 – Exploitation et élévation de privilèges (151–165)</h2>
+<p><strong>151. Qu&#x27;est-ce que l&#x27;exploitation d&#x27;une vulnérabilité ?</strong></p>
+<p>C&#x27;est le fait d&#x27;utiliser une faiblesse de sécurité pour provoquer un comportement non prévu, comme obtenir un accès non autorisé ou exécuter du code.</p>
+<p><strong>152. Qu&#x27;est-ce que l&#x27;élévation de privilèges ?</strong></p>
+<p>C&#x27;est le processus permettant à un utilisateur d&#x27;obtenir des permissions supérieures à celles qu&#x27;il possède initialement.</p>
+<p><strong>153. Quelle est la différence entre élévation horizontale et verticale ?</strong></p>
+<p>◇ Horizontale : accéder aux ressources d&#x27;un autre utilisateur ayant un niveau de privilège similaire.</p>
+<p>◇ Verticale : obtenir des privilèges supérieurs, par exemple passer de www-data à root.</p>
+<p><strong>154. Quelles sont les premières vérifications après avoir obtenu un accès low privilege sur Linux ?</strong></p>
+<p>Je commence par identifier mon utilisateur, ses permissions, les informations système et les possibilités de mauvaise configuration.</p>
+<pre><code>whoami
+id
+hostname
+uname -a
+sudo -l</code></pre>
+<p><strong>155. Comment rechercher les fichiers SUID ?</strong></p>
+<pre><code>find / -perm -4000 -type f 2&gt;/dev/null</code></pre>
+<p>Je vérifie ensuite si certains binaires peuvent être exploités dans le contexte autorisé.</p>
+<p><strong>156. Qu&#x27;est-ce qu&#x27;une mauvaise configuration sudo ?</strong></p>
+<p>C&#x27;est une configuration permettant à un utilisateur d&#x27;exécuter des commandes sensibles sans les restrictions appropriées. Certaines configurations peuvent conduire à une élévation de privilèges.</p>
+<p><strong>157. Qu&#x27;est-ce qu&#x27;une tâche cron vulnérable ?</strong></p>
+<p>C&#x27;est une tâche planifiée qui exécute un script modifiable par un utilisateur non privilégié, ce qui peut permettre une élévation de privilèges.</p>
+<p><strong>158. Qu&#x27;est-ce que PATH Hijacking ?</strong></p>
+<p>C&#x27;est une technique consistant à manipuler la variable d&#x27;environnement PATH pour qu&#x27;un programme exécute un binaire non prévu au lieu du binaire légitime.</p>
+<p><strong>159. Qu&#x27;est-ce qu&#x27;un buffer overflow ?</strong></p>
+<p>C&#x27;est une vulnérabilité qui survient lorsqu&#x27;un programme écrit plus de données que la capacité prévue d&#x27;un espace mémoire.</p>
+<p><strong>160. Qu&#x27;est-ce qu&#x27;une reverse shell ?</strong></p>
+<p>C&#x27;est une connexion dans laquelle la machine cible initie une connexion vers la machine de l&#x27;attaquant, permettant d&#x27;obtenir un terminal distant.</p>
+<p><strong>161. Quelle est la différence entre bind shell et reverse shell ?</strong></p>
+<p>◇ Bind shell : la cible ouvre un port et attend une connexion.</p>
+<p>◇ Reverse shell : la cible se connecte vers la machine distante.</p>
+<p><strong>162. Qu&#x27;est-ce qu&#x27;une web shell ?</strong></p>
+<p>C&#x27;est un script installé sur un serveur Web compromis permettant d&#x27;exécuter certaines opérations à distance via des requêtes HTTP.</p>
+<p><strong>163. Qu&#x27;est-ce que Metasploit ?</strong></p>
+<p>Metasploit est un framework permettant de rechercher, tester et exploiter des vulnérabilités dans des environnements autorisés.</p>
+<p><strong>164. Qu&#x27;est-ce que Meterpreter ?</strong></p>
+<p>Meterpreter est un payload avancé de Metasploit fournissant une session interactive et des fonctionnalités de post-exploitation.</p>
+<p><strong>165. Qu&#x27;est-ce que le mouvement latéral ?</strong></p>
+<p>C&#x27;est le déplacement d&#x27;un attaquant depuis une machine compromise vers d&#x27;autres systèmes du réseau afin d&#x27;étendre son accès.</p>
+<h2>Partie 7 – Pwning et Reverse Engineering (166–175)</h2>
+<p><strong>166. Qu&#x27;est-ce que le Reverse Engineering ?</strong></p>
+<p>C&#x27;est le processus d&#x27;analyse d&#x27;un programme pour comprendre son fonctionnement interne sans nécessairement disposer de son code source.</p>
+<p><strong>167. Qu&#x27;est-ce que le format ELF ?</strong></p>
+<p>ELF (Executable and Linkable Format) est un format de fichiers utilisé sous Linux pour les exécutables, bibliothèques partagées et fichiers objets.</p>
+<p><strong>168. Qu&#x27;est-ce que GDB ?</strong></p>
+<p>GDB est un débogueur permettant d&#x27;exécuter un programme étape par étape, d&#x27;examiner la mémoire, les registres et le comportement du programme.</p>
+<p><strong>169. Qu&#x27;est-ce que la stack ?</strong></p>
+<p>La stack est une zone mémoire utilisée notamment pour stocker les variables locales, les informations d&#x27;appel de fonctions et les adresses de retour.</p>
+<p><strong>170. Qu&#x27;est-ce que le heap ?</strong></p>
+<p>Le heap est une zone mémoire utilisée pour l&#x27;allocation dynamique de mémoire pendant l&#x27;exécution d&#x27;un programme.</p>
+<p><strong>171. Quelle est la différence entre stack et heap ?</strong></p>
+<p>La stack est principalement gérée automatiquement lors des appels de fonctions, tandis que le heap sert aux allocations dynamiques dont la durée de vie est contrôlée par le programme ou son allocateur.</p>
+<p><strong>172. Qu&#x27;est-ce qu&#x27;un buffer overflow sur la stack ?</strong></p>
+<p>C&#x27;est un dépassement de capacité d&#x27;un tampon situé sur la stack pouvant, selon le contexte, corrompre des données adjacentes ou le flot d&#x27;exécution.</p>
+<p><strong>173. Qu&#x27;est-ce que ASLR ?</strong></p>
+<p>Address Space Layout Randomization est une protection qui randomise les adresses mémoire utilisées par un programme pour rendre certaines attaques plus difficiles.</p>
+<p><strong>174. Qu&#x27;est-ce que NX/DEP ?</strong></p>
+<p>C&#x27;est une protection mémoire qui empêche normalement l&#x27;exécution de code dans certaines régions mémoire destinées aux données.</p>
+<p><strong>175. Qu&#x27;est-ce que la technique ROP ?</strong></p>
+<p>Return-Oriented Programming consiste à réutiliser de petites séquences d&#x27;instructions déjà présentes dans le programme ou ses bibliothèques afin de construire un comportement malveillant sans injecter nécessairement du nouveau code exécutable.</p>
+<h2>Partie 8 – Cryptographie et sécurité des données (176–185)</h2>
+<p><strong>176. Quelle est la différence entre chiffrement et hashing ?</strong></p>
+<p>◇ Chiffrement : transforme une donnée en utilisant une clé et permet de retrouver la donnée avec la clé appropriée.</p>
+<p>◇ Hashing : produit une empreinte à sens unique, sans mécanisme normal d&#x27;inversion.</p>
+<p><strong>177. Quelle est la différence entre chiffrement symétrique et asymétrique ?</strong></p>
+<p>◇ Symétrique : utilise la même clé secrète pour chiffrer et déchiffrer.</p>
+<p>◇ Asymétrique : utilise une paire de clés, publique et privée.</p>
+<p><strong>178. Qu&#x27;est-ce que AES ?</strong></p>
+<p>AES (Advanced Encryption Standard) est un algorithme de chiffrement symétrique utilisant des clés de 128, 192 ou 256 bits.</p>
+<p><strong>179. Qu&#x27;est-ce que RSA ?</strong></p>
+<p>RSA est un algorithme de cryptographie asymétrique basé sur la difficulté de factoriser de grands nombres entiers.</p>
+<p><strong>180. Qu&#x27;est-ce que SHA-256 ?</strong></p>
+<p>SHA-256 est une fonction de hachage cryptographique qui produit une empreinte de 256 bits.</p>
+<p><strong>181. Pourquoi MD5 n&#x27;est-il plus recommandé pour la sécurité ?</strong></p>
+<p>Parce qu&#x27;il présente des vulnérabilités aux collisions : deux entrées différentes peuvent produire la même empreinte.</p>
+<p><strong>182. Qu&#x27;est-ce qu&#x27;un certificat SSL/TLS ?</strong></p>
+<p>C&#x27;est un certificat numérique permettant notamment d&#x27;associer une identité à une clé publique et de contribuer à l&#x27;établissement d&#x27;une connexion TLS sécurisée.</p>
+<p><strong>183. Qu&#x27;est-ce que TLS Handshake ?</strong></p>
+<p>C&#x27;est le processus permettant au client et au serveur de négocier les paramètres cryptographiques, d&#x27;authentifier le serveur et d&#x27;établir des clés de session.</p>
+<p><strong>184. Qu&#x27;est-ce qu&#x27;un sel (Salt) dans le stockage des mots de passe ?</strong></p>
+<p>C&#x27;est une valeur aléatoire ajoutée au mot de passe avant le hachage afin de rendre les attaques par tables pré-calculées plus difficiles.</p>
+<p><strong>185. Quels algorithmes sont recommandés pour stocker les mots de passe ?</strong></p>
+<p>Argon2id, bcrypt, scrypt et PBKDF2 sont des solutions adaptées au stockage des mots de passe, avec des paramètres de coût correctement configurés.</p>
+<h2>Partie 9 – SOC et réponse aux incidents (186–195)</h2>
+<p><strong>186. Qu&#x27;est-ce qu&#x27;un SOC ?</strong></p>
+<p>Security Operations Center : une équipe chargée de surveiller les systèmes, détecter les menaces, analyser les alertes et répondre aux incidents de sécurité.</p>
+<p><strong>187. Qu&#x27;est-ce qu&#x27;un SIEM ?</strong></p>
+<p>Security Information and Event Management est une solution qui centralise et corrèle les journaux provenant de différentes sources afin de détecter les activités suspectes.</p>
+<p><strong>188. Quelle est la différence entre SOC et SIEM ?</strong></p>
+<p>◇ SOC : équipe et processus de surveillance et de réponse.</p>
+<p>◇ SIEM : outil utilisé pour collecter et analyser les événements de sécurité.</p>
+<p><strong>189. Qu&#x27;est-ce qu&#x27;un incident de sécurité ?</strong></p>
+<p>C&#x27;est un événement compromettant ou susceptible de compromettre la confidentialité, l&#x27;intégrité ou la disponibilité d&#x27;un système ou de données.</p>
+<p><strong>190. Quelles sont les étapes de réponse à un incident ?</strong></p>
+<p>1. Préparation.</p>
+<p>2. Détection et analyse.</p>
+<p>3. Confinement.</p>
+<p>4. Éradication.</p>
+<p>5. Récupération.</p>
+<p>6. Retour d&#x27;expérience.</p>
+<p><strong>191. Qu&#x27;est-ce qu&#x27;un IOC ?</strong></p>
+<p>Indicator of Compromise : un indicateur technique pouvant signaler une compromission, comme une adresse IP malveillante, un hash de fichier ou un nom de domaine suspect.</p>
+<p><strong>192. Quelle est la différence entre IOC et IOA ?</strong></p>
+<p>◇ IOC : indice qu&#x27;une compromission a eu lieu.</p>
+<p>◇ IOA : indicateur d&#x27;un comportement ou d&#x27;une activité potentiellement malveillante.</p>
+<p><strong>193. Qu&#x27;est-ce que le phishing ?</strong></p>
+<p>C&#x27;est une technique d&#x27;ingénierie sociale qui consiste à tromper une victime pour obtenir des informations sensibles ou l&#x27;inciter à réaliser une action dangereuse.</p>
+<p><strong>194. Qu&#x27;est-ce qu&#x27;un ransomware ?</strong></p>
+<p>C&#x27;est un logiciel malveillant qui chiffre ou bloque l&#x27;accès aux données et demande généralement une rançon.</p>
+<p><strong>195. Qu&#x27;est-ce que le Threat Hunting ?</strong></p>
+<p>C&#x27;est une recherche proactive de menaces dans les systèmes et les journaux, même en l&#x27;absence d&#x27;alertes de sécurité.</p>
+<h2>Partie 10 – Reporting et méthodologie professionnelle (196–200)</h2>
+<p><strong>196. Pourquoi le rapport de pentest est-il important ?</strong></p>
+<p>Il permet de communiquer les vulnérabilités identifiées, leur impact, les preuves techniques et les recommandations de correction.</p>
+<p><strong>197. Quels éléments doit contenir un rapport de pentest ?</strong></p>
+<p>◇ Résumé exécutif.</p>
+<p>◇ Périmètre.</p>
+<p>◇ Méthodologie.</p>
+<p>◇ Vulnérabilités identifiées.</p>
+<p>◇ Preuves et captures d&#x27;écran.</p>
+<p>◇ Évaluation des risques.</p>
+<p>◇ Recommandations.</p>
+<p>◇ Conclusion.</p>
+<p><strong>198. Qu&#x27;est-ce que CVSS ?</strong></p>
+<p>Common Vulnerability Scoring System est un système permettant d&#x27;évaluer la sévérité d&#x27;une vulnérabilité à travers un score allant de 0 à 10.</p>
+<p><strong>199. Quelle est la différence entre vulnérabilité critique, élevée, moyenne et faible ?</strong></p>
+<p>Il s&#x27;agit de niveaux de sévérité permettant de prioriser les corrections selon le score, l&#x27;impact et le contexte métier.</p>
+<p><strong>200. Que faites-vous si vous découvrez une vulnérabilité critique pendant un pentest ?</strong></p>
+<p>Je vérifie d&#x27;abord le résultat sans provoquer de dommages, je documente les preuves nécessaires, j&#x27;évalue l&#x27;impact et j&#x27;informe immédiatement le responsable de mission selon les règles de communication définies dans le périmètre du pentest.</p>
+<h2>Comment utiliser ces 200 questions pour réussir ton entretien ?</h2>
+<p>Je te conseille de travailler en trois niveaux :</p>
+<p>Niveau 1</p>
+<p><strong>Maîtriser les fondamentaux</strong></p>
+<p>Comprendre les protocoles réseau, Linux, Windows, HTTP, DNS, TCP/IP et les concepts de sécurité.</p>
+<p>Niveau 2</p>
+<p><strong>Savoir expliquer les attaques</strong></p>
+<p>Comprendre SQL Injection, XSS, SSRF, IDOR, Kerberoasting, Pass-the-Hash, élévation de privilèges et exploitation.</p>
+<p>Niveau 3</p>
+<p><strong>Savoir pratiquer</strong></p>
+<p>Être capable d&#x27;expliquer les commandes Nmap, Burp Suite, ffuf, BloodHound, Impacket, Metasploit et les résultats obtenus.</p>
+<h3>Teste tes connaissances maintenant</h3>
+<p>Je te propose un petit mode entraînement interactif avec des questions issues de cette préparation.</p>
+<p><strong>Mini-test Pentester Junior</strong></p>
+<p>5 questions</p>
+<p>Question 1 sur 5</p>
+<p><strong>Quelle est la différence entre une vulnérabilité et un exploit ?</strong></p>
+<p>Une vulnérabilité est une faiblesse, un exploit est une technique qui l&#x27;utilise.</p>
+<p>Ce sont deux synonymes.</p>
+<p>Un exploit est toujours un malware.</p>
+<p>PrécédentVérifier</p>
+<p>Réponses données : 0/5</p>
+<p><strong>Mon dernier conseil :</strong> ne cherche pas simplement à mémoriser les 200 réponses. Pour chaque vulnérabilité, sois capable d&#x27;expliquer quatre choses : son fonctionnement, ses causes, comment la tester et comment la corriger.</p>
+<p>C&#x27;est particulièrement important pour ton objectif de rejoindre une équipe de sécurité offensive et réussir les différentes étapes de ton entretien PFE. </p>
+<p>Bon courage ! Tu peux y arriver. 💪</p>
+  </article>
+  <nav class="pager" aria-label="More writeups"><a class="prev" href="interview-prep-90-questions.html">← Interview prep: 90 questions with answers</a><a class="next" href="interview-prep-scenarios.html">Interview prep: practical scenarios →</a></nav>
+</main>
+<footer><div class="wrap"><p>Abdellah El Yazidi, aka MOKIR. For education and legal testing only.</p></div></footer>
+</body>
+</html>

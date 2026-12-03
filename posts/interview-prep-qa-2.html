@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview prep: pentest Q&amp;A, part 2 | MOKIR</title>
+<meta name="description" content="Deuxième série de questions d&#x27;entretien : authentification vs autorisation, SSTI, et plus.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/mokir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0f14;--panel:#101620;--line:#1f2b3a;--text:#d5dde8;--dim:#7d8da1;--amber:#ffb454;--red:#ff5f6d;--cyan:#5ccfe6;--violet:#c792ea;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono);max-width:60rem}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--text)}
+.post-head{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.crumb{font:400 .82rem var(--mono);color:var(--dim);margin:0 0 1rem}
+.crumb a{color:var(--dim)}
+h1,h2,h3,h4,h5{font-family:var(--mono);line-height:1.25}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .8rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--amber)}
+h3{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--amber)}
+h4,h5{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--text)}
+.lede{color:var(--dim);margin:0 0 1rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:600 .78rem var(--mono);color:var(--dim)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}
+.tags span{font-weight:400;margin-right:.6rem}
+article p{margin:.35rem 0}
+article ul{margin:.4rem 0 .8rem;padding-left:1.3rem}
+article li{margin:.15rem 0}
+article li::marker{color:var(--amber)}
+article code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.05rem .3rem}
+article pre{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:.8rem 1rem;overflow-x:auto;margin:.8rem 0}
+article pre code{background:none;border:0;padding:0;font-size:.85rem;line-height:1.55;white-space:pre}
+figure{margin:1rem 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000}
+hr{border:0;border-top:1px dashed var(--line);margin:2rem 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:50%}
+th,td{border:1px solid var(--line);padding:.4rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--mono);color:var(--amber);font-weight:600}
+.related{border:1px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.95rem}
+.related b{font:600 .85rem var(--mono);color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;font:600 .85rem var(--mono)}
+.pager a{text-decoration:none;max-width:48%}
+.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+@media (max-width:40rem){.nav .wrap{gap:1rem;font-size:.8rem}.post-head{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">~/elyazidi</a>
+  <a href="../index.html#writeups">Writeups</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#contact">Contact</a>
+</div></header>
+<main class="wrap">
+  <div class="post-head">
+    <p class="crumb"><a href="../index.html#writeups">writeups</a></p>
+    <h1>Interview prep: pentest Q&amp;A, part 2</h1>
+    <p class="lede">Deuxième série de questions d&#x27;entretien : authentification vs autorisation, SSTI, et plus.</p>
+    <div class="meta"><time datetime="2026-10-15">2026-10-15</time><span class="pill">Interview</span><span class="tags"><span>#interview</span><span>#web</span><span>#authorization</span></span></div>
+  </div>
+  
+  <article>
+<h3>1. Quelle est la différence entre une vulnérabilité d&#x27;authentification et une vulnérabilité d&#x27;autorisation ?</h3>
+<p>Réponse : Une vulnérabilité d&#x27;authentification permet de compromettre ou de contourner la vérification de l&#x27;identité. Une vulnérabilité d&#x27;autorisation permet à un utilisateur déjà identifié d&#x27;effectuer une action interdite ou d&#x27;accéder à une ressource non autorisée.</p>
+<h3>2. Qu&#x27;est-ce qu&#x27;une SSTI ?</h3>
+<p>Réponse : Server-Side Template Injection est une vulnérabilité qui survient lorsqu&#x27;une entrée utilisateur est interprétée comme du code ou une expression par un moteur de templates côté serveur. Selon le moteur et sa configuration, elle peut conduire à une divulgation d&#x27;informations ou à une exécution de code. Il faut éviter d&#x27;interpréter directement des données utilisateur comme des templates.</p>
+<h3>3. Qu&#x27;est-ce qu&#x27;une vulnérabilité de désérialisation ?</h3>
+<p>Réponse : Elle survient lorsqu&#x27;une application traite des données sérialisées non fiables de manière dangereuse. Selon le langage et les classes concernées, cela peut provoquer une manipulation d&#x27;objets, un contournement de contrôles ou parfois une exécution de code. Il faut privilégier des formats sûrs, valider les données et éviter la désérialisation d&#x27;objets non fiables.</p>
+<h3>4. Comment tester une API REST ?</h3>
+<p>Réponse : Je recense les endpoints, les méthodes HTTP, les paramètres, les mécanismes d&#x27;authentification et les rôles. Je teste ensuite les contrôles d&#x27;accès, la validation des entrées, les limites de débit, les erreurs et les règles métier. Je vérifie notamment qu&#x27;un utilisateur ne peut pas accéder aux données d&#x27;un autre en modifiant un identifiant.</p>
+<h3>5. Qu&#x27;est-ce qu&#x27;un IDOR dans une API ?</h3>
+<p>Réponse : C&#x27;est un défaut de contrôle d&#x27;accès à un objet. Par exemple, une API permet à un utilisateur de consulter <code>/api/users/15</code>, mais ne vérifie pas si cet utilisateur est autorisé à consulter le compte 15. La correction consiste à vérifier côté serveur les droits sur chaque objet demandé.</p>
+<h3>6. Qu&#x27;est-ce qu&#x27;un contournement de filtre d&#x27;upload ?</h3>
+<p>Réponse : C&#x27;est une situation où un fichier non autorisé est accepté à cause d&#x27;une validation insuffisante, par exemple lorsque l&#x27;application se fie uniquement à l&#x27;extension ou au type MIME fourni par le client. La défense repose sur une validation côté serveur, des formats autorisés, un stockage sécurisé et la désactivation de l&#x27;exécution dans le répertoire de stockage.</p>
+<h3>7. Qu&#x27;est-ce qu&#x27;une vulnérabilité de type path traversal ?</h3>
+<p>Réponse : Elle permet de sortir du répertoire prévu en manipulant un chemin de fichier. Cela peut exposer des fichiers auxquels l&#x27;utilisateur ne devrait pas accéder. Pour la prévenir, il faut éviter les chemins arbitraires fournis par le client, canonicaliser les chemins et vérifier qu&#x27;ils restent dans le répertoire autorisé.</p>
+<h3>8. Quelle est la différence entre une faille de logique métier et une faille technique ?</h3>
+<p>Réponse : Une faille technique provient d&#x27;un défaut d&#x27;implémentation ou de configuration, comme une SQL Injection. Une faille de logique métier permet de détourner le fonctionnement prévu, par exemple en réutilisant un coupon de réduction alors qu&#x27;il devrait être utilisable une seule fois. Les tests manuels sont souvent indispensables pour repérer les défauts de logique métier.</p>
+<h3>9. Qu&#x27;est-ce qu&#x27;une attaque par force brute ?</h3>
+<p>Réponse : Elle consiste à essayer de nombreuses combinaisons de mots de passe ou de secrets jusqu&#x27;à trouver une correspondance. Les protections incluent la limitation des tentatives, la détection des comportements anormaux, les mots de passe robustes et l&#x27;authentification multifacteur.</p>
+<h3>10. Quelle est la différence entre brute force et password spraying ?</h3>
+<p>Réponse : La force brute classique peut tester de nombreux mots de passe sur un compte. Le password spraying teste un petit nombre de mots de passe courants sur plusieurs comptes pour réduire le risque de verrouillage. Les deux techniques nécessitent une autorisation explicite dans un pentest.</p>
+<h3>11. Qu&#x27;est-ce qu&#x27;une faille de type open redirect ?</h3>
+<p>Réponse : Elle permet à une application de rediriger un utilisateur vers une destination contrôlée par un tiers. Elle peut faciliter des campagnes de phishing ou rendre une redirection de confiance trompeuse. Il faut valider les destinations et privilégier des chemins internes ou une liste d&#x27;autorisation.</p>
+<h3>12. Comment prioriser les vulnérabilités Web découvertes ?</h3>
+<p>Réponse : J&#x27;évalue l&#x27;impact technique et métier, l&#x27;exploitabilité, les privilèges nécessaires, l&#x27;exposition, les données concernées et les éventuelles chaînes d&#x27;attaque. CVSS peut aider à structurer la sévérité, mais la priorité finale doit également tenir compte du contexte réel du client.</p>
+<h2>Partie 2 — Active Directory</h2>
+<h3>13. Qu&#x27;est-ce qu&#x27;un SPN ?</h3>
+<p>Réponse : Un Service Principal Name identifie un service dans Active Directory et permet notamment à Kerberos de déterminer le compte associé à ce service pour l&#x27;authentification. Les SPN sont importants lors de l&#x27;analyse des comptes de service et du risque de Kerberoasting.</p>
+<h3>14. Qu&#x27;est-ce que le KDC ?</h3>
+<p>Réponse : Le Key Distribution Center est le composant Kerberos chargé de l&#x27;authentification et de la délivrance des tickets. Dans Active Directory, il fonctionne sur les Domain Controllers.</p>
+<h3>15. Qu&#x27;est-ce qu&#x27;un TGT ?</h3>
+<p>Réponse : Le Ticket-Granting Ticket est un ticket Kerberos qui permet au client de demander des tickets pour des services sans devoir recommencer toute l&#x27;authentification initiale à chaque fois.</p>
+<h3>16. Quelle est la différence entre un TGT et un ticket de service ?</h3>
+<p>Réponse : Le TGT sert à demander d&#x27;autres tickets auprès du KDC. Le ticket de service permet d&#x27;accéder à un service spécifique, comme un service utilisant Kerberos.</p>
+<h3>17. Qu&#x27;est-ce que la délégation Kerberos ?</h3>
+<p>Réponse : Elle permet à un service d&#x27;agir au nom d&#x27;un utilisateur pour accéder à d&#x27;autres services, selon les paramètres de délégation. Une configuration excessive peut créer des chemins d&#x27;attaque. Il faut contrôler les comptes autorisés, limiter la délégation et privilégier les mécanismes les plus restrictifs compatibles avec les besoins.</p>
+<h3>18. Quelle est la différence entre délégation non contrainte et délégation contrainte ?</h3>
+<p>Réponse : La délégation non contrainte permet, dans les conditions prévues par le protocole, une délégation très large. La délégation contrainte limite les services auxquels le compte peut déléguer l&#x27;authentification. La délégation contrainte basée sur les ressources permet au service cible de contrôler quels comptes peuvent déléguer vers lui.</p>
+<h3>19. Qu&#x27;est-ce qu&#x27;un Golden Ticket ?</h3>
+<p>Réponse : C&#x27;est un ticket TGT Kerberos forgé à l&#x27;aide du secret du compte <code>krbtgt</code> du domaine. Il peut permettre une usurpation d&#x27;identité importante dans le domaine. La réponse défensive inclut la protection des Domain Controllers, la sécurisation du compte <code>krbtgt</code> et une procédure maîtrisée de rotation de son secret.</p>
+<h3>20. Qu&#x27;est-ce qu&#x27;un Silver Ticket ?</h3>
+<p>Réponse : C&#x27;est un ticket de service Kerberos forgé à partir du secret associé à un compte de service. Contrairement au Golden Ticket, il vise un service particulier plutôt que la création d&#x27;un TGT de domaine. La détection peut être difficile, car certains accès peuvent ne pas nécessiter une nouvelle demande de ticket au KDC.</p>
+<h3>21. Pourquoi les comptes de service sont-ils sensibles ?</h3>
+<p>Réponse : Ils peuvent disposer de permissions importantes et fonctionner longtemps avec des secrets statiques. Un compte de service mal protégé peut devenir un point d&#x27;entrée vers des systèmes sensibles. Je vérifie ses privilèges, ses SPN, la robustesse et la gestion de son secret ainsi que ses droits de connexion.</p>
+<h3>22. Quelle est la différence entre un utilisateur standard et un administrateur de domaine ?</h3>
+<p>Réponse : Un utilisateur standard possède des permissions limitées. Un administrateur de domaine dispose de privilèges étendus sur le domaine et peut généralement administrer des ressources critiques. La portée exacte des permissions dépend toutefois des groupes, délégations et configurations effectives.</p>
+<h3>23. Qu&#x27;est-ce que PowerView ?</h3>
+<p>Réponse : PowerView est un ensemble de fonctions PowerShell utilisé pour l&#x27;énumération et l&#x27;analyse d&#x27;Active Directory. Il peut servir à examiner les utilisateurs, les groupes, les ordinateurs, les sessions et certaines permissions. Il faut interpréter les résultats en tenant compte des droits du compte et de la visibilité disponible.</p>
+<h3>24. Quelle est la différence entre LDAP et LDAPS ?</h3>
+<p>Réponse : LDAP est un protocole d&#x27;accès à l&#x27;annuaire. LDAPS désigne LDAP transporté sur TLS, généralement sur le port 636. LDAP peut aussi être protégé par StartTLS. Le chiffrement protège le transport, mais ne remplace pas les contrôles d&#x27;accès et une configuration TLS correcte.</p>
+<h3>25. Comment détecter une mauvaise configuration Active Directory ?</h3>
+<p>Réponse : Je vérifie les comptes privilégiés, les droits excessifs, les permissions de réplication, les délégations Kerberos, les comptes de service, les politiques d&#x27;authentification et les relations de contrôle. J&#x27;utilise les résultats d&#x27;outils comme BloodHound pour orienter l&#x27;analyse, puis je confirme les configurations pertinentes.</p>
+<h2>Partie 3 — Réseaux, Linux et Windows</h2>
+<h3>26. Quelle est la différence entre une adresse IP privée et publique ?</h3>
+<p>Réponse : Une adresse privée est destinée à l&#x27;utilisation dans des réseaux privés et n&#x27;est pas directement routable sur l&#x27;Internet public. Une adresse publique est globalement routable, sous réserve du routage et des politiques réseau. Les plages privées IPv4 sont définies notamment par RFC 1918.</p>
+<h3>27. À quoi sert ARP ?</h3>
+<p>Réponse : ARP permet, dans un réseau IPv4 local, de découvrir l&#x27;adresse MAC correspondant à une adresse IPv4. Il intervient sur le segment local et ne remplace pas le routage entre réseaux.</p>
+<h3>28. Qu&#x27;est-ce que le DNS ?</h3>
+<p>Réponse : Le Domain Name System traduit notamment les noms de domaine en informations comme des adresses IP. Il permet également de publier différents types d&#x27;enregistrements, par exemple A, AAAA, MX, TXT et SRV.</p>
+<h3>29. Quelle est la différence entre HTTP et HTTPS ?</h3>
+<p>Réponse : HTTPS correspond à HTTP transporté à travers TLS. TLS protège la confidentialité et l&#x27;intégrité du trafic et permet d&#x27;authentifier le serveur à l&#x27;aide de certificats correctement validés. HTTPS ne garantit pas que l&#x27;application elle-même est exempte de vulnérabilités.</p>
+<h3>30. À quoi sert SSH ?</h3>
+<p>Réponse : SSH fournit un accès distant sécurisé et peut aussi servir au transfert de fichiers et à la création de tunnels. Je vérifie notamment les méthodes d&#x27;authentification, les permissions des clés, les comptes autorisés et la configuration du serveur.</p>
+<h3>31. Qu&#x27;est-ce que le fichier /etc/passwd sous Linux ?</h3>
+<p>Réponse : Il contient les informations de base des comptes locaux, comme le nom d&#x27;utilisateur, l&#x27;UID, le GID, le répertoire personnel et le shell. Les hashes des mots de passe ne sont généralement pas stockés dans ce fichier moderne, mais dans <code>/etc/shadow</code>, dont l&#x27;accès est restreint.</p>
+<h3>32. Quelle est la différence entre chmod et chown ?</h3>
+<p>Réponse : <code>chmod</code> modifie les permissions d&#x27;un fichier ou répertoire. <code>chown</code> modifie son propriétaire et éventuellement son groupe. Une mauvaise configuration des permissions peut exposer des données ou permettre une modification non autorisée.</p>
+<h3>33. Qu&#x27;est-ce qu&#x27;une élévation de privilèges ?</h3>
+<p>Réponse : C&#x27;est le passage d&#x27;un niveau de privilèges limité à un niveau supérieur, par exemple d&#x27;un utilisateur standard à root sous Linux ou à un compte administrateur sous Windows. Elle peut résulter d&#x27;une vulnérabilité, de permissions excessives ou d&#x27;une configuration incorrecte.</p>
+<h3>34. Qu&#x27;est-ce qu&#x27;un processus sous Linux ?</h3>
+<p>Réponse : Un processus est une instance d&#x27;un programme en cours d&#x27;exécution. Il possède notamment un PID, un contexte d&#x27;exécution et des ressources. L&#x27;analyse des processus peut aider à comprendre les services actifs, les comptes utilisés et certains comportements suspects.</p>
+<h3>35. À quoi sert strace ?</h3>
+<p>Réponse : <code>strace</code> permet d&#x27;observer les appels système effectués par un processus Linux, par exemple les accès aux fichiers, les connexions réseau et certaines opérations sur les processus. C&#x27;est utile pour le débogage et l&#x27;analyse de comportements, mais cela ne remplace pas une analyse complète du programme.</p>
+<h3>36. Qu&#x27;est-ce que SMB et pourquoi est-il important en pentest ?</h3>
+<p>Réponse : SMB est un protocole de partage de fichiers et d&#x27;autres ressources sur les réseaux Windows. Je vérifie les partages accessibles, les permissions, les versions et les configurations de sécurité. Un partage accessible n&#x27;est pas automatiquement vulnérable : il faut évaluer les données exposées et les droits effectifs.</p>
+<h2>Partie 4 — OSINT, méthodologie et scénarios</h2>
+<h3>37. Quelle est la différence entre un scan de ports et une énumération de services ?</h3>
+<p>Réponse : Le scan de ports identifie les ports accessibles et leur état. L&#x27;énumération de services cherche à comprendre quel service écoute, sa version, sa configuration et les informations qu&#x27;il expose.</p>
+<h3>38. Qu&#x27;est-ce que Certificate Transparency ?</h3>
+<p>Réponse : Certificate Transparency est un mécanisme de journalisation publique des certificats TLS. Les journaux CT peuvent révéler des noms de domaines et de sous-domaines associés aux certificats. La présence d&#x27;un nom dans un journal ne prouve pas que le service correspondant est toujours actif.</p>
+<h3>39. Comment éviter les faux positifs pendant une reconnaissance ?</h3>
+<p>Réponse : Je croise plusieurs sources, vérifie la fraîcheur des informations, résous les noms lorsque c&#x27;est pertinent et distingue les éléments observés des hypothèses. Je documente la méthode et les limites de chaque résultat.</p>
+<h3>40. Pourquoi la reconnaissance est-elle importante en Red Team ?</h3>
+<p>Réponse : Elle permet de comprendre l&#x27;organisation, son infrastructure et son exposition avant les tests suivants. Une reconnaissance bien structurée aide à choisir des hypothèses pertinentes, réduit les actions inutiles et améliore la couverture du périmètre autorisé.</p>
+<h3>41. Quelle est la différence entre Red Team et pentest ?</h3>
+<p>Réponse : Un pentest vise principalement à identifier et valider des vulnérabilités dans un périmètre défini. Un exercice Red Team vise plus largement à tester la capacité de détection et de réponse d&#x27;une organisation face à des objectifs et scénarios d&#x27;adversaire convenus. Les deux peuvent utiliser des techniques similaires, mais leurs objectifs et leurs règles d&#x27;engagement diffèrent.</p>
+<h3>42. Qu&#x27;est-ce qu&#x27;un faux positif et un faux négatif ?</h3>
+<p>Réponse : Un faux positif est un résultat qui signale une vulnérabilité alors qu&#x27;elle n&#x27;est pas présente dans les conditions testées. Un faux négatif survient lorsqu&#x27;un test ne détecte pas une vulnérabilité réellement présente. La validation manuelle, la diversité des méthodes et la compréhension des limites des outils permettent de réduire ces erreurs.</p>
+<h3>43. Comment réagir si tu découvres une vulnérabilité critique pendant un pentest ?</h3>
+<p>Réponse : Je respecte les règles d&#x27;engagement, limite les actions risquées, conserve les preuves nécessaires et informe rapidement le responsable désigné selon la procédure convenue. Je ne poursuis pas une exploitation potentiellement destructive sans autorisation appropriée. Je documente l&#x27;impact observé et les mesures correctives urgentes.</p>
+<h3>44. Que doit contenir un rapport de pentest ?</h3>
+<p>Réponse : Il doit inclure le périmètre, la méthodologie, un résumé exécutif, les vulnérabilités découvertes, leur gravité, les preuves, l&#x27;impact, les conditions de reproduction et les recommandations. Il doit aussi préciser les limites du test et distinguer les vulnérabilités confirmées des observations non vérifiées.</p>
+<h3>45. Comment expliquerais-tu un risque à un responsable non technique ?</h3>
+<p>Réponse : Je décris le scénario concret, les conséquences métier et la mesure corrective prioritaire sans surcharger l&#x27;explication de détails techniques. Par exemple, au lieu de dire uniquement « IDOR critique », j&#x27;explique qu&#x27;un client pourrait consulter les factures d&#x27;un autre client et que l&#x27;application doit vérifier les droits d&#x27;accès pour chaque facture.</p>
+<h3>46. Comment choisis-tu les outils pendant un pentest ?</h3>
+<p>Réponse : Je pars de l&#x27;objectif et de la technologie étudiée. Nmap sert à la découverte des services, Burp Suite à l&#x27;analyse Web, BloodHound à l&#x27;analyse des relations Active Directory et Wireshark à l&#x27;analyse du trafic. Je vérifie les résultats plutôt que de considérer les outils comme infaillibles.</p>
+<h3>47. Comment gères-tu une mission lorsque tu ne connais pas une technologie ?</h3>
+<p>Réponse : Je commence par comprendre son fonctionnement et sa place dans l&#x27;architecture, consulte la documentation fiable, identifie les risques connus et prépare des tests adaptés au périmètre. Je valide progressivement mes hypothèses et je sollicite l&#x27;équipe si nécessaire, sans improviser d&#x27;actions risquées.</p>
+<h3>48. Quelle difficulté as-tu pu rencontrer dans ton stage PFA OSINT ?</h3>
+<p>Réponse modèle à adapter à ton expérience réelle :</p>
+<p>Une difficulté possible dans une méthodologie OSINT est de gérer des résultats provenant de sources différentes, parfois incomplets, anciens ou redondants. Il faut alors organiser les données, vérifier leur fiabilité et distinguer les informations confirmées des hypothèses.</p>
+<p>Pour répondre correctement, prépare un exemple réel de difficulté rencontrée pendant ton stage, la méthode que tu as utilisée et le résultat obtenu.</p>
+<h3>49. Quelle est ta plus grande force en tant que Pentester Junior ?</h3>
+<p>Réponse modèle :</p>
+<p>Ma force est ma volonté de comprendre les mécanismes techniques derrière les vulnérabilités. Je travaille sur le pentest Web, Active Directory et la reconnaissance OSINT, et j&#x27;essaie de comprendre pourquoi une technique fonctionne, quelles sont ses limites et comment corriger la faiblesse. Je sais que je dois continuer à progresser et je suis prêt à apprendre auprès d&#x27;une équipe expérimentée.</p>
+<h3>50. Où te vois-tu dans trois ans ?</h3>
+<p>Réponse modèle :</p>
+<p>Je souhaite avoir acquis une solide expérience pratique en pentest et en sécurité offensive, être capable de conduire des évaluations avec davantage d&#x27;autonomie et approfondir mes compétences en Active Directory, sécurité Web et Red Team. Je souhaite également améliorer ma capacité à rédiger des rapports de qualité et à expliquer les risques aux équipes techniques et aux responsables métier.</p>
+  </article>
+  <nav class="pager" aria-label="More writeups"><a class="prev" href="htb-beep.html">← HTB Beep</a><a class="next" href="htb-cctv.html">HTB CCTV →</a></nav>
+</main>
+<footer><div class="wrap"><p>Abdellah El Yazidi, aka MOKIR. For education and legal testing only.</p></div></footer>
+</body>
+</html>

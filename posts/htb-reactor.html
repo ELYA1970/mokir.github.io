@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTB Reactor | MOKIR</title>
+<meta name="description" content="Next.js 15.0.3 vulnerable to React2Shell (CVE-2025-55182), a shell as node, a cracked hash from SQLite for SSH, and a debug port on 9229.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/mokir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0f14;--panel:#101620;--line:#1f2b3a;--text:#d5dde8;--dim:#7d8da1;--amber:#ffb454;--red:#ff5f6d;--cyan:#5ccfe6;--violet:#c792ea;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono);max-width:60rem}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--text)}
+.post-head{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.crumb{font:400 .82rem var(--mono);color:var(--dim);margin:0 0 1rem}
+.crumb a{color:var(--dim)}
+h1,h2,h3,h4,h5{font-family:var(--mono);line-height:1.25}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .8rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--amber)}
+h3{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--amber)}
+h4,h5{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--text)}
+.lede{color:var(--dim);margin:0 0 1rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:600 .78rem var(--mono);color:var(--dim)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}
+.tags span{font-weight:400;margin-right:.6rem}
+article p{margin:.35rem 0}
+article ul{margin:.4rem 0 .8rem;padding-left:1.3rem}
+article li{margin:.15rem 0}
+article li::marker{color:var(--amber)}
+article code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.05rem .3rem}
+article pre{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:.8rem 1rem;overflow-x:auto;margin:.8rem 0}
+article pre code{background:none;border:0;padding:0;font-size:.85rem;line-height:1.55;white-space:pre}
+figure{margin:1rem 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000}
+hr{border:0;border-top:1px dashed var(--line);margin:2rem 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:50%}
+th,td{border:1px solid var(--line);padding:.4rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--mono);color:var(--amber);font-weight:600}
+.related{border:1px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.95rem}
+.related b{font:600 .85rem var(--mono);color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;font:600 .85rem var(--mono)}
+.pager a{text-decoration:none;max-width:48%}
+.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+@media (max-width:40rem){.nav .wrap{gap:1rem;font-size:.8rem}.post-head{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">~/elyazidi</a>
+  <a href="../index.html#writeups">Writeups</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#contact">Contact</a>
+</div></header>
+<main class="wrap">
+  <div class="post-head">
+    <p class="crumb"><a href="../index.html#writeups">writeups</a></p>
+    <h1>HTB Reactor</h1>
+    <p class="lede">Next.js 15.0.3 vulnerable to React2Shell (CVE-2025-55182), a shell as node, a cracked hash from SQLite for SSH, and a debug port on 9229.</p>
+    <div class="meta"><time datetime="2026-11-07">2026-11-07</time><span class="pill">HTB</span><span class="tags"><span>#nextjs</span><span>#cve-2025-55182</span><span>#sqlite</span></span></div>
+  </div>
+  
+  <article>
+<p>Let&#x27;s play the Reactor machine</p>
+<figure><a href="img/htb-reactor-01.webp" target="_blank"><img src="img/htb-reactor-01.webp" width="830" height="182" loading="lazy" alt="Screenshot 1 from htb-reactor"></a></figure>
+<p>First let&#x27;s scan the box to detect services with their associate ports</p>
+<p>there is 2 TCP ports here</p>
+<figure><a href="img/htb-reactor-02.webp" target="_blank"><img src="img/htb-reactor-02.webp" width="1335" height="807" loading="lazy" alt="Screenshot 2 from htb-reactor"></a></figure>
+<p>Accessing the webpage on the port 3000</p>
+<figure><a href="img/htb-reactor-03.webp" target="_blank"><img src="img/htb-reactor-03.webp" width="1600" height="748" loading="lazy" alt="Screenshot 3 from htb-reactor"></a></figure>
+<p>checking technologies used to develop this web app</p>
+<figure><a href="img/htb-reactor-04.webp" target="_blank"><img src="img/htb-reactor-04.webp" width="1135" height="652" loading="lazy" alt="Screenshot 4 from htb-reactor"></a></figure>
+<h4>reveals the next.js version 15.0.3 and this version is vulnerable to : CVE-2025-55182</h4>
+<p>This is React to shell</p>
+<p>Going to search the exploit in metasploit</p>
+<figure><a href="img/htb-reactor-05.webp" target="_blank"><img src="img/htb-reactor-05.webp" width="1386" height="287" loading="lazy" alt="Screenshot 5 from htb-reactor"></a></figure>
+<p>this is the exploit, after setting necessary options</p>
+<figure><a href="img/htb-reactor-06.webp" target="_blank"><img src="img/htb-reactor-06.webp" width="1361" height="507" loading="lazy" alt="Screenshot 6 from htb-reactor"></a></figure>
+<p>exploiting the target :</p>
+<figure><a href="img/htb-reactor-07.webp" target="_blank"><img src="img/htb-reactor-07.webp" width="933" height="157" loading="lazy" alt="Screenshot 7 from htb-reactor"></a></figure>
+<p>our initial access as node user</p>
+<p>stabilizing the shell</p>
+<figure><a href="img/htb-reactor-08.webp" target="_blank"><img src="img/htb-reactor-08.webp" width="925" height="457" loading="lazy" alt="Screenshot 8 from htb-reactor"></a></figure>
+<p>that&#x27;s give us information that there is sqlite database</p>
+<figure><a href="img/htb-reactor-09.webp" target="_blank"><img src="img/htb-reactor-09.webp" width="810" height="297" loading="lazy" alt="Screenshot 9 from htb-reactor"></a></figure>
+<p>Here we get the hashes of engineer and admin</p>
+<p>and we successfully cracked the hash of engineer</p>
+<figure><a href="img/htb-reactor-10.webp" target="_blank"><img src="img/htb-reactor-10.webp" width="790" height="487" loading="lazy" alt="Screenshot 10 from htb-reactor"></a></figure>
+<p>and his password is : reactor1</p>
+<p>so we can attempt access to engineer acount using ssh.</p>
+<figure><a href="img/htb-reactor-11.webp" target="_blank"><img src="img/htb-reactor-11.webp" width="820" height="375" loading="lazy" alt="Screenshot 11 from htb-reactor"></a></figure>
+<p>and here we&#x27;re.</p>
+<p>there is a service on 9229 port, I redirect it locally to inspect it.</p>
+<figure><a href="img/htb-reactor-12.webp" target="_blank"><img src="img/htb-reactor-12.webp" width="953" height="387" loading="lazy" alt="Screenshot 12 from htb-reactor"></a></figure>
+<p>now the service is forwarded to port 9229 in our attacker machine</p>
+  </article>
+  <nav class="pager" aria-label="More writeups"><a class="prev" href="htb-cohort.html">← HTB Cohort</a><a class="next" href="interview-prep-questionnaire-1.html">Interview prep: technical questionnaire #1 (90 questions) →</a></nav>
+</main>
+<footer><div class="wrap"><p>Abdellah El Yazidi, aka MOKIR. For education and legal testing only.</p></div></footer>
+</body>
+</html>

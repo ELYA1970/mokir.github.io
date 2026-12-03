@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview prep: practical scenarios | MOKIR</title>
+<meta name="description" content="Questions de mise en situation : application web, API, compte AD, et premières actions.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/mokir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0f14;--panel:#101620;--line:#1f2b3a;--text:#d5dde8;--dim:#7d8da1;--amber:#ffb454;--red:#ff5f6d;--cyan:#5ccfe6;--violet:#c792ea;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono);max-width:60rem}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--text)}
+.post-head{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.crumb{font:400 .82rem var(--mono);color:var(--dim);margin:0 0 1rem}
+.crumb a{color:var(--dim)}
+h1,h2,h3,h4,h5{font-family:var(--mono);line-height:1.25}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .8rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--amber)}
+h3{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--amber)}
+h4,h5{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--text)}
+.lede{color:var(--dim);margin:0 0 1rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:600 .78rem var(--mono);color:var(--dim)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}
+.tags span{font-weight:400;margin-right:.6rem}
+article p{margin:.35rem 0}
+article ul{margin:.4rem 0 .8rem;padding-left:1.3rem}
+article li{margin:.15rem 0}
+article li::marker{color:var(--amber)}
+article code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.05rem .3rem}
+article pre{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:.8rem 1rem;overflow-x:auto;margin:.8rem 0}
+article pre code{background:none;border:0;padding:0;font-size:.85rem;line-height:1.55;white-space:pre}
+figure{margin:1rem 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000}
+hr{border:0;border-top:1px dashed var(--line);margin:2rem 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:50%}
+th,td{border:1px solid var(--line);padding:.4rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--mono);color:var(--amber);font-weight:600}
+.related{border:1px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.95rem}
+.related b{font:600 .85rem var(--mono);color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;font:600 .85rem var(--mono)}
+.pager a{text-decoration:none;max-width:48%}
+.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+@media (max-width:40rem){.nav .wrap{gap:1rem;font-size:.8rem}.post-head{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">~/elyazidi</a>
+  <a href="../index.html#writeups">Writeups</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#contact">Contact</a>
+</div></header>
+<main class="wrap">
+  <div class="post-head">
+    <p class="crumb"><a href="../index.html#writeups">writeups</a></p>
+    <h1>Interview prep: practical scenarios</h1>
+    <p class="lede">Questions de mise en situation : application web, API, compte AD, et premières actions.</p>
+    <div class="meta"><time datetime="2026-11-19">2026-11-19</time><span class="pill">Interview</span><span class="tags"><span>#interview</span><span>#scenarios</span><span>#methodology</span></span></div>
+  </div>
+  
+  <article>
+<p>Absolument ! Je vais te préparer un véritable questionnaire de préparation pour un entretien <strong>Junior Pentester / Offensive Security – Stage PFE</strong>, avec un niveau technique proche de ce qu&#x27;on peut rencontrer dans un cabinet de cybersécurité.</p>
+<p>Cette fois, on va privilégier les <strong>scénarios pratiques</strong>, pas les simples définitions. L&#x27;objectif est de te préparer à répondre à des questions comme :</p>
+<ul><li>« Tu arrives sur une application Web, quelles sont tes premières actions ? »</li><li>« Tu découvres un endpoint API, comment testes-tu les contrôles d&#x27;accès ? »</li><li>« Tu disposes d&#x27;un compte utilisateur Active Directory, comment commences-tu ton énumération ? »</li><li>« Tu récupères un ticket Kerberos, que peux-tu faire avec ? »</li><li>« Tu identifies une mauvaise configuration ACL, comment évalues-tu son impact ? »</li></ul>
+<h2>Questionnaire technique – 90 questions avec réponses</h2>
+<h2>Junior Pentester – PFE</h2>
+<h2>45</h2>
+<p><strong>Scénarios Web</strong></p>
+<h2>45</h2>
+<p><strong>Scénarios Active Directory</strong></p>
+<p>Niveau</p>
+<p>Junior à intermédiaire</p>
+<p>Durée conseillée</p>
+<p>2 h 30 à 3 h</p>
+<p><strong>Pour chaque question, tu trouveras :</strong></p>
+<p>◇ Le scénario rencontré pendant un pentest.</p>
+<p>◇ La démarche technique à adopter.</p>
+<p>◇ Les commandes et outils pertinents.</p>
+<p>◇ L&#x27;explication du résultat et les mesures correctives.</p>
+<p><em>Les manipulations et commandes ci-dessous sont destinées à des environnements de laboratoire ou à des tests explicitement autorisés.</em></p>
+<h2>PARTIE 1 – WEB APPLICATION PENTESTING</h2>
+<p>45 questions pratiques</p>
+<h3>A. Reconnaissance et énumération Web</h3>
+<h4>Question 1 – Tu reçois une adresse IP et un nom de domaine. Quelles sont tes premières actions ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par identifier les services exposés et les technologies utilisées.</p>
+<p><strong>1. Scan des ports :</strong></p>
+<pre><code>nmap -sC -sV -p- -oN nmap.txt 10.10.10.10</code></pre>
+<p>◇ <code>-sC</code> : scripts NSE par défaut.</p>
+<p>◇ <code>-sV</code> : détection des versions.</p>
+<p>◇ <code>-p-</code> : tous les ports TCP.</p>
+<p>◇ <code>-oN</code> : sauvegarde des résultats.</p>
+<p><strong>2. Identification des technologies :</strong></p>
+<pre><code>whatweb http://target.local</code></pre>
+<p><strong>3. Identification des répertoires :</strong></p>
+<pre><code>ffuf -u http://target.local/FUZZ \
+-w /usr/share/wordlists/dirb/common.txt</code></pre>
+<p>Ensuite, je construis une cartographie de l&#x27;application avant de commencer les tests de vulnérabilités.</p>
+<h4>Question 2 – Tu découvres un serveur Apache avec une application PHP. Comment continues-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je cherche à identifier :</p>
+<p>◇ La version d&#x27;Apache et de PHP.</p>
+<p>◇ Le framework ou CMS utilisé.</p>
+<p>◇ Les répertoires accessibles.</p>
+<p>◇ Les fichiers intéressants.</p>
+<p>◇ Les fonctionnalités de l&#x27;application.</p>
+<p>Outils :</p>
+<pre><code>whatweb http://target.local
+curl -I http://target.local</code></pre>
+<p>Je vérifie également les headers HTTP et les éventuelles informations de version exposées.</p>
+<p>Je ne conclus pas qu&#x27;une version est vulnérable sans vérifier les conditions d&#x27;exploitation et les correctifs installés.</p>
+<h4>Question 3 – FFUF retourne beaucoup de réponses 403. Que fais-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Un code 403 indique que l&#x27;accès à la ressource est refusé. Il peut néanmoins révéler l&#x27;existence d&#x27;une ressource.</p>
+<p>Je commence par analyser :</p>
+<pre><code>ffuf -u http://target.local/FUZZ \
+-w wordlist.txt \
+-mc 200,301,302,403</code></pre>
+<p>Ensuite, je compare :</p>
+<p>◇ Les tailles des réponses.</p>
+<p>◇ Les headers.</p>
+<p>◇ Les redirections.</p>
+<p>◇ Les différences entre les réponses 403.</p>
+<p>Je vérifie également si l&#x27;accès dépend de l&#x27;authentification ou du rôle utilisateur.</p>
+<h4>Question 4 – Tu découvres un sous-domaine dev.target.local. Que fais-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je considère ce sous-domaine comme une nouvelle surface d&#x27;attaque.</p>
+<p>Je commence par :</p>
+<pre><code>dig dev.target.local</code></pre>
+<p>Puis :</p>
+<pre><code>whatweb http://dev.target.local</code></pre>
+<p>Je vérifie notamment :</p>
+<p>◇ Les versions des technologies.</p>
+<p>◇ Les pages de debug.</p>
+<p>◇ Les endpoints API.</p>
+<p>◇ Les environnements de développement exposés.</p>
+<p>◇ Les mécanismes d&#x27;authentification.</p>
+<p>Je recherche aussi les différences de configuration entre production et développement.</p>
+<h4>Question 5 – Tu trouves un fichier robots.txt. Est-ce intéressant ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Oui. <code>robots.txt</code> contient des indications destinées aux robots d&#x27;indexation.</p>
+<p>Exemple :</p>
+<pre><code>User-agent: *
+Disallow: /admin/
+Disallow: /backup/
+Disallow: /dev/</code></pre>
+<p>Ces chemins peuvent révéler des ressources intéressantes.</p>
+<p>Cependant, <code>robots.txt</code> ne constitue pas un mécanisme de contrôle d&#x27;accès. Je vérifie chaque ressource indépendamment.</p>
+<h4>Question 6 – Tu découvres un fichier .git accessible sur un serveur Web. Quel est le risque ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>L&#x27;exposition du répertoire <code>.git</code> peut permettre de récupérer des informations sur le dépôt source.</p>
+<p>Les risques incluent :</p>
+<p>◇ Divulgation du code source.</p>
+<p>◇ Exposition de fichiers de configuration.</p>
+<p>◇ Découverte d&#x27;anciennes informations sensibles dans l&#x27;historique.</p>
+<p>◇ Identification de vulnérabilités dans le code.</p>
+<p>Je vérifie l&#x27;exposition sans modifier le dépôt et documente les éléments sensibles découverts.</p>
+<h4>Question 7 – Tu découvres un endpoint /api/. Comment procèdes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par cartographier les endpoints et les méthodes HTTP utilisées.</p>
+<p>Exemple :</p>
+<pre><code>GET /api/users
+POST /api/login
+GET /api/orders/1001
+PUT /api/profile
+DELETE /api/orders/1001</code></pre>
+<p>Avec Burp Suite, je vérifie :</p>
+<p>◇ Les paramètres.</p>
+<p>◇ Les headers.</p>
+<p>◇ Les méthodes HTTP.</p>
+<p>◇ Les mécanismes d&#x27;authentification.</p>
+<p>◇ Les autorisations.</p>
+<p>◇ La validation des entrées.</p>
+<p>Je teste ensuite les contrôles d&#x27;accès objet et fonctionnel.</p>
+<h4>Question 8 – Tu identifies une application utilisant WordPress. Quels tests réalises-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par identifier :</p>
+<p>◇ La version de WordPress.</p>
+<p>◇ Les plugins.</p>
+<p>◇ Les thèmes.</p>
+<p>◇ Les utilisateurs exposés.</p>
+<p>◇ Les endpoints intéressants.</p>
+<p>J&#x27;utilise WPScan :</p>
+<pre><code>wpscan --url http://target.local \
+--enumerate p,t,u</code></pre>
+<p>Je vérifie les vulnérabilités connues en tenant compte des versions exactes et des conditions d&#x27;exploitation.</p>
+<h4>Question 9 – Tu identifies un panneau /admin/login. Que testes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je teste notamment :</p>
+<p>◇ Les mécanismes de verrouillage des comptes.</p>
+<p>◇ La politique de mots de passe.</p>
+<p>◇ Les messages d&#x27;erreur révélant l&#x27;existence d&#x27;un utilisateur.</p>
+<p>◇ La gestion des sessions.</p>
+<p>◇ Les mécanismes MFA.</p>
+<p>◇ Les éventuelles failles d&#x27;authentification.</p>
+<p>Je vérifie également les protections contre le brute force et le credential stuffing, sans provoquer de déni de service.</p>
+<h4>Question 10 – Tu trouves une page de debug exposée. Quel est le risque ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Une page de debug peut exposer :</p>
+<p>◇ Des chemins locaux.</p>
+<p>◇ Des variables d&#x27;environnement.</p>
+<p>◇ Des stack traces.</p>
+<p>◇ Des requêtes SQL.</p>
+<p>◇ Des informations de configuration.</p>
+<p>◇ Parfois des secrets.</p>
+<p>Je collecte les preuves nécessaires et recommande de désactiver le debug en production, de protéger les interfaces administratives et de limiter les informations retournées.</p>
+<h3>B. Authentification, sessions et contrôle d&#x27;accès</h3>
+<h4>Question 11 – Tu interceptes une requête de connexion avec Burp Suite. Que vérifies-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie la requête et la réponse HTTP.</p>
+<p>Points importants :</p>
+<p>◇ Transmission des identifiants via HTTPS.</p>
+<p>◇ Protection contre les injections.</p>
+<p>◇ Gestion des erreurs d&#x27;authentification.</p>
+<p>◇ Création d&#x27;une session.</p>
+<p>◇ Attributs des cookies.</p>
+<p>◇ Protection contre le brute force.</p>
+<p>◇ MFA.</p>
+<p>Je vérifie également si l&#x27;identifiant de session est renouvelé après l&#x27;authentification.</p>
+<h4>Question 12 – Tu découvres un cookie de session sans HttpOnly. Quel est le risque ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Un cookie sans HttpOnly peut être accessible depuis JavaScript.</p>
+<p>Si l&#x27;application présente une XSS, un attaquant pourrait potentiellement récupérer ce cookie.</p>
+<p>Remédiation :</p>
+<pre><code>Set-Cookie: session=abc123; Secure; HttpOnly; SameSite=Lax</code></pre>
+<p>HttpOnly réduit l&#x27;exposition du cookie à JavaScript, mais ne corrige pas une XSS.</p>
+<h4>Question 13 – Tu remarques que le cookie de session ne change pas après connexion. Quel problème suspectes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je suspecte une vulnérabilité de Session Fixation.</p>
+<p>Un attaquant pourrait tenter d&#x27;imposer un identifiant de session à une victime puis de réutiliser cet identifiant après son authentification.</p>
+<p>Remédiation :</p>
+<p>◇ Régénérer l&#x27;identifiant de session après authentification.</p>
+<p>◇ Invalider l&#x27;ancienne session.</p>
+<p>◇ Utiliser des identifiants imprévisibles.</p>
+<h4>Question 14 – Tu découvres un endpoint /api/users/1001. Comment testes-tu un IDOR ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je travaille avec deux comptes de test autorisés : User A et User B.</p>
+<p>1. Je me connecte avec User A.</p>
+<p>2. Je récupère son identifiant de ressource.</p>
+<p>3. J&#x27;intercepte la requête dans Burp Suite.</p>
+<p>4. Je teste l&#x27;accès à une ressource appartenant à User B.</p>
+<p>5. Je vérifie si le serveur refuse l&#x27;accès.</p>
+<p>Exemple :</p>
+<pre><code>GET /api/users/1002 HTTP/1.1
+Cookie: session=userA</code></pre>
+<p>Si User A peut accéder aux données privées de User B sans autorisation, je documente une IDOR.</p>
+<h4>Question 15 – Tu peux accéder à /admin sans être administrateur. Quelle vulnérabilité suspectes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je suspecte une Broken Access Control.</p>
+<p>Je vérifie si les contrôles d&#x27;accès sont appliqués côté serveur ou uniquement côté frontend.</p>
+<p>Je teste les endpoints administratifs avec un compte standard et vérifie si des actions sensibles sont accessibles.</p>
+<p>La correction doit être effectuée côté serveur, avec des contrôles d&#x27;autorisation systématiques.</p>
+<h4>Question 16 – Tu modifies le paramètre role=user en role=admin. Que recherches-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je teste une éventuelle élévation de privilèges par modification de paramètres.</p>
+<p>Si le serveur accepte directement le rôle transmis par le client, cela peut révéler une faille de contrôle d&#x27;accès ou de Mass Assignment.</p>
+<p>Un rôle privilégié doit être attribué et vérifié exclusivement côté serveur.</p>
+<h4>Question 17 – Tu découvres un JWT dans Local Storage. Que vérifies-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par décoder le JWT et examiner ses trois parties :</p>
+<pre><code>Header.Payload.Signature</code></pre>
+<p>Je vérifie :</p>
+<p>◇ L&#x27;algorithme.</p>
+<p>◇ La signature.</p>
+<p>◇ <code>exp</code> : expiration.</p>
+<p>◇ <code>iat</code> : date d&#x27;émission.</p>
+<p>◇ <code>iss</code> : émetteur.</p>
+<p>◇ <code>aud</code> : destinataire.</p>
+<p>◇ Les rôles et permissions.</p>
+<p>Je teste également la validation de la signature et les contrôles d&#x27;autorisation.</p>
+<p>Attention : décoder un JWT ne signifie pas pouvoir le modifier sans que le serveur détecte la modification.</p>
+<h4>Question 18 – Tu découvres un endpoint de réinitialisation de mot de passe. Que testes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie :</p>
+<p>◇ La prévisibilité du token.</p>
+<p>◇ Son expiration.</p>
+<p>◇ Son usage unique.</p>
+<p>◇ Sa liaison au compte concerné.</p>
+<p>◇ Les possibilités de réutilisation.</p>
+<p>◇ La protection contre l&#x27;énumération des utilisateurs.</p>
+<p>◇ La sécurité de la notification et du changement de mot de passe.</p>
+<p>Je vérifie également qu&#x27;un token valide pour User A ne fonctionne pas pour User B.</p>
+<h4>Question 19 – Une application permet de se connecter avec des identifiants valides sans MFA. Quel test effectues-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie si le MFA est réellement obligatoire pour les comptes et les opérations sensibles.</p>
+<p>Je teste les scénarios autorisés :</p>
+<p>◇ Connexion depuis un nouvel appareil.</p>
+<p>◇ Réutilisation d&#x27;une session existante.</p>
+<p>◇ Accès aux fonctions sensibles.</p>
+<p>◇ Récupération du compte.</p>
+<p>◇ Modification des paramètres MFA.</p>
+<p>Je vérifie que les mécanismes alternatifs ne permettent pas de contourner la protection.</p>
+<h4>Question 20 – Tu identifies une possibilité de brute force sur le formulaire de connexion. Comment l&#x27;évalues-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie les protections contre les tentatives répétées :</p>
+<p>◇ Rate limiting.</p>
+<p>◇ Account lockout.</p>
+<p>◇ MFA.</p>
+<p>◇ Détection d&#x27;anomalies.</p>
+<p>◇ Journalisation.</p>
+<p>Je réalise un test limité avec des comptes de laboratoire, sans tenter de provoquer le verrouillage de comptes réels.</p>
+<h3>C. Exploitation des vulnérabilités Web</h3>
+<h4>Question 21 – Tu suspectes une SQL Injection dans un paramètre id=10. Comment procèdes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par envoyer une requête normale, puis je compare les résultats avec des entrées de test telles que :</p>
+<pre><code>?id=10&#x27;</code></pre>
+<p>Je recherche :</p>
+<p>◇ Une erreur SQL.</p>
+<p>◇ Une différence de réponse.</p>
+<p>◇ Un changement de comportement.</p>
+<p>◇ Une éventuelle variation temporelle.</p>
+<p>J&#x27;utilise Burp Repeater pour comparer les réponses et SQLmap uniquement lorsque le test est autorisé.</p>
+<p>Exemple :</p>
+<pre><code>sqlmap -u &quot;http://target.local/item?id=10&quot; \
+--batch --risk=1 --level=1</code></pre>
+<p>La remédiation principale est l&#x27;utilisation de requêtes préparées.</p>
+<h4>Question 22 – SQLmap identifie une injection SQL. Comment évalues-tu son impact ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie :</p>
+<p>◇ Le SGBD concerné.</p>
+<p>◇ Le type d&#x27;injection.</p>
+<p>◇ Les privilèges du compte SQL.</p>
+<p>◇ Les données potentiellement accessibles.</p>
+<p>◇ La séparation entre les bases.</p>
+<p>◇ Les possibilités d&#x27;écriture.</p>
+<p>Je privilégie une preuve minimale et évite l&#x27;extraction massive de données.</p>
+<h4>Question 23 – Tu trouves une XSS Reflected dans un paramètre de recherche. Comment la confirmes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie si la valeur du paramètre est réinjectée dans la réponse HTML sans encodage adapté.</p>
+<p>Dans un environnement de test, je peux utiliser :</p>
+<pre><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></pre>
+<p>Je vérifie si le navigateur interprète réellement le contenu comme du JavaScript.</p>
+<p>Je détermine ensuite le contexte d&#x27;injection : HTML, attribut, JavaScript ou DOM.</p>
+<h4>Question 24 – Tu découvres une Stored XSS dans un espace de commentaires. Quel est le risque ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Le contenu malveillant est stocké puis affiché à d&#x27;autres utilisateurs.</p>
+<p>Cela peut permettre des actions non autorisées dans le contexte du navigateur de la victime.</p>
+<p>Je vérifie quels utilisateurs sont affectés et si les pages administratives sont concernées.</p>
+<p>Remédiation : encodage contextuel, sanitization adaptée et CSP en défense complémentaire.</p>
+<h4>Question 25 – Tu suspectes une CSRF sur une fonction de changement d&#x27;email. Comment la testes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie si une requête authentifiée peut être déclenchée depuis un autre site sans mécanisme de protection adapté.</p>
+<p>Je vérifie :</p>
+<p>◇ La présence d&#x27;un CSRF token.</p>
+<p>◇ La validation du token côté serveur.</p>
+<p>◇ Les attributs SameSite.</p>
+<p>◇ La validation de l&#x27;origine lorsque pertinente.</p>
+<p>◇ La nécessité d&#x27;une réauthentification pour les actions sensibles.</p>
+<h4>Question 26 – Tu découvres une fonctionnalité d&#x27;upload de fichiers. Quels tests réalises-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie :</p>
+<p>◇ Les extensions autorisées.</p>
+<p>◇ Le MIME type.</p>
+<p>◇ La validation réelle du contenu.</p>
+<p>◇ Les limites de taille.</p>
+<p>◇ Le nommage des fichiers.</p>
+<p>◇ Le stockage.</p>
+<p>◇ Les permissions.</p>
+<p>◇ L&#x27;exécution éventuelle des fichiers uploadés.</p>
+<p>Je teste avec des fichiers inoffensifs dans un environnement autorisé.</p>
+<p>Je recommande un stockage hors du webroot, une validation côté serveur et une interdiction d&#x27;exécution.</p>
+<h4>Question 27 – Une application permet de télécharger un fichier via /download?file=report.pdf. Que testes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je recherche une Path Traversal.</p>
+<p>Je teste si la valeur du paramètre permet de sortir du répertoire prévu.</p>
+<p>Exemple de chaîne de test :</p>
+<pre><code>../../../../etc/passwd</code></pre>
+<p>Je vérifie également les variantes d&#x27;encodage et les mécanismes de normalisation des chemins.</p>
+<p>La remédiation consiste à utiliser des identifiants de fichiers contrôlés côté serveur plutôt que des chemins fournis directement par le client.</p>
+<h4>Question 28 – Tu trouves une SSRF dans un paramètre url. Comment l&#x27;évalues-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie si le serveur effectue réellement une requête vers l&#x27;URL fournie.</p>
+<p>Dans un laboratoire, je peux utiliser un serveur HTTP de test que je contrôle pour observer les requêtes.</p>
+<p>Je vérifie ensuite les protections contre l&#x27;accès aux réseaux internes et aux services non autorisés.</p>
+<p>Je ne tente pas d&#x27;accéder à des métadonnées cloud ou à des systèmes internes réels sans autorisation explicite.</p>
+<h4>Question 29 – Tu identifies une SSTI dans une application Python utilisant Jinja2. Comment confirmes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par rechercher si une entrée utilisateur est interprétée comme une expression de template.</p>
+<p>Dans un environnement de test :</p>
+<pre><code>{{7*7}}</code></pre>
+<p>Si l&#x27;application retourne <code>49</code>, cela constitue un indicateur de SSTI à confirmer.</p>
+<p>Je cherche ensuite à identifier le moteur et à déterminer les capacités accessibles sans exécuter de commandes destructrices.</p>
+<h4>Question 30 – Tu identifies une possibilité de RCE. Quelles sont tes premières actions ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je ne cherche pas immédiatement à obtenir un shell interactif.</p>
+<p>Je commence par :</p>
+<p>1. Confirmer la vulnérabilité avec une preuve non destructive.</p>
+<p>2. Identifier le contexte d&#x27;exécution.</p>
+<p>3. Déterminer l&#x27;utilisateur système concerné.</p>
+<p>4. Évaluer les privilèges.</p>
+<p>5. Vérifier les impacts possibles.</p>
+<p>6. Documenter les preuves et proposer les correctifs.</p>
+<h3>D. Scénarios avancés Web et API</h3>
+<h4>Question 31 – Tu découvres une API GraphQL. Que testes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par identifier :</p>
+<p>◇ Les queries.</p>
+<p>◇ Les mutations.</p>
+<p>◇ Les contrôles d&#x27;accès.</p>
+<p>◇ La validation des arguments.</p>
+<p>◇ L&#x27;exposition de données sensibles.</p>
+<p>Je vérifie notamment si un utilisateur peut consulter des objets ou effectuer des mutations qui ne correspondent pas à ses permissions.</p>
+<h4>Question 32 – Tu identifies une SSRF Blind. Comment peux-tu la confirmer ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Dans un environnement autorisé, je configure un serveur externe que je contrôle et observe si l&#x27;application effectue une requête lorsqu&#x27;on lui transmet une URL.</p>
+<p>Je vérifie :</p>
+<p>◇ La réception d&#x27;une requête DNS.</p>
+<p>◇ La réception d&#x27;une requête HTTP.</p>
+<p>◇ Les délais et différences de comportement.</p>
+<p>Une requête observée sur mon serveur peut confirmer une interaction serveur-à-serveur.</p>
+<h4>Question 33 – Tu découvres une vulnérabilité de Host Header Injection. Que testes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie si l&#x27;application utilise directement le header <code>Host</code> pour générer des URLs ou des liens sensibles.</p>
+<p>Exemple :</p>
+<pre><code>GET / HTTP/1.1
+Host: attacker.example</code></pre>
+<p>Je recherche notamment des liens de réinitialisation de mot de passe construits avec une valeur Host non fiable.</p>
+<p>Remédiation : utiliser des domaines configurés explicitement et valider les hosts autorisés.</p>
+<h4>Question 34 – Tu identifies une faille CORS. Comment l&#x27;évalues-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie la réponse du serveur :</p>
+<pre><code>Access-Control-Allow-Origin: *</code></pre>
+<p>Puis je teste les combinaisons d&#x27;origines et de credentials.</p>
+<p>Je cherche notamment à savoir si une origine non fiable peut lire des données sensibles d&#x27;un utilisateur authentifié.</p>
+<p>Une configuration CORS permissive n&#x27;est pas automatiquement exploitable : il faut vérifier les conditions réelles d&#x27;accès.</p>
+<h4>Question 35 – Tu découvres une API qui accepte les méthodes PUT et DELETE. Que fais-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie si ces méthodes sont nécessaires et si elles sont protégées.</p>
+<p>Avec un compte de test, je vérifie si un utilisateur peut modifier ou supprimer une ressource qui ne lui appartient pas.</p>
+<p>Je teste également les contrôles de rôle et les réponses HTTP.</p>
+<h4>Question 36 – Tu trouves une vulnérabilité de Mass Assignment. Comment la confirmes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je compare les champs réellement autorisés dans une mise à jour de profil avec les champs acceptés par le serveur.</p>
+<p>Exemple :</p>
+<pre><code>{
+  &quot;name&quot;: &quot;John&quot;,
+  &quot;isAdmin&quot;: true
+}</code></pre>
+<p>Si le serveur modifie un champ privilégié non autorisé, la vulnérabilité est confirmée.</p>
+<p>La correction consiste à définir explicitement les champs modifiables.</p>
+<h4>Question 37 – Tu découvres une vulnérabilité de Race Condition dans une fonctionnalité de paiement. Comment l&#x27;évalues-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie si plusieurs requêtes simultanées peuvent provoquer une incohérence métier.</p>
+<p>Par exemple, une même opération pourrait être exécutée plusieurs fois.</p>
+<p>Je teste uniquement avec des transactions fictives et des comptes de laboratoire.</p>
+<p>Remédiation :</p>
+<p>◇ Transactions atomiques.</p>
+<p>◇ Verrouillage adapté.</p>
+<p>◇ Idempotency keys.</p>
+<p>◇ Contrôles de cohérence côté serveur.</p>
+<h4>Question 38 – Tu identifies un mécanisme de cache Web. Quels problèmes de sécurité recherches-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je recherche notamment :</p>
+<p>◇ Cache Poisoning.</p>
+<p>◇ Cache Deception.</p>
+<p>◇ Mise en cache de données privées.</p>
+<p>◇ Mauvaise séparation entre utilisateurs.</p>
+<p>◇ Mauvaise gestion des headers <code>Vary</code>.</p>
+<p>Je vérifie si des réponses destinées à un utilisateur peuvent être servies à un autre.</p>
+<h4>Question 39 – Tu découvres une vulnérabilité HTTP Request Smuggling. Quel est le principe ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Elle apparaît lorsque deux composants HTTP, par exemple un reverse proxy et un serveur backend, interprètent différemment les limites d&#x27;une requête.</p>
+<p>Je vérifie notamment les différences de traitement des headers <code>Content-Length</code> et <code>Transfer-Encoding</code>.</p>
+<p>Je réalise les tests dans un environnement de laboratoire car ils peuvent perturber les connexions d&#x27;autres utilisateurs.</p>
+<h4>Question 40 – Tu découvres une fonctionnalité de génération de PDF. Quels risques recherches-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie :</p>
+<p>◇ L&#x27;injection HTML.</p>
+<p>◇ L&#x27;interprétation de JavaScript.</p>
+<p>◇ Les accès réseau involontaires.</p>
+<p>◇ La lecture de fichiers locaux.</p>
+<p>◇ Les injections dans les templates.</p>
+<p>◇ Les problèmes de séparation entre utilisateurs.</p>
+<p>Je détermine quel moteur génère les PDF et quelles ressources il est autorisé à charger.</p>
+<h4>Question 41 – Tu identifies une vulnérabilité dans une bibliothèque JavaScript. Comment évalues-tu le risque ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par identifier la version exacte de la dépendance.</p>
+<p>Je vérifie les CVE et les conditions d&#x27;exploitation.</p>
+<p>Je peux utiliser :</p>
+<pre><code>npm audit</code></pre>
+<p>Je ne considère pas chaque dépendance vulnérable comme automatiquement exploitable : je vérifie si le code vulnérable est utilisé et si les conditions nécessaires sont présentes.</p>
+<h4>Question 42 – Tu découvres des identifiants dans un fichier JavaScript public. Que fais-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je détermine la nature des informations exposées :</p>
+<p>◇ Clés API publiques.</p>
+<p>◇ Tokens d&#x27;accès.</p>
+<p>◇ Secrets privés.</p>
+<p>◇ URLs internes.</p>
+<p>◇ Informations de configuration.</p>
+<p>Je vérifie l&#x27;impact sans utiliser de secrets sur des systèmes tiers non autorisés.</p>
+<p>La remédiation consiste à retirer les secrets du frontend, révoquer les clés exposées et les remplacer.</p>
+<h4>Question 43 – Tu identifies une vulnérabilité de Business Logic. Comment la testes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je comprends d&#x27;abord le fonctionnement normal de la fonctionnalité.</p>
+<p>Exemple : une application permet de commander un produit avec une remise.</p>
+<p>Je vérifie si le serveur contrôle réellement :</p>
+<p>◇ Le prix.</p>
+<p>◇ La quantité.</p>
+<p>◇ Les réductions.</p>
+<p>◇ L&#x27;état de la commande.</p>
+<p>◇ L&#x27;identité du propriétaire.</p>
+<p>Je recherche des incohérences entre les règles métier attendues et le comportement réel.</p>
+<h4>Question 44 – Tu découvres une vulnérabilité permettant de contourner une restriction de rôle. Comment documentes-tu l&#x27;impact ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je fournis :</p>
+<p>◇ Le rôle initial.</p>
+<p>◇ La ressource concernée.</p>
+<p>◇ La requête HTTP.</p>
+<p>◇ La réponse du serveur.</p>
+<p>◇ Le résultat attendu.</p>
+<p>◇ Le résultat obtenu.</p>
+<p>◇ L&#x27;impact métier.</p>
+<p>Je démontre l&#x27;accès non autorisé avec un compte de test et propose un contrôle d&#x27;autorisation côté serveur.</p>
+<h4>Question 45 – Tu dois rédiger le rapport de pentest Web. Que doit-il contenir ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Un rapport professionnel contient :</p>
+<p>1. Executive Summary.</p>
+<p>2. Périmètre du test.</p>
+<p>3. Méthodologie.</p>
+<p>4. Résumé des vulnérabilités.</p>
+<p>5. Description technique de chaque vulnérabilité.</p>
+<p>6. Niveau de criticité.</p>
+<p>7. Preuves et PoC.</p>
+<p>8. Impact.</p>
+<p>9. Recommandations.</p>
+<p>10. Conclusion.</p>
+<p>Pour chaque vulnérabilité, je précise également les préconditions d&#x27;exploitation et les limites de mon test.</p>
+<h2>PARTIE 2 – ACTIVE DIRECTORY PENTESTING</h2>
+<p>45 questions pratiques</p>
+<p><a href="https://images.openai.com/static-rsc-4/MNS4c4NI4KentBYgB9ZgyLC4venLe-HKbb_YK0wLyJgXo_q24IHdLqQR4YQ3xYB3Wcm21sHDJVqch0LVn23ENEBB1YKtEDPuNY4Q25sljIsQ-eN7amgdmMHf-GVWx84bfR7fPIGg4j4l_bvulaFNg28X2PuNgQJDYRFufbeyhMA?purpose=inline" target="_blank" rel="noopener">GOAD : un lab pour maîtriser la sécurité Active Directory</a></p>
+<p><a href="https://www.it-connect.fr/goad-un-lab-entrainement-complet-pour-maitriser-la-securite-active-directory/?utm_source=chatgpt.com" target="_blank" rel="noopener">it-connect.fr</a></p>
+<h3>A. Reconnaissance et énumération Active Directory</h3>
+<h4>Question 46 – Tu arrives sur un réseau d&#x27;entreprise et tu suspectes un environnement Active Directory. Comment l&#x27;identifies-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par identifier les services caractéristiques d&#x27;Active Directory.</p>
+<pre><code>nmap -sV -p 53,88,135,139,389,445,464,636,3268,3269 10.10.10.10</code></pre>
+<p>Je recherche notamment :</p>
+<p>◇ DNS : 53.</p>
+<p>◇ Kerberos : 88.</p>
+<p>◇ LDAP : 389.</p>
+<p>◇ SMB : 445.</p>
+<p>◇ Global Catalog : 3268.</p>
+<p>La présence de ces services peut indiquer un Domain Controller.</p>
+<p>Je confirme ensuite le nom du domaine et le rôle du serveur.</p>
+<h4>Question 47 – Tu découvres un port SMB 445 ouvert. Quelles sont tes premières actions ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par vérifier les informations SMB :</p>
+<pre><code>nmap -p445 --script smb-os-discovery 10.10.10.10</code></pre>
+<p>Puis je teste les partages accessibles :</p>
+<pre><code>smbclient -L //10.10.10.10/ -N</code></pre>
+<p>Je recherche :</p>
+<p>◇ Les partages accessibles.</p>
+<p>◇ Les permissions de lecture.</p>
+<p>◇ Les permissions d&#x27;écriture.</p>
+<p>◇ Les fichiers de configuration exposés.</p>
+<p>◇ Les informations sensibles.</p>
+<p>Je ne tente pas de modifier les fichiers de production.</p>
+<h4>Question 48 – Tu découvres un partage SMB accessible anonymement. Que recherches-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je recherche des informations sensibles :</p>
+<p>◇ Fichiers de configuration.</p>
+<p>◇ Scripts PowerShell.</p>
+<p>◇ Fichiers <code>.bat</code>.</p>
+<p>◇ Sauvegardes.</p>
+<p>◇ Documents contenant des identifiants.</p>
+<p>◇ Scripts de connexion.</p>
+<p>Pour accéder à un partage de laboratoire :</p>
+<pre><code>smbclient //10.10.10.10/share -N</code></pre>
+<p>Puis :</p>
+<pre><code>smb: \&gt; ls
+smb: \&gt; get example.txt</code></pre>
+<p>Je documente les permissions excessives et les informations exposées.</p>
+<h4>Question 49 – Tu disposes d&#x27;un nom de domaine corp.local. Comment identifies-tu son Domain Controller ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par rechercher les enregistrements DNS SRV :</p>
+<pre><code>dig SRV _ldap._tcp.dc._msdcs.corp.local</code></pre>
+<p>Je peux également rechercher :</p>
+<pre><code>dig SRV _kerberos._tcp.corp.local</code></pre>
+<p>Ces enregistrements peuvent identifier les contrôleurs de domaine et les services Kerberos.</p>
+<h4>Question 50 – Tu veux énumérer les utilisateurs Active Directory. Quels outils utilises-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Cela dépend des accès dont je dispose.</p>
+<p>Avec un compte autorisé, je peux utiliser LDAP :</p>
+<pre><code>ldapsearch -x \
+-H ldap://10.10.10.10 \
+-D &#x27;john@corp.local&#x27; -W \
+-b &#x27;DC=corp,DC=local&#x27; \
+&#x27;(objectCategory=person)&#x27;</code></pre>
+<p>Je peux aussi utiliser les outils Impacket ou PowerShell Active Directory.</p>
+<p>L&#x27;objectif est d&#x27;identifier :</p>
+<p>◇ Les utilisateurs.</p>
+<p>◇ Les groupes.</p>
+<p>◇ Les comptes de service.</p>
+<p>◇ Les comptes désactivés.</p>
+<p>◇ Les relations et permissions.</p>
+<h4>Question 51 – Tu disposes uniquement d&#x27;un compte utilisateur standard. Quelles sont tes premières étapes d&#x27;énumération ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par comprendre mon contexte :</p>
+<pre><code>whoami
+whoami /groups
+whoami /priv</code></pre>
+<p>Puis j&#x27;identifie le domaine et la machine :</p>
+<pre><code>systeminfo</code></pre>
+<p>Ensuite, avec les outils adaptés, je recherche :</p>
+<p>◇ Les utilisateurs.</p>
+<p>◇ Les groupes.</p>
+<p>◇ Les ordinateurs.</p>
+<p>◇ Les comptes privilégiés.</p>
+<p>◇ Les SPN.</p>
+<p>◇ Les relations entre objets.</p>
+<p>◇ Les permissions intéressantes.</p>
+<p>Je ne suppose pas qu&#x27;un compte standard est sans intérêt : les mauvaises configurations AD peuvent rendre certaines informations accessibles à tous les utilisateurs authentifiés.</p>
+<h4>Question 52 – Tu veux identifier les utilisateurs appartenant au groupe Domain Admins. Comment procèdes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Avec PowerShell et le module Active Directory :</p>
+<pre><code>Get-ADGroupMember &quot;Domain Admins&quot; -Recursive</code></pre>
+<p>Je peux également rechercher le groupe via LDAP.</p>
+<p>Je vérifie ensuite les membres directs et indirects, car les groupes imbriqués peuvent également donner accès à des privilèges élevés.</p>
+<h4>Question 53 – Tu veux identifier les comptes possédant un SPN. Comment fais-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>J&#x27;utilise PowerShell :</p>
+<pre><code>Get-ADUser -Filter {ServicePrincipalName -like &quot;*&quot;} `
+-Properties ServicePrincipalName</code></pre>
+<p>Ou Impacket :</p>
+<pre><code>GetUserSPNs.py corp.local/john -dc-ip 10.10.10.10</code></pre>
+<p>Je recherche les comptes de service associés à des SPN.</p>
+<p>Ces comptes peuvent être intéressants dans le cadre d&#x27;une évaluation Kerberoasting.</p>
+<h4>Question 54 – Tu identifies plusieurs machines Windows dans le domaine. Comment énumères-tu les systèmes accessibles ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par rechercher les objets Computer dans Active Directory :</p>
+<pre><code>Get-ADComputer -Filter * -Properties DNSHostName</code></pre>
+<p>Je peux ensuite vérifier les services exposés sur les machines autorisées :</p>
+<pre><code>nmap -sV -p 445,3389,5985 10.10.10.20</code></pre>
+<p>Je distingue les machines accessibles, les services exposés et les permissions de mon compte.</p>
+<h4>Question 55 – Tu découvres un service LDAP accessible. Quelles informations peux-tu obtenir ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>LDAP peut exposer de nombreuses informations sur l&#x27;annuaire :</p>
+<p>◇ Utilisateurs.</p>
+<p>◇ Groupes.</p>
+<p>◇ Ordinateurs.</p>
+<p>◇ SPN.</p>
+<p>◇ Attributs des comptes.</p>
+<p>◇ Informations organisationnelles.</p>
+<p>◇ Relations entre objets.</p>
+<p>Je commence par identifier si le serveur permet les requêtes anonymes ou exige une authentification.</p>
+<p>Ensuite, je réalise des recherches ciblées avec <code>ldapsearch</code>.</p>
+<h3>B. Kerberos et attaques associées</h3>
+<h4>Question 56 – Tu as une liste de usernames et tu souhaites identifier les comptes vulnérables à AS-REP Roasting. Que fais-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>J&#x27;utilise Impacket :</p>
+<pre><code>GetNPUsers.py corp.local/ \
+-usersfile users.txt \
+-dc-ip 10.10.10.10 \
+-format hashcat \
+-outputfile asrep.txt</code></pre>
+<p>L&#x27;outil recherche les comptes pour lesquels la préauthentification Kerberos est désactivée.</p>
+<p>Si des réponses AS-REP exploitables sont récupérées, je peux tenter une attaque hors ligne.</p>
+<p>Le compte concerné doit notamment avoir le flag <code>DONT_REQ_PREAUTH</code>.</p>
+<h4>Question 57 – Tu récupères un hash AS-REP. Comment essaies-tu de le cracker ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je peux utiliser Hashcat :</p>
+<pre><code>hashcat -m 18200 asrep.txt rockyou.txt</code></pre>
+<p>Le mode 18200 correspond à Kerberos 5 AS-REP ettype 23.</p>
+<p>L&#x27;objectif est de retrouver le mot de passe à partir du matériel cryptographique récupéré, sans continuer à solliciter le Domain Controller.</p>
+<h4>Question 58 – Tu possèdes un compte standard dans le domaine. Comment recherches-tu les comptes vulnérables au Kerberoasting ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je peux utiliser :</p>
+<pre><code>GetUserSPNs.py corp.local/john -dc-ip 10.10.10.10</code></pre>
+<p>L&#x27;outil interroge Active Directory pour identifier les comptes associés à des SPN.</p>
+<p>Il n&#x27;est généralement pas nécessaire de fournir manuellement une liste de comptes : l&#x27;énumération LDAP permet de les découvrir.</p>
+<p>Je peux ensuite examiner les résultats et déterminer si certains comptes constituent des cibles intéressantes.</p>
+<h4>Question 59 – Tu veux récupérer les tickets Kerberos associés aux comptes SPN. Comment procèdes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Dans un laboratoire autorisé :</p>
+<pre><code>GetUserSPNs.py corp.local/john \
+-dc-ip 10.10.10.10 \
+-request \
+-outputfile kerberoast.txt</code></pre>
+<p>Cette commande demande des tickets de service pour les comptes concernés.</p>
+<p>Je peux ensuite analyser les tickets récupérés et tenter un cracking hors ligne.</p>
+<h4>Question 60 – Tu récupères un hash Kerberoasting. Quel mode Hashcat utilises-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Cela dépend du type de chiffrement.</p>
+<p>Pour un ticket Kerberos TGS en RC4-HMAC (etype 23) :</p>
+<pre><code>hashcat -m 13100 kerberoast.txt rockyou.txt</code></pre>
+<p>Le mode 13100 correspond à Kerberos 5 TGS-REP etype 23.</p>
+<p>Il faut vérifier le type de hash récupéré avant de choisir le mode Hashcat.</p>
+<h4>Question 61 – Quelle est la différence pratique entre AS-REP Roasting et Kerberoasting ?</h4>
+<p><strong>Réponse :</strong></p>
+<div class="table-wrap"><table><thead><tr><th>AS-REP Roasting</th><th>Kerberoasting</th></tr></thead><tbody><tr><td>Cible les comptes sans préauthentification</td><td>Cible les comptes avec SPN</td></tr><tr><td>Récupère du matériel AS-REP</td><td>Récupère des tickets TGS</td></tr><tr><td>Pas nécessairement besoin d&#x27;un compte AD</td><td>Généralement besoin d&#x27;un compte AD authentifié</td></tr><tr><td>Hashcat 18200 pour etype 23</td><td>Hashcat 13100 pour etype 23</td></tr></tbody></table></div>
+<p>Le point commun : les deux permettent de tenter un cracking hors ligne.</p>
+<h4>Question 62 – Tu récupères des identifiants valides après un Kerberoasting. Que fais-tu ensuite ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je ne suppose pas automatiquement que le compte est privilégié.</p>
+<p>Je commence par vérifier :</p>
+<p>◇ L&#x27;identité du compte.</p>
+<p>◇ Ses groupes.</p>
+<p>◇ Ses permissions.</p>
+<p>◇ Les machines auxquelles il peut accéder.</p>
+<p>◇ Les SPN associés.</p>
+<p>◇ Les relations ACL.</p>
+<p>Je vérifie ensuite si le compte dispose de privilèges excessifs ou d&#x27;un accès à des ressources sensibles.</p>
+<h4>Question 63 – Tu découvres un compte avec la préauthentification Kerberos désactivée. Quelle recommandation proposes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je recommande d&#x27;activer la préauthentification Kerberos, sauf exception métier clairement justifiée.</p>
+<p>Je vérifie également :</p>
+<p>◇ La robustesse du mot de passe.</p>
+<p>◇ Les privilèges du compte.</p>
+<p>◇ Les éventuelles utilisations historiques de ce paramètre.</p>
+<p>◇ La surveillance des événements Kerberos.</p>
+<h4>Question 64 – Tu récupères un ticket Kerberos depuis une machine compromise. Quelle attaque peut être envisagée ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je peux être face à un scénario de Pass-the-Ticket.</p>
+<p>Cette technique consiste à réutiliser un ticket Kerberos valide pour accéder à un service, selon les conditions d&#x27;authentification et les droits associés au ticket.</p>
+<p>Je vérifie le type de ticket, son expiration, le compte associé et les services accessibles.</p>
+<h4>Question 65 – Tu entends parler de Golden Ticket. Quels éléments sont nécessaires pour cette attaque ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Un Golden Ticket nécessite notamment le secret du compte <code>KRBTGT</code> du domaine.</p>
+<p>Ce secret permet de forger un TGT Kerberos.</p>
+<p>C&#x27;est une attaque particulièrement grave, car elle peut permettre une usurpation d&#x27;identité dans le domaine.</p>
+<p>Je recommande notamment :</p>
+<p>◇ La protection du compte KRBTGT.</p>
+<p>◇ La surveillance des anomalies Kerberos.</p>
+<p>◇ Une rotation maîtrisée du secret KRBTGT en cas de compromission, selon les procédures Microsoft.</p>
+<h3>C. Énumération avancée et BloodHound</h3>
+<p><a href="https://images.openai.com/static-rsc-4/RFRIGAqJSOmeZ__hZ0WvvpKLhSpWUlBg7ghvcQrbpLnaulgj0QHPN66edTy4THKQi0JugQYstuvFqUI0aa6FQ_tlYaPEWSWv-aL2BcdFs1DkMgd0852lR-wuWpCe2SRvNNo0LcZORdXwmzUV0HRMCOf2xCHvLUr2LyKFF_N_czg?purpose=inline" target="_blank" rel="noopener">BloodHound - Pathfinding : rechercher les chemins d&#x27;attaque</a></p>
+<p><a href="https://www.it-connect.fr/chapitres/bloodhound-pathfinding-rechercher-les-chemins-dattaque/?utm_source=chatgpt.com" target="_blank" rel="noopener">it-connect.fr</a></p>
+<h4>Question 66 – Tu disposes d&#x27;identifiants AD valides. Comment utilises-tu BloodHound ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>BloodHound permet d&#x27;analyser les relations entre les objets Active Directory.</p>
+<p>Je commence par collecter les informations avec SharpHound dans un environnement autorisé.</p>
+<p>Exemple PowerShell :</p>
+<pre><code>.\SharpHound.exe -c All</code></pre>
+<p>Je récupère ensuite les données et les importe dans BloodHound.</p>
+<p>Je recherche :</p>
+<p>◇ Les chemins vers Domain Admins.</p>
+<p>◇ Les utilisateurs privilégiés.</p>
+<p>◇ Les relations de délégation.</p>
+<p>◇ Les permissions dangereuses.</p>
+<p>◇ Les comptes de service.</p>
+<h4>Question 67 – BloodHound montre un chemin entre ton utilisateur et Domain Admins. Comment l&#x27;interprètes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je ne considère pas automatiquement le chemin comme exploitable.</p>
+<p>J&#x27;analyse chaque relation et chaque permission.</p>
+<p>Par exemple :</p>
+<pre><code>User A
+  |
+GenericAll
+  |
+User B
+  |
+MemberOf
+  |
+Domain Admins</code></pre>
+<p>Je cherche à comprendre quelle permission permet de progresser et si les conditions nécessaires sont réunies.</p>
+<p>Je valide uniquement les relations autorisées et documente le chemin potentiel.</p>
+<h4>Question 68 – Tu découvres une permission GenericAll sur un utilisateur. Que signifie-t-elle ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>GenericAll est un droit étendu permettant généralement un contrôle important sur l&#x27;objet concerné.</p>
+<p>Selon l&#x27;objet et le contexte, cela peut permettre de modifier plusieurs propriétés sensibles.</p>
+<p>Je vérifie :</p>
+<p>◇ Qui possède cette permission.</p>
+<p>◇ Sur quel objet.</p>
+<p>◇ Les conséquences possibles.</p>
+<p>◇ Les relations avec les groupes privilégiés.</p>
+<p>Je recommande de supprimer les permissions excessives.</p>
+<h4>Question 69 – Tu identifies un droit WriteDACL sur un utilisateur. Pourquoi est-ce dangereux ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>WriteDACL permet de modifier la DACL de l&#x27;objet.</p>
+<p>Cela peut permettre à un utilisateur de s&#x27;accorder ou d&#x27;accorder à un autre principal des permissions supplémentaires.</p>
+<p>Si l&#x27;objet est privilégié, cela peut conduire à une escalade de privilèges.</p>
+<p>Je vérifie les ACE concernées et les chemins d&#x27;attaque possibles.</p>
+<h4>Question 70 – Tu découvres un droit WriteOwner sur un objet AD. Quel est le risque ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>WriteOwner permet de modifier le propriétaire de l&#x27;objet dans certaines conditions.</p>
+<p>Le propriétaire peut disposer de capacités importantes sur la gestion des permissions de cet objet.</p>
+<p>Je vérifie les droits effectifs et les conséquences possibles sur l&#x27;objet ciblé.</p>
+<h4>Question 71 – Tu identifies une relation ForceChangePassword sur un utilisateur. Que signifie-t-elle ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Cette permission peut permettre de réinitialiser le mot de passe du compte cible sans connaître son ancien mot de passe.</p>
+<p>Si le compte est privilégié, l&#x27;impact peut être important.</p>
+<p>Je vérifie le propriétaire de la permission, l&#x27;objet concerné et les conséquences métier avant toute validation contrôlée.</p>
+<h4>Question 72 – Tu découvres un utilisateur qui peut modifier les membres d&#x27;un groupe privilégié. Quel est le risque ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est une mauvaise configuration des permissions de groupe.</p>
+<p>Un utilisateur pourrait ajouter un compte contrôlé à un groupe privilégié, ce qui peut provoquer une élévation de privilèges.</p>
+<p>Je vérifie les permissions de modification des membres et les groupes imbriqués.</p>
+<h4>Question 73 – Tu identifies une délégation Kerberos non sécurisée. Quels types de délégation connais-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je connais trois principaux mécanismes :</p>
+<p>1. Unconstrained Delegation.</p>
+<p>2. Constrained Delegation.</p>
+<p>3. Resource-Based Constrained Delegation (RBCD).</p>
+<p>Je recherche les configurations trop permissives et les comptes ou machines qui peuvent être abusés.</p>
+<p>Je vérifie notamment les attributs AD et les permissions de délégation.</p>
+<h4>Question 74 – Tu découvres une machine avec Unconstrained Delegation. Quel est le risque ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Unconstrained Delegation permet à un service de recevoir et de conserver des tickets transférables de certains utilisateurs qui s&#x27;authentifient auprès de lui.</p>
+<p>Si la machine est compromise, ces tickets peuvent représenter un risque d&#x27;usurpation d&#x27;identité, notamment pour des comptes privilégiés.</p>
+<p>Je recommande de limiter cette délégation et de protéger les comptes sensibles.</p>
+<h4>Question 75 – Tu identifies une configuration RBCD dangereuse. Pourquoi est-elle intéressante pour un pentester ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>La Resource-Based Constrained Delegation permet à un objet cible de définir quels comptes peuvent déléguer des authentifications vers lui.</p>
+<p>Une mauvaise configuration des permissions sur l&#x27;attribut de délégation peut ouvrir un chemin d&#x27;attaque.</p>
+<p>Je vérifie :</p>
+<p>◇ Les permissions sur l&#x27;objet ordinateur cible.</p>
+<p>◇ L&#x27;attribut de délégation.</p>
+<p>◇ Les comptes autorisés.</p>
+<p>◇ Les conditions nécessaires à l&#x27;exploitation.</p>
+<h3>D. Escalade de privilèges et mouvements latéraux</h3>
+<h4>Question 76 – Tu disposes d&#x27;un accès à une machine Windows avec un compte utilisateur standard. Quelles vérifications effectues-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je commence par comprendre mon contexte :</p>
+<pre><code>whoami /all</code></pre>
+<p>Puis :</p>
+<pre><code>hostname
+systeminfo</code></pre>
+<p>Je vérifie :</p>
+<p>◇ Les groupes.</p>
+<p>◇ Les privilèges.</p>
+<p>◇ Les sessions.</p>
+<p>◇ Les services.</p>
+<p>◇ Les tâches planifiées.</p>
+<p>◇ Les configurations locales.</p>
+<p>◇ Les logiciels installés.</p>
+<p>◇ Les accès réseau.</p>
+<p>Je cherche des mauvaises configurations qui pourraient permettre une élévation de privilèges.</p>
+<h4>Question 77 – Tu identifies un compte membre du groupe local Administrators. Que vérifies-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie si ce groupe est réellement privilégié sur la machine et si l&#x27;utilisateur possède des droits effectifs élevés.</p>
+<p>Je regarde également :</p>
+<p>◇ Les membres directs et indirects.</p>
+<p>◇ Les comptes de domaine ajoutés localement.</p>
+<p>◇ Les stratégies GPO.</p>
+<p>◇ Les permissions d&#x27;administration distante.</p>
+<p>Je distingue l&#x27;administration locale de l&#x27;administration du domaine.</p>
+<h4>Question 78 – Tu découvres des credentials stockés dans un script PowerShell. Que fais-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie :</p>
+<p>◇ Le compte concerné.</p>
+<p>◇ Le type de secret.</p>
+<p>◇ Les permissions du fichier.</p>
+<p>◇ L&#x27;utilisation du script.</p>
+<p>◇ Les systèmes auxquels le compte peut accéder.</p>
+<p>Je ne réutilise pas les identifiants sur des machines non autorisées.</p>
+<p>Je recommande de supprimer les secrets en clair, de les révoquer et d&#x27;utiliser une solution de gestion sécurisée des secrets.</p>
+<h4>Question 79 – Tu identifies un service Windows avec des permissions de modification excessives. Quel est le risque ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Si un utilisateur peut modifier un binaire ou une configuration de service exécuté avec des privilèges élevés, il peut potentiellement obtenir une élévation locale de privilèges.</p>
+<p>Je vérifie :</p>
+<p>◇ Le compte d&#x27;exécution du service.</p>
+<p>◇ Le chemin du binaire.</p>
+<p>◇ Les permissions NTFS.</p>
+<p>◇ Les permissions du service.</p>
+<p>◇ Les dépendances.</p>
+<p>Je recommande de restreindre les permissions de modification.</p>
+<h4>Question 80 – Tu découvres une tâche planifiée exécutée en SYSTEM. Que vérifies-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie :</p>
+<p>◇ L&#x27;identité d&#x27;exécution.</p>
+<p>◇ Le binaire ou script appelé.</p>
+<p>◇ Les arguments.</p>
+<p>◇ Les permissions sur les fichiers.</p>
+<p>◇ Les permissions sur le répertoire.</p>
+<p>◇ La fréquence d&#x27;exécution.</p>
+<p>Si un utilisateur non privilégié peut modifier le script exécuté par SYSTEM, il existe potentiellement une élévation locale de privilèges.</p>
+<h4>Question 81 – Tu identifies un partage réseau contenant un script de connexion avec des mots de passe. Quel est le risque ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Un attaquant peut récupérer des identifiants et potentiellement accéder à d&#x27;autres systèmes.</p>
+<p>Je vérifie :</p>
+<p>◇ Les permissions du partage.</p>
+<p>◇ Les utilisateurs concernés.</p>
+<p>◇ Les identifiants exposés.</p>
+<p>◇ L&#x27;utilisation du script.</p>
+<p>◇ Les privilèges du compte.</p>
+<p>La remédiation consiste à supprimer les mots de passe en clair, révoquer les secrets et restreindre les permissions.</p>
+<h4>Question 82 – Tu identifies un compte ayant des privilèges locaux sur plusieurs serveurs. Comment évalues-tu le risque ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je recherche les possibilités de mouvements latéraux.</p>
+<p>Je vérifie :</p>
+<p>◇ Les groupes locaux.</p>
+<p>◇ Les accès SMB.</p>
+<p>◇ Les accès WinRM.</p>
+<p>◇ Les accès RDP.</p>
+<p>◇ Les sessions privilégiées.</p>
+<p>◇ Les réutilisations de mots de passe.</p>
+<p>Je détermine si la compromission d&#x27;une machine pourrait permettre d&#x27;atteindre d&#x27;autres systèmes.</p>
+<h4>Question 83 – Tu découvres que plusieurs serveurs utilisent le même mot de passe administrateur local. Quel est le risque ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est un risque de réutilisation des identifiants.</p>
+<p>La compromission d&#x27;un seul serveur peut faciliter l&#x27;accès à plusieurs autres machines.</p>
+<p>Je recommande :</p>
+<p>◇ L&#x27;utilisation de Windows LAPS.</p>
+<p>◇ Des mots de passe uniques.</p>
+<p>◇ La rotation régulière.</p>
+<p>◇ La limitation des privilèges administratifs.</p>
+<p>◇ La surveillance des authentifications.</p>
+<h4>Question 84 – Tu récupères un hash NTLM. Quelle attaque peux-tu envisager ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je peux envisager le Pass-the-Hash si le contexte et les services le permettent.</p>
+<p>Cette technique consiste à utiliser le hash NTLM pour s&#x27;authentifier sans connaître le mot de passe en clair.</p>
+<p>Je vérifie les protections présentes, les privilèges associés au compte et les systèmes accessibles.</p>
+<h4>Question 85 – Tu découvres une configuration NTLMv1 sur un environnement Windows. Pourquoi est-ce problématique ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>NTLMv1 est un mécanisme d&#x27;authentification ancien et faible.</p>
+<p>Il expose l&#x27;environnement à des attaques cryptographiques et à des risques de récupération de credentials.</p>
+<p>Je recommande de privilégier Kerberos, de désactiver NTLMv1 et de surveiller les utilisations résiduelles de NTLM.</p>
+<h3>E. Attaques avancées et scénarios AD complets</h3>
+<h4>Question 86 – Tu disposes de droits de réplication AD. Quel type d&#x27;attaque peux-tu envisager ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je peux envisager une attaque DCSync.</p>
+<p>Elle consiste à abuser des permissions de réplication Active Directory pour demander des données d&#x27;authentification au contrôleur de domaine.</p>
+<p>Les permissions particulièrement importantes sont :</p>
+<p>◇ Replicating Directory Changes.</p>
+<p>◇ Replicating Directory Changes All.</p>
+<p>Cette attaque peut notamment exposer les hashes NTLM des comptes du domaine.</p>
+<h4>Question 87 – Tu découvres que le compte KRBTGT pourrait être compromis. Pourquoi est-ce critique ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Le compte KRBTGT est utilisé par Kerberos pour signer les TGT du domaine.</p>
+<p>Sa compromission peut permettre la création de Golden Tickets.</p>
+<p>Je considère cette situation comme une compromission majeure du domaine.</p>
+<p>La réponse à incident doit inclure une analyse de la compromission, une rotation contrôlée du secret KRBTGT et une investigation des accès persistants.</p>
+<h4>Question 88 – Tu découvres une vulnérabilité PetitPotam ou une mauvaise configuration AD CS. Que recherches-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je vérifie si l&#x27;environnement présente une mauvaise configuration de l&#x27;authentification par certificat ou des services AD CS.</p>
+<p>Pour AD CS, je recherche notamment :</p>
+<p>◇ Les templates de certificats accessibles.</p>
+<p>◇ Les droits d&#x27;inscription.</p>
+<p>◇ Les paramètres de subject alternative name.</p>
+<p>◇ Les mécanismes d&#x27;approbation.</p>
+<p>◇ Les configurations permettant une usurpation d&#x27;identité.</p>
+<p>Je peux utiliser Certipy pour l&#x27;audit :</p>
+<pre><code>certipy find -u john@corp.local \
+-p &#x27;PASSWORD&#x27; \
+-dc-ip 10.10.10.10</code></pre>
+<p>Je vérifie les conditions d&#x27;exploitation et l&#x27;impact avant de conclure à une vulnérabilité.</p>
+<h4>Question 89 – Tu disposes d&#x27;un compte utilisateur standard et tu dois réaliser un pentest Active Directory complet. Quelle méthodologie adoptes-tu ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>Je procède par étapes.</p>
+<h3>Méthodologie AD Pentest</h3>
+<p>1. <strong>Reconnaissance</strong></p>
+<p>Identifier le domaine, les contrôleurs de domaine, DNS et les services exposés.</p>
+<p>2. <strong>Énumération</strong></p>
+<p>Rechercher les utilisateurs, groupes, ordinateurs, SPN et permissions.</p>
+<p>3. <strong>Collecte</strong></p>
+<p>Utiliser SharpHound et analyser les relations avec BloodHound.</p>
+<p>4. <strong>Identification des faiblesses</strong></p>
+<p>Examiner Kerberoasting, AS-REP Roasting, ACL, délégations et AD CS.</p>
+<p>5. <strong>Validation</strong></p>
+<p>Confirmer les chemins d&#x27;attaque dans les limites du périmètre autorisé.</p>
+<p>6. <strong>Évaluation de l&#x27;impact</strong></p>
+<p>Déterminer les privilèges accessibles et les ressources concernées.</p>
+<p>7. <strong>Rapport</strong></p>
+<p>Documenter les preuves, les impacts et les recommandations.</p>
+<h4>Question 90 – Tu réussis à obtenir les privilèges Domain Admin. Quelles sont tes prochaines actions en tant que pentester ?</h4>
+<p><strong>Réponse :</strong></p>
+<p>C&#x27;est une question très importante.</p>
+<p>Je ne considère pas l&#x27;obtention de Domain Admin comme une autorisation de tout faire.</p>
+<p>Je dois :</p>
+<p>1. Documenter la preuve d&#x27;escalade.</p>
+<p>2. Identifier le chemin d&#x27;attaque utilisé.</p>
+<p>3. Déterminer les privilèges obtenus.</p>
+<p>4. Identifier les risques pour le domaine.</p>
+<p>5. Éviter toute modification destructive.</p>
+<p>6. Informer le responsable selon les règles d&#x27;engagement.</p>
+<p>7. Proposer des mesures correctives.</p>
+<p>Je peux notamment recommander :</p>
+<p>◇ La suppression des permissions excessives.</p>
+<p>◇ La sécurisation des comptes privilégiés.</p>
+<p>◇ La restriction des délégations.</p>
+<p>◇ La sécurisation des comptes de service.</p>
+<p>◇ La surveillance des événements Kerberos.</p>
+<p>◇ L&#x27;application du principe du moindre privilège.</p>
+<h2>PARTIE 3 – Les 15 points techniques à maîtriser absolument</h2>
+<p>Voici les points sur lesquels je te conseille de revenir plusieurs fois avant ton entretien.</p>
+<div class="table-wrap"><table><thead><tr><th>Sujet</th><th>Ce que tu dois savoir faire</th></tr></thead><tbody><tr><td>Nmap</td><td>Identifier les ports, services et versions</td></tr><tr><td>FFUF</td><td>Découvrir les endpoints et filtrer les réponses</td></tr><tr><td>Burp Suite</td><td>Intercepter, modifier et rejouer des requêtes</td></tr><tr><td>SQL Injection</td><td>Identifier et confirmer une injection</td></tr><tr><td>XSS</td><td>Différencier les trois types et les valider</td></tr><tr><td>IDOR</td><td>Tester les contrôles d&#x27;accès entre utilisateurs</td></tr><tr><td>SSRF</td><td>Identifier les requêtes effectuées côté serveur</td></tr><tr><td>JWT</td><td>Comprendre et vérifier les signatures</td></tr><tr><td>LDAP</td><td>Énumérer les objets Active Directory</td></tr><tr><td>SMB</td><td>Identifier les partages et leurs permissions</td></tr><tr><td>Kerberos</td><td>Comprendre AS, TGS, TGT et Service Tickets</td></tr><tr><td>Kerberoasting</td><td>Identifier les SPN et récupérer les tickets</td></tr><tr><td>AS-REP Roasting</td><td>Identifier les comptes sans préauthentification</td></tr><tr><td>BloodHound</td><td>Identifier les chemins d&#x27;escalade de privilèges</td></tr><tr><td>ACL Abuse</td><td>Comprendre GenericAll, WriteDACL et WriteOwner</td></tr></tbody></table></div>
+<h2>PARTIE 4 – Évaluation de tes connaissances</h2>
+<p>Je te propose un petit test pour mesurer ton niveau avant de passer à un entretien réel.</p>
+<p><strong>Mini-test technique</strong></p>
+<p>10 questions</p>
+<p><strong>1. Tu interceptes une requête GET /api/users/1002 avec un compte utilisateur A. Tu obtiens les données de l&#x27;utilisateur B. Quelle vulnérabilité suspectes-tu ?</strong></p>
+<p>SQL Injection</p>
+<p>IDOR</p>
+<p>CSRF</p>
+<p>SSRF</p>
+<p><strong>Bonne réponse</strong></p>
+<p>C&#x27;est une IDOR : le serveur ne vérifie pas correctement si l&#x27;utilisateur A peut accéder à la ressource de B.</p>
+<p><strong>2. Quel est le principal prérequis classique du Kerberoasting ?</strong></p>
+<p>Être Domain Admin</p>
+<p>Connaître le mot de passe du compte SPN</p>
+<p>Disposer généralement d&#x27;un compte de domaine authentifié</p>
+<p>Avoir le hash KRBTGT</p>
+<p><strong>Bonne réponse</strong></p>
+<p>Un utilisateur de domaine authentifié peut généralement demander des tickets de service pour les comptes possédant un SPN.</p>
+<p><strong>3. Quel attribut AD est associé à la désactivation de la préauthentification Kerberos ?</strong></p>
+<p>adminCount</p>
+<p>DONT_REQ_PREAUTH</p>
+<p>userPrincipalName</p>
+<p>servicePrincipalName</p>
+<p><strong>Bonne réponse</strong></p>
+<p>DONT_REQ_PREAUTH est le flag associé à la désactivation de la préauthentification.</p>
+<p><strong>4. Quel outil permet de visualiser les chemins d&#x27;attaque Active Directory ?</strong></p>
+<p>Gobuster</p>
+<p>Burp Suite</p>
+<p>BloodHound</p>
+<p>Nikto</p>
+<p><strong>Bonne réponse</strong></p>
+<p>BloodHound analyse les relations et permissions dans AD pour identifier des chemins d&#x27;attaque.</p>
+<p><strong>5. Quel code HTTP indique généralement un accès refusé ?</strong></p>
+<p>200</p>
+<p>301</p>
+<p>403</p>
+<p>500</p>
+<p><strong>Bonne réponse</strong></p>
+<p>403 Forbidden indique que le serveur refuse l&#x27;accès à la ressource.</p>
+<p><strong>6. Quel hash Kerberos est généralement associé au mode Hashcat 13100 ?</strong></p>
+<p>AS-REP etype 23</p>
+<p>TGS-REP etype 23</p>
+<p>NTLM</p>
+<p>SHA-256</p>
+<p><strong>Réponse incorrecte – TGS-REP etype 23</strong></p>
+<p>13100 correspond à Kerberos 5 TGS-REP etype 23.</p>
+<p><strong>7. Quelle permission ACL permet de modifier la DACL d&#x27;un objet ?</strong></p>
+<p>GenericRead</p>
+<p>WriteDACL</p>
+<p>ReadProperty</p>
+<p>ListChildren</p>
+<p><strong>Bonne réponse</strong></p>
+<p>WriteDACL permet de modifier les permissions de l&#x27;objet.</p>
+<p><strong>8. Quelle est la meilleure protection contre une SQL Injection classique ?</strong></p>
+<p>Masquer les erreurs</p>
+<p>Changer le port SQL</p>
+<p>Utiliser des requêtes préparées</p>
+<p>Désactiver JavaScript</p>
+<p><strong>Bonne réponse</strong></p>
+<p>Les requêtes préparées séparent les données du code SQL.</p>
+<p><strong>9. Quel service utilise principalement le port TCP 88 dans AD ?</strong></p>
+<p>LDAP</p>
+<p>SMB</p>
+<p>Kerberos</p>
+<p>RDP</p>
+<p><strong>Bonne réponse</strong></p>
+<p>Kerberos utilise le port 88 TCP et UDP.</p>
+<p><strong>10. Quel compte est associé au Golden Ticket ?</strong></p>
+<p>Guest</p>
+<p>KRBTGT</p>
+<p>SYSTEM</p>
+<p>IUSR</p>
+<p><strong>Bonne réponse</strong></p>
+<p>Le secret du compte KRBTGT permet de forger des TGT.</p>
+<h2>9/10</h2>
+<p><strong>Très bon résultat !</strong></p>
+<p>Recommencer le test</p>
+<h3>Mon dernier conseil pour ton entretien PFE</h3>
+<p>Ne mémorise pas les 90 réponses mot pour mot. Pour chaque scénario, entraîne-toi à expliquer systématiquement ces cinq éléments :</p>
+<p>1. <strong>Identification :</strong> comment as-tu découvert la vulnérabilité ?</p>
+<p>2. <strong>Investigation :</strong> quel outil et quelle commande utilises-tu ?</p>
+<p>3. <strong>Exploitation :</strong> comment confirmes-tu la vulnérabilité ?</p>
+<p>4. <strong>Impact :</strong> qu&#x27;est-ce qu&#x27;un attaquant pourrait obtenir ?</p>
+<p>5. <strong>Remédiation :</strong> comment l&#x27;équipe technique peut-elle corriger le problème ?</p>
+<p>C&#x27;est cette capacité à raisonner comme un pentester, et pas simplement à réciter des définitions, qui fera la différence devant une équipe technique.</p>
+<p><strong>Prochaine étape que je te recommande :</strong> faire une simulation d&#x27;entretien de 90 questions, une question à la fois, avec correction détaillée, notation sur 20 et relances techniques comme un véritable recruteur en sécurité offensive.</p>
+  </article>
+  <nav class="pager" aria-label="More writeups"><a class="prev" href="interview-prep-200-questions.html">← Interview prep: 200 questions with answers</a><a class="next" href="interview-prep-tcp-udp.html">Interview prep: TCP vs UDP →</a></nav>
+</main>
+<footer><div class="wrap"><p>Abdellah El Yazidi, aka MOKIR. For education and legal testing only.</p></div></footer>
+</body>
+</html>

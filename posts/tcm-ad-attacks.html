@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCM course notes: Active Directory attacks | MOKIR</title>
+<meta name="description" content="Building an AD lab, Kerberos and SPNs, then LLMNR poisoning, SMB relay and how to mitigate them.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/mokir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0f14;--panel:#101620;--line:#1f2b3a;--text:#d5dde8;--dim:#7d8da1;--amber:#ffb454;--red:#ff5f6d;--cyan:#5ccfe6;--violet:#c792ea;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono);max-width:60rem}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--text)}
+.post-head{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.crumb{font:400 .82rem var(--mono);color:var(--dim);margin:0 0 1rem}
+.crumb a{color:var(--dim)}
+h1,h2,h3,h4,h5{font-family:var(--mono);line-height:1.25}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .8rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--amber)}
+h3{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--amber)}
+h4,h5{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--text)}
+.lede{color:var(--dim);margin:0 0 1rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:600 .78rem var(--mono);color:var(--dim)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}
+.tags span{font-weight:400;margin-right:.6rem}
+article p{margin:.35rem 0}
+article ul{margin:.4rem 0 .8rem;padding-left:1.3rem}
+article li{margin:.15rem 0}
+article li::marker{color:var(--amber)}
+article code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.05rem .3rem}
+article pre{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:.8rem 1rem;overflow-x:auto;margin:.8rem 0}
+article pre code{background:none;border:0;padding:0;font-size:.85rem;line-height:1.55;white-space:pre}
+figure{margin:1rem 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000}
+hr{border:0;border-top:1px dashed var(--line);margin:2rem 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:50%}
+th,td{border:1px solid var(--line);padding:.4rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--mono);color:var(--amber);font-weight:600}
+.related{border:1px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.95rem}
+.related b{font:600 .85rem var(--mono);color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;font:600 .85rem var(--mono)}
+.pager a{text-decoration:none;max-width:48%}
+.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+@media (max-width:40rem){.nav .wrap{gap:1rem;font-size:.8rem}.post-head{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">~/elyazidi</a>
+  <a href="../index.html#writeups">Writeups</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#contact">Contact</a>
+</div></header>
+<main class="wrap">
+  <div class="post-head">
+    <p class="crumb"><a href="../index.html#writeups">writeups</a></p>
+    <h1>TCM course notes: Active Directory attacks</h1>
+    <p class="lede">Building an AD lab, Kerberos and SPNs, then LLMNR poisoning, SMB relay and how to mitigate them.</p>
+    <div class="meta"><time datetime="2026-10-21">2026-10-21</time><span class="pill">Courses</span><span class="tags"><span>#active-directory</span><span>#llmnr</span><span>#smb-relay</span><span>#kerberos</span></span></div>
+  </div>
+  
+  <article>
+<figure><a href="img/tcm-ad-attacks-01.webp" target="_blank"><img src="img/tcm-ad-attacks-01.webp" width="1498" height="575" loading="lazy" alt="Screenshot 1 from tcm-ad-attacks"></a></figure>
+<p>this is the lab requirements</p>
+<figure><a href="img/tcm-ad-attacks-02.webp" target="_blank"><img src="img/tcm-ad-attacks-02.webp" width="1160" height="271" loading="lazy" alt="Screenshot 2 from tcm-ad-attacks"></a></figure>
+<figure><a href="img/tcm-ad-attacks-03.webp" target="_blank"><img src="img/tcm-ad-attacks-03.webp" width="1081" height="185" loading="lazy" alt="Screenshot 3 from tcm-ad-attacks"></a></figure>
+<figure><a href="img/tcm-ad-attacks-04.webp" target="_blank"><img src="img/tcm-ad-attacks-04.webp" width="1102" height="195" loading="lazy" alt="Screenshot 4 from tcm-ad-attacks"></a></figure>
+<figure><a href="img/tcm-ad-attacks-05.webp" target="_blank"><img src="img/tcm-ad-attacks-05.webp" width="1111" height="538" loading="lazy" alt="Screenshot 5 from tcm-ad-attacks"></a></figure>
+<p>let&#x27;s talk about authentication with Kerberos</p>
+<figure><a href="img/tcm-ad-attacks-06.webp" target="_blank"><img src="img/tcm-ad-attacks-06.webp" width="770" height="617" loading="lazy" alt="Screenshot 6 from tcm-ad-attacks"></a></figure>
+<p>this is the process</p>
+<figure><a href="img/tcm-ad-attacks-07.webp" target="_blank"><img src="img/tcm-ad-attacks-07.webp" width="1233" height="672" loading="lazy" alt="Screenshot 7 from tcm-ad-attacks"></a></figure>
+<p>DNS within AD environment</p>
+<figure><a href="img/tcm-ad-attacks-08.webp" target="_blank"><img src="img/tcm-ad-attacks-08.webp" width="1240" height="632" loading="lazy" alt="Screenshot 8 from tcm-ad-attacks"></a></figure>
+<figure><a href="img/tcm-ad-attacks-09.webp" target="_blank"><img src="img/tcm-ad-attacks-09.webp" width="1287" height="167" loading="lazy" alt="Screenshot 9 from tcm-ad-attacks"></a></figure>
+<p>Setting a Service Principal Name</p>
+<p>you should know that SQL Service is a user account created in the DC before.</p>
+<figure><a href="img/tcm-ad-attacks-10.webp" target="_blank"><img src="img/tcm-ad-attacks-10.webp" width="1047" height="157" loading="lazy" alt="Screenshot 10 from tcm-ad-attacks"></a></figure>
+<p>Checking the SPNs on the domain</p>
+<figure><a href="img/tcm-ad-attacks-11.webp" target="_blank"><img src="img/tcm-ad-attacks-11.webp" width="915" height="132" loading="lazy" alt="Screenshot 11 from tcm-ad-attacks"></a></figure>
+<p>So the SPN is created Successfully </p>
+<figure><a href="img/tcm-ad-attacks-12.webp" target="_blank"><img src="img/tcm-ad-attacks-12.webp" width="1318" height="680" loading="lazy" alt="Screenshot 12 from tcm-ad-attacks"></a></figure>
+<p>let&#x27;s start exploring attacking AD</p>
+<figure><a href="img/tcm-ad-attacks-13.webp" target="_blank"><img src="img/tcm-ad-attacks-13.webp" width="550" height="307" loading="lazy" alt="Screenshot 13 from tcm-ad-attacks"></a></figure>
+<p>we gonna discuss the top five attacks that targets the AD environment</p>
+<p>Abdelilah   -&gt; 10.10.13.11\\printer -&gt; DNS fails</p>
+<p>Insecure by design protocols LLMNR, NBT-NS come to broadcast name resolution to all the devices in the networks.</p>
+<p>LLMNR =&gt; poison the network using responder (fake server to intercept user request)</p>
+<p>Abdelilah will send his password NTLM hash to access then service in the network.</p>
+<figure><a href="img/tcm-ad-attacks-14.webp" target="_blank"><img src="img/tcm-ad-attacks-14.webp" width="760" height="292" loading="lazy" alt="Screenshot 14 from tcm-ad-attacks"></a></figure>
+<p>starting with LLMNR POISONING</p>
+<figure><a href="img/tcm-ad-attacks-15.webp" target="_blank"><img src="img/tcm-ad-attacks-15.webp" width="1047" height="617" loading="lazy" alt="Screenshot 15 from tcm-ad-attacks"></a></figure>
+<figure><a href="img/tcm-ad-attacks-16.webp" target="_blank"><img src="img/tcm-ad-attacks-16.webp" width="1046" height="607" loading="lazy" alt="Screenshot 16 from tcm-ad-attacks"></a></figure>
+<p>the first step is to start reponder to listen to name resolution requests that DNS fails to resolve.</p>
+<figure><a href="img/tcm-ad-attacks-17.webp" target="_blank"><img src="img/tcm-ad-attacks-17.webp" width="1042" height="602" loading="lazy" alt="Screenshot 17 from tcm-ad-attacks"></a></figure>
+<p>the second step is triggering the name resolution in one of the victim machines </p>
+<figure><a href="img/tcm-ad-attacks-18.webp" target="_blank"><img src="img/tcm-ad-attacks-18.webp" width="1027" height="606" loading="lazy" alt="Screenshot 18 from tcm-ad-attacks"></a></figure>
+<p>Now I intercept the hash of Frank Castle user</p>
+<figure><a href="img/tcm-ad-attacks-19.webp" target="_blank"><img src="img/tcm-ad-attacks-19.webp" width="1027" height="560" loading="lazy" alt="Screenshot 19 from tcm-ad-attacks"></a></figure>
+<p>After we take the hash and we put inside a file in order to crack it using hashcat</p>
+<figure><a href="img/tcm-ad-attacks-20.webp" target="_blank"><img src="img/tcm-ad-attacks-20.webp" width="1126" height="575" loading="lazy" alt="Screenshot 20 from tcm-ad-attacks"></a></figure>
+<p>Now let&#x27;s talk on how we can mitigate these types pf attacks</p>
+<figure><a href="img/tcm-ad-attacks-21.webp" target="_blank"><img src="img/tcm-ad-attacks-21.webp" width="1118" height="612" loading="lazy" alt="Screenshot 21 from tcm-ad-attacks"></a></figure>
+<p>The second attack is SMB relay</p>
+<figure><a href="img/tcm-ad-attacks-22.webp" target="_blank"><img src="img/tcm-ad-attacks-22.webp" width="621" height="272" loading="lazy" alt="Screenshot 22 from tcm-ad-attacks"></a></figure>
+<figure><a href="img/tcm-ad-attacks-23.webp" target="_blank"><img src="img/tcm-ad-attacks-23.webp" width="1043" height="597" loading="lazy" alt="Screenshot 23 from tcm-ad-attacks"></a></figure>
+<p>think about responder and how you capture the hash, if smb signing is disabled so destination never checks authenticity.</p>
+<p>first step disabling SMB with responder (also HTTP)</p>
+<figure><a href="img/tcm-ad-attacks-24.webp" target="_blank"><img src="img/tcm-ad-attacks-24.webp" width="1010" height="598" loading="lazy" alt="Screenshot 24 from tcm-ad-attacks"></a></figure>
+<p>Launching responder again</p>
+<figure><a href="img/tcm-ad-attacks-25.webp" target="_blank"><img src="img/tcm-ad-attacks-25.webp" width="1042" height="597" loading="lazy" alt="Screenshot 25 from tcm-ad-attacks"></a></figure>
+<p>this time we have SMB and HTTP off</p>
+<p>Now we are going to set up our relay</p>
+<figure><a href="img/tcm-ad-attacks-26.webp" target="_blank"><img src="img/tcm-ad-attacks-26.webp" width="1012" height="565" loading="lazy" alt="Screenshot 26 from tcm-ad-attacks"></a></figure>
+<p>triggering an event of name resolution on the network</p>
+<figure><a href="img/tcm-ad-attacks-27.webp" target="_blank"><img src="img/tcm-ad-attacks-27.webp" width="1013" height="602" loading="lazy" alt="Screenshot 27 from tcm-ad-attacks"></a></figure>
+<figure><a href="img/tcm-ad-attacks-28.webp" target="_blank"><img src="img/tcm-ad-attacks-28.webp" width="997" height="601" loading="lazy" alt="Screenshot 28 from tcm-ad-attacks"></a></figure>
+<p>relaying the captured hash</p>
+<p>Demonstrating an smb relay</p>
+<p>first we can scan our target to check if SMB signing is disabled or no.</p>
+<figure><a href="img/tcm-ad-attacks-29.webp" target="_blank"><img src="img/tcm-ad-attacks-29.webp" width="736" height="147" loading="lazy" alt="Screenshot 29 from tcm-ad-attacks"></a></figure>
+<p>this is how we can check if a host on a subnet has SMB signing disabled</p>
+<p>here in target machine the smb signing is enbled but not required</p>
+<figure><a href="img/tcm-ad-attacks-30.webp" target="_blank"><img src="img/tcm-ad-attacks-30.webp" width="508" height="217" loading="lazy" alt="Screenshot 30 from tcm-ad-attacks"></a></figure>
+<p>so we can do the attack and we should do relay attack on a user who is admin on the target machine. (That&#x27;s why Adams sets the account of frank Castle as an administrator on both machine Punisher and Spiderman)</p>
+<p>Now turning OFF SMB and HTTP on responder config</p>
+<figure><a href="img/tcm-ad-attacks-31.webp" target="_blank"><img src="img/tcm-ad-attacks-31.webp" width="968" height="537" loading="lazy" alt="Screenshot 31 from tcm-ad-attacks"></a></figure>
+<p>Now launching responder</p>
+<figure><a href="img/tcm-ad-attacks-32.webp" target="_blank"><img src="img/tcm-ad-attacks-32.webp" width="731" height="52" loading="lazy" alt="Screenshot 32 from tcm-ad-attacks"></a></figure>
+<p>and here is the relaying process (targets.txt contains the IP of target)</p>
+<figure><a href="img/tcm-ad-attacks-33.webp" target="_blank"><img src="img/tcm-ad-attacks-33.webp" width="707" height="362" loading="lazy" alt="Screenshot 33 from tcm-ad-attacks"></a></figure>
+<p>Dumping the SAM database </p>
+<figure><a href="img/tcm-ad-attacks-34.webp" target="_blank"><img src="img/tcm-ad-attacks-34.webp" width="1072" height="568" loading="lazy" alt="Screenshot 34 from tcm-ad-attacks"></a></figure>
+<p>to get interactive smb shell, we should add -i option to ntlmrelayx command </p>
+<figure><a href="img/tcm-ad-attacks-35.webp" target="_blank"><img src="img/tcm-ad-attacks-35.webp" width="1047" height="472" loading="lazy" alt="Screenshot 35 from tcm-ad-attacks"></a></figure>
+<p>after we will see that a connection will come on on the port 11000 locally</p>
+<p>So I will start my listener nc -nlvp 11000 and waiting for a conneciton and that&#x27;s it we get smb shell and I will try accessing the shares.</p>
+<p>For mitigations </p>
+<figure><a href="img/tcm-ad-attacks-36.webp" target="_blank"><img src="img/tcm-ad-attacks-36.webp" width="1042" height="593" loading="lazy" alt="Screenshot 36 from tcm-ad-attacks"></a></figure>
+<p>Gaining Shell Access if we have SMB credentials</p>
+<figure><a href="img/tcm-ad-attacks-37.webp" target="_blank"><img src="img/tcm-ad-attacks-37.webp" width="813" height="182" loading="lazy" alt="Screenshot 37 from tcm-ad-attacks"></a></figure>
+<p>We can use instead the psexec instead of metasploit module </p>
+<figure><a href="img/tcm-ad-attacks-38.webp" target="_blank"><img src="img/tcm-ad-attacks-38.webp" width="836" height="257" loading="lazy" alt="Screenshot 38 from tcm-ad-attacks"></a></figure>
+<p>and we get foothold in the network.</p>
+<p>Now let&#x27;s move into </p>
+<figure><a href="img/tcm-ad-attacks-39.webp" target="_blank"><img src="img/tcm-ad-attacks-39.webp" width="511" height="257" loading="lazy" alt="Screenshot 39 from tcm-ad-attacks"></a></figure>
+<p>We gonna talk about DNS takeover attack via IPv6 attacks</p>
+<p>Most of machines use IPv4, so if IPv6 is turned on, who is doing DNS for IPv6 the answer is nobody</p>
+  </article>
+  <nav class="pager" aria-label="More writeups"><a class="prev" href="htb-lame.html">← HTB Lame</a><a class="next" href="windows-pentest-notes.html">Windows pentest notes →</a></nav>
+</main>
+<footer><div class="wrap"><p>Abdellah El Yazidi, aka MOKIR. For education and legal testing only.</p></div></footer>
+</body>
+</html>

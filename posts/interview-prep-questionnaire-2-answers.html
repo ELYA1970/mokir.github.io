@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview prep: questionnaire #2, answers | MOKIR</title>
+<meta name="description" content="Corrigé du deuxième examen technique.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../img/mokir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0f14;--panel:#101620;--line:#1f2b3a;--text:#d5dde8;--dim:#7d8da1;--amber:#ffb454;--red:#ff5f6d;--cyan:#5ccfe6;--violet:#c792ea;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono);max-width:60rem}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}.nav a:hover{color:var(--text)}
+.post-head{padding:3rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.crumb{font:400 .82rem var(--mono);color:var(--dim);margin:0 0 1rem}
+.crumb a{color:var(--dim)}
+h1,h2,h3,h4,h5{font-family:var(--mono);line-height:1.25}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:0 0 .8rem}
+h2{font-size:1.35rem;margin:2.4rem 0 .8rem;color:var(--amber)}
+h3{font-size:1.15rem;margin:2rem 0 .6rem;color:var(--amber)}
+h4,h5{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--text)}
+.lede{color:var(--dim);margin:0 0 1rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:600 .78rem var(--mono);color:var(--dim)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}
+.tags span{font-weight:400;margin-right:.6rem}
+article p{margin:.35rem 0}
+article ul{margin:.4rem 0 .8rem;padding-left:1.3rem}
+article li{margin:.15rem 0}
+article li::marker{color:var(--amber)}
+article code{font:400 .88em var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.05rem .3rem}
+article pre{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:.8rem 1rem;overflow-x:auto;margin:.8rem 0}
+article pre code{background:none;border:0;padding:0;font-size:.85rem;line-height:1.55;white-space:pre}
+figure{margin:1rem 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#000}
+hr{border:0;border-top:1px dashed var(--line);margin:2rem 0}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:50%}
+th,td{border:1px solid var(--line);padding:.4rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--mono);color:var(--amber);font-weight:600}
+.related{border:1px solid var(--line);border-radius:4px;padding:.8rem 1rem;margin:0 0 2rem;font-size:.95rem}
+.related b{font:600 .85rem var(--mono);color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;font:600 .85rem var(--mono)}
+.pager a{text-decoration:none;max-width:48%}
+.pager .next{text-align:right;margin-left:auto}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+@media (max-width:40rem){.nav .wrap{gap:1rem;font-size:.8rem}.post-head{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">~/elyazidi</a>
+  <a href="../index.html#writeups">Writeups</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#contact">Contact</a>
+</div></header>
+<main class="wrap">
+  <div class="post-head">
+    <p class="crumb"><a href="../index.html#writeups">writeups</a> / <a href="interview-prep-questionnaire-2.html">Interview prep: technical questionnaire #2 (90 questions)</a></p>
+    <h1>Interview prep: questionnaire #2, answers</h1>
+    <p class="lede">Corrigé du deuxième examen technique.</p>
+    <div class="meta"><time datetime="2026-11-08">2026-11-08</time><span class="pill">Interview</span><span class="tags"><span>#interview</span><span>#answers</span></span></div>
+  </div>
+  
+  <article>
+<h2>Corrigé – Examen technique n°2 : Pentest &amp; Offensive Security</h2>
+<h3>Partie 1 – Reconnaissance et méthodologie (1–15)</h3>
+<p><strong>1. Quelle est la différence entre l’OSINT et la reconnaissance active ?</strong></p>
+<ul><li><strong>OSINT (Open Source Intelligence)</strong> : collecte d’informations depuis des sources publiques, sans interagir directement avec l’infrastructure cible. Exemple : LinkedIn, moteurs de recherche, registres DNS publics.</li><li><strong>Reconnaissance active</strong> : interaction directe avec la cible. Exemple : scan Nmap, énumération de services ou test de ports.</li></ul>
+<p><strong>2. Qu’est-ce que le footprinting ?</strong></p>
+<p>Le footprinting consiste à collecter des informations sur une organisation ou une infrastructure afin de comprendre sa surface d’exposition : domaines, sous-domaines, adresses IP, technologies, services et employés.</p>
+<p><strong>3. Quel est le rôle du fichier robots.txt ?</strong></p>
+<p>Le fichier <code>robots.txt</code> indique aux robots d’indexation quelles parties d&#x27;un site peuvent ou ne peuvent pas être explorées. Il peut révéler des chemins intéressants, mais <strong>ce n’est pas un mécanisme de sécurité</strong>.</p>
+<p>Exemple : <code><a href="https://example.com/robots.txt" target="_blank" rel="noopener">https://example.com/robots.txt</a></code>.</p>
+<p><strong>4. Qu’est-ce qu’un Google Dork ?</strong></p>
+<p>C’est une recherche avancée sur Google utilisant des opérateurs pour trouver des informations précises.</p>
+<p>Exemples :</p>
+<p>◇ <code>site:example.com</code> : pages indexées d’un domaine.</p>
+<p>◇ <code>filetype:pdf site:example.com</code> : fichiers PDF indexés.</p>
+<p>◇ <code>intitle:&quot;index of&quot;</code> : pages susceptibles d’exposer des répertoires.</p>
+<p><strong>5. Qu’est-ce que l’énumération des sous-domaines ?</strong></p>
+<p>C’est la recherche des sous-domaines associés à un domaine principal. Par exemple, <code>mail.example.com</code>, <code>dev.example.com</code> et <code>vpn.example.com</code>.</p>
+<p>On peut utiliser Subfinder, Amass ou Assetfinder.</p>
+<p><strong>6. Qu’est-ce qu’un transfert de zone DNS (AXFR) ?</strong></p>
+<p>AXFR est un mécanisme permettant de transférer les enregistrements d’une zone DNS entre serveurs. Si un serveur autorise un transfert non autorisé, un attaquant pourrait récupérer de nombreux enregistrements DNS.</p>
+<p>Exemple de vérification dans un environnement autorisé :</p>
+<pre><code>dig axfr example.com @ns1.example.com</code></pre>
+<p>Le zone transfer, ce n’est pas vous qui envoyez des enregistrements quelque part. C’est vous qui <strong>demandez au serveur autoritaire de vous donner une copie de tous ses enregistrements.</strong></p>
+<pre><code>Vous (attaquant)  ──── &quot;Donne-moi TOUS tes enregistrements&quot; ────→  Serveur DNS autoritaire
+Vous (attaquant)  ←─── TOUS les enregistrements du domaine  ──────  Serveur DNS autoritaire</code></pre>
+<p><strong>7. Quelle est la différence entre Amass, Subfinder et Assetfinder ?</strong></p>
+<p>Ce sont des outils de découverte de domaines et sous-domaines.</p>
+<p>◇ <strong>Amass</strong> : collecte de sous-domaines avec différentes techniques et sources.</p>
+<p>◇ <strong>Subfinder</strong> : découverte passive de sous-domaines à partir de sources publiques.</p>
+<p>◇ <strong>Assetfinder</strong> : recherche de domaines et sous-domaines associés à une organisation.</p>
+<p><strong>8. Qu’est-ce que le fingerprinting technologique ?</strong></p>
+<p>Il consiste à identifier les technologies utilisées par une application ou un serveur : serveur web, langage, CMS, framework, bibliothèques et versions.</p>
+<p>Exemples d’outils : WhatWeb, Wappalyzer et Nmap.</p>
+<p><code>whatweb <a href="https://example.com" target="_blank" rel="noopener">https://example.com</a></code><strong>9. Quelle est la différence entre un faux positif et un faux négatif ?</strong></p>
+<p>◇ <strong>Faux positif</strong> : l’outil signale une vulnérabilité qui n’existe pas réellement.</p>
+<p>◇ <strong>Faux négatif</strong> : une vulnérabilité existe, mais l’outil ne la détecte pas.</p>
+<p>Il faut donc vérifier manuellement les résultats importants.</p>
+<p><strong>10. Quelle est la différence entre Nessus, OpenVAS et Nmap ?</strong></p>
+<p>◇ <strong>Nessus</strong> : scanner de vulnérabilités permettant d’identifier des faiblesses connues.</p>
+<p>◇ <strong>OpenVAS</strong> : solution de scan et d’évaluation des vulnérabilités.</p>
+<p>◇ <strong>Nmap</strong> : outil de découverte réseau, de scan de ports et de détection de services.</p>
+<p>Nmap n’est pas principalement un scanner de vulnérabilités, même s’il possède des scripts NSE permettant certains contrôles.</p>
+<p><strong>11. Quelle est la différence entre un scan de ports et un scan de vulnérabilités ?</strong></p>
+<p>Un scan de ports identifie les ports accessibles et les services qui écoutent sur ces ports.</p>
+<p>Un scan de vulnérabilités cherche des faiblesses potentielles dans les services, logiciels ou configurations détectés.</p>
+<p><strong>12. Comment identifier les services et leurs versions ?</strong></p>
+<p>On peut utiliser Nmap avec l’option <code>-sV</code> :</p>
+<p><code>nmap -sV 192.168.1.10</code>Cette option tente d’identifier les services et leurs versions. Les résultats peuvent ensuite être vérifiés avec d’autres outils.</p>
+<p><strong>13. Pourquoi faut-il identifier les technologies avant de commencer un pentest ?</strong></p>
+<p>Parce que les technologies utilisées déterminent les tests pertinents. Par exemple, connaître le CMS, le serveur web ou la version d’un framework permet d’orienter les vérifications vers des vulnérabilités et des mauvaises configurations potentielles.</p>
+<p><strong>14. Comment prioriser les vulnérabilités découvertes ?</strong></p>
+<p>On prend en compte :</p>
+<p>◇ La criticité technique, notamment le CVSS.</p>
+<p>◇ L’impact métier.</p>
+<p>◇ La facilité d’exploitation.</p>
+<p>◇ L’exposition de l’actif.</p>
+<p>◇ Les privilèges nécessaires.</p>
+<p>◇ L’existence d’un exploit fiable.</p>
+<p>Une vulnérabilité critique sur un serveur exposé à Internet doit généralement être traitée en priorité.</p>
+<p><strong>15. Quelles sont les principales étapes d’une reconnaissance ?</strong></p>
+<p>1. Définir le périmètre et les autorisations.</p>
+<p>2. Collecter les informations publiques.</p>
+<p>3. Identifier les domaines et sous-domaines.</p>
+<p>4. Identifier les adresses IP et les services.</p>
+<p>5. Effectuer l’énumération.</p>
+<p>6. Identifier les technologies.</p>
+<p>7. Organiser les résultats pour préparer les tests suivants.</p>
+<h3>Partie 2 – Réseau et protocoles (16–30)</h3>
+<p><strong>16. Quelle est la différence entre une adresse MAC et une adresse IP ?</strong></p>
+<p>◇ <strong>MAC</strong> : identifiant de la carte réseau utilisé principalement au niveau de la couche liaison.</p>
+<p>◇ <strong>IP</strong> : adresse logique utilisée pour identifier et acheminer les communications entre réseaux.</p>
+<p>Une adresse MAC est généralement utilisée dans le réseau local, tandis qu’une adresse IP permet la communication entre différents réseaux.</p>
+<p><strong>17. Qu’est-ce que le NAT ?</strong></p>
+<p>Le NAT (Network Address Translation) traduit des adresses IP. Il permet notamment à plusieurs machines utilisant des adresses privées de partager une adresse IP publique pour accéder à Internet.</p>
+<p><strong>18. Quelle est la différence entre un switch, un routeur et un firewall ?</strong></p>
+<p>◇ <strong>Switch</strong> : connecte les équipements d’un réseau local et transfère les trames selon les adresses MAC.</p>
+<p>◇ <strong>Routeur</strong> : transfère les paquets entre différents réseaux selon les adresses IP.</p>
+<p>◇ <strong>Firewall</strong> : applique des règles pour autoriser ou bloquer le trafic réseau.</p>
+<p><strong>19. Qu’est-ce qu’un subnet mask ?</strong></p>
+<p>Un masque de sous-réseau permet de distinguer la partie réseau et la partie hôte d’une adresse IP.</p>
+<p>Exemple : <code>192.168.1.10/24</code>.</p>
+<p>Le <code>/24</code> correspond au masque <code>255.255.255.0</code>. Le réseau est <code>192.168.1.0/24</code>.</p>
+<p><strong>20. Quels sont les principaux états d’un port dans Nmap ?</strong></p>
+<p>◇ <code>open</code> : un service accepte les connexions.</p>
+<p>◇ <code>closed</code> : le port est accessible, mais aucun service n’écoute.</p>
+<p>◇ <code>filtered</code> : Nmap ne peut pas déterminer si le port est ouvert à cause d’un filtrage.</p>
+<p>◇ <code>unfiltered</code> : le port est accessible, mais son état ouvert ou fermé n’est pas déterminé.</p>
+<p>◇ <code>open|filtered</code> : Nmap ne peut pas distinguer ces deux états.</p>
+<p>◇ <code>closed|filtered</code> : Nmap ne peut pas distinguer ces deux états.</p>
+<p><strong>21. Quelle est la différence entre </strong><strong><code>-sV</code></strong><strong> et </strong><strong><code>-O</code></strong><strong> dans Nmap ?</strong></p>
+<p>◇ <code>-sV</code> : détection des services et de leurs versions.</p>
+<p>◇ <code>-O</code> : détection du système d’exploitation à partir de caractéristiques réseau.</p>
+<p>Exemple :</p>
+<p><code>nmap -sV -O 192.168.1.10</code><strong>22. Qu’est-ce qu’une attaque SYN Flood ?</strong></p>
+<p>C’est une attaque par déni de service qui exploite le mécanisme d’établissement d’une connexion TCP. L’attaquant envoie un grand nombre de paquets SYN sans terminer correctement les connexions, ce qui peut épuiser les ressources du serveur.</p>
+<p>Les protections comprennent notamment SYN cookies, filtrage réseau et mécanismes anti-DDoS.</p>
+<p><strong>23. Qu’est-ce qu’une attaque Man-in-the-Middle (MITM) ?</strong></p>
+<p>Une attaque MITM consiste à intercepter ou manipuler les communications entre deux parties qui pensent communiquer directement.</p>
+<p>Les protections incluent HTTPS, la validation des certificats, l’utilisation de réseaux fiables et des mécanismes d’authentification robustes.</p>
+<p><strong>24. Quelle est la différence entre HTTP et HTTPS ?</strong></p>
+<p>◇ <strong>HTTP</strong> : protocole de communication web sans chiffrement intégré.</p>
+<p>◇ <strong>HTTPS</strong> : HTTP protégé par TLS.</p>
+<p>HTTPS assure notamment la confidentialité et l’intégrité des échanges, ainsi que l’authentification du serveur grâce à son certificat.</p>
+<p><strong>25. Quel est le rôle d’un certificat TLS/SSL ?</strong></p>
+<p>Il permet principalement d’authentifier l’identité du serveur et d’établir une connexion chiffrée avec le client.</p>
+<p>Il contient notamment le nom du domaine, la clé publique, les informations de l’émetteur et la période de validité.</p>
+<p><strong>26. Qu’est-ce que le DNS Spoofing ?</strong></p>
+<p>C’est une technique qui consiste à fournir de fausses informations DNS afin de rediriger un utilisateur vers une mauvaise adresse IP.</p>
+<p>Les protections comprennent DNSSEC lorsqu’il est applicable, la sécurisation des résolveurs et l’utilisation de HTTPS avec une validation correcte des certificats.</p>
+<p><strong>27. Quelle est la différence entre FTP actif et FTP passif ?</strong></p>
+<p>◇ <strong>FTP actif</strong> : le serveur ouvre la connexion de données vers le client.</p>
+<p>◇ <strong>FTP passif</strong> : le client ouvre également la connexion de données vers le serveur, sur un port annoncé par celui-ci.</p>
+<p>Le mode passif facilite généralement le fonctionnement derrière un NAT ou un firewall côté client.</p>
+<p><strong>28. Quels services utilisent les ports 161, 162, 1433, 3306, 5432 et 6379 ?</strong></p>
+<p>◇ <code>161/UDP</code> : SNMP, requêtes.</p>
+<p>◇ <code>162/UDP</code> : SNMP Traps.</p>
+<p>◇ <code>1433/TCP</code> : Microsoft SQL Server.</p>
+<p>◇ <code>3306/TCP</code> : MySQL.</p>
+<p>◇ <code>5432/TCP</code> : PostgreSQL.</p>
+<p>◇ <code>6379/TCP</code> : Redis par défaut.</p>
+<p><strong>29. Qu’est-ce que SMB ?</strong></p>
+<p>SMB (Server Message Block) est un protocole utilisé notamment pour le partage de fichiers, d’imprimantes et certaines communications entre systèmes Windows.</p>
+<p>Il fonctionne généralement sur le port TCP 445.</p>
+<p>Une mauvaise configuration peut exposer des partages ou des informations sensibles.</p>
+<p><strong>30. Comment énumérer les partages SMB ?</strong></p>
+<p>On peut utiliser <code>smbclient</code> ou <code>enum4linux-ng</code>.</p>
+<p>Exemple :</p>
+<p><code>smbclient -L //192.168.1.10 -N</code>L’option <code>-L</code> liste les partages et <code>-N</code> tente une connexion sans fournir de mot de passe.</p>
+<p>La réussite dépend des permissions et de la configuration du serveur.</p>
+<h3>Partie 3 – Linux et Windows : élévation de privilèges (31–45)</h3>
+<p><strong>31. Quelle est la différence entre un shell interactif et un shell non interactif ?</strong></p>
+<p>Un shell interactif permet à l’utilisateur d’interagir directement avec le système, généralement en saisissant des commandes.</p>
+<p>Un shell non interactif exécute des commandes sans interaction directe, par exemple dans un script automatisé.</p>
+<p><strong>32. Qu’est-ce que Linux Capabilities ?</strong></p>
+<p>Les capabilities permettent de diviser les privilèges traditionnellement associés à l’utilisateur root en permissions plus spécifiques.</p>
+<p>Par exemple, <code>CAP_NET_RAW</code> permet certaines opérations réseau nécessitant des privilèges particuliers.</p>
+<p>Pour afficher les capabilities :</p>
+<p><code>getcap -r / 2&gt;/dev/null</code>Une capability attribuée à un programme peut présenter un risque si elle lui accorde des permissions excessives.</p>
+<p><strong>33. Comment identifier les utilisateurs actuellement connectés à Linux ?</strong></p>
+<p>On peut utiliser :</p>
+<pre><code>who
+w</code></pre>
+<p><code>users</code>◇ <code>who</code> affiche les sessions ouvertes.</p>
+<p>◇ <code>w</code> affiche les utilisateurs et leur activité.</p>
+<p>◇ <code>users</code> affiche les noms des utilisateurs connectés.</p>
+<p><strong>34. Quelle est la différence entre </strong><strong><code>su</code></strong><strong>, </strong><strong><code>sudo</code></strong><strong> et </strong><strong><code>runuser</code></strong><strong> ?</strong></p>
+<p>◇ <code>su</code> : permet de changer d’utilisateur.</p>
+<p>◇ <code>sudo</code> : permet d’exécuter une commande avec les privilèges d’un autre utilisateur selon les règles de configuration.</p>
+<p>◇ <code>runuser</code> : permet d’exécuter des commandes sous l’identité d’un autre utilisateur, principalement dans des contextes administratifs ou des scripts système.</p>
+<p><strong>35. Qu’est-ce qu’une tâche Cron ?</strong></p>
+<p>Cron est un mécanisme Linux permettant de planifier l’exécution automatique de commandes ou de scripts.</p>
+<p>Les configurations peuvent être examinées avec :</p>
+<pre><code>crontab -l</code></pre>
+<p><code>ls -la /etc/cron*</code>Une tâche Cron exécutée avec des privilèges élevés et utilisant un script modifiable par un utilisateur non privilégié peut créer une possibilité d’élévation de privilèges.</p>
+<p><strong>36. Qu’est-ce que le fichier sudoers ?</strong></p>
+<p>Le fichier <code>/etc/sudoers</code> définit les utilisateurs et groupes autorisés à exécuter des commandes avec <code>sudo</code>.</p>
+<p>On peut examiner les permissions de l’utilisateur courant avec :</p>
+<p><code>sudo -l</code>Il faut notamment rechercher les commandes autorisées sans mot de passe et les permissions trop larges.</p>
+<p><strong>37. Qu’est-ce que le PATH Hijacking ?</strong></p>
+<p>C’est une technique qui exploite une mauvaise gestion de la variable d’environnement <code>PATH</code>.</p>
+<p>Si un script privilégié exécute une commande sans préciser son chemin absolu, un attaquant pourrait essayer de faire exécuter un programme malveillant portant le même nom, si les conditions de permissions et d’environnement le permettent.</p>
+<p>La mitigation consiste notamment à utiliser des chemins absolus et à contrôler strictement l’environnement d’exécution.</p>
+<p><strong>38. Quelle est la différence entre un lien symbolique et un lien physique ?</strong></p>
+<p>◇ <strong>Lien symbolique</strong> : référence un chemin vers un fichier ou un répertoire. Il peut devenir invalide si la cible est supprimée ou déplacée.</p>
+<p>◇ <strong>Lien physique</strong> : référence le même inode qu’un autre nom de fichier.</p>
+<p>Un lien physique ne peut généralement pas être créé vers un répertoire et ne traverse pas les systèmes de fichiers.</p>
+<p><strong>39. Qu’est-ce qu’un processus zombie ?</strong></p>
+<p>Un processus zombie est un processus qui a terminé son exécution, mais dont le processus parent n’a pas encore récupéré le statut de sortie.</p>
+<p>Il reste alors une entrée dans la table des processus.</p>
+<p>On peut les identifier avec :</p>
+<p><code>ps aux | grep &#x27;Z&#x27;</code><strong>40. Comment identifier les ports en écoute sur une machine Linux ?</strong></p>
+<p>On peut utiliser :</p>
+<p><code>ss -tulnp</code>◇ <code>-t</code> : TCP.</p>
+<p>◇ <code>-u</code> : UDP.</p>
+<p>◇ <code>-l</code> : sockets en écoute.</p>
+<p>◇ <code>-n</code> : affichage numérique.</p>
+<p>◇ <code>-p</code> : processus associé, si les permissions le permettent.</p>
+<p><strong>41. Quelle est la différence entre un compte local et un compte de domaine Windows ?</strong></p>
+<p>◇ <strong>Compte local</strong> : existe uniquement sur une machine Windows.</p>
+<p>◇ <strong>Compte de domaine</strong> : est géré dans un domaine Active Directory et peut être utilisé sur plusieurs machines selon les autorisations.</p>
+<p><strong>42. Qu’est-ce que l’UAC sous Windows ?</strong></p>
+<p>UAC (User Account Control) est un mécanisme de sécurité Windows qui limite l’exécution de certaines opérations administratives et demande une élévation de privilèges lorsque cela est nécessaire.</p>
+<p>Il réduit le risque qu’un programme obtienne automatiquement des privilèges administratifs.</p>
+<p><strong>43. Comment une mauvaise configuration d’un service Windows peut-elle permettre une élévation de privilèges ?</strong></p>
+<p>Un service Windows peut être exploitable si un utilisateur non privilégié peut modifier son exécutable, son répertoire, sa configuration ou certains paramètres de lancement.</p>
+<p>Si le service s’exécute avec des privilèges élevés, cette mauvaise configuration peut permettre d’obtenir un niveau de privilèges supérieur.</p>
+<p><strong>44. Quelle est la différence entre SeImpersonatePrivilege et SeDebugPrivilege ?</strong></p>
+<p>◇ <strong>SeImpersonatePrivilege</strong> : permet à un processus d’emprunter l’identité de certains clients dans des conditions précises.</p>
+<p>◇ <strong>SeDebugPrivilege</strong> : permet notamment d’accéder aux processus pour effectuer des opérations de débogage, y compris sur des processus appartenant à d’autres utilisateurs.</p>
+<p>Ces privilèges peuvent être intéressants lors d’une évaluation de sécurité, mais leur exploitation dépend du contexte, de la version Windows et des protections en place.</p>
+<p><strong>45. Quel est le rôle de Windows Defender ?</strong></p>
+<p>Microsoft Defender Antivirus est une solution de protection contre les logiciels malveillants et autres menaces.</p>
+<p>Il fournit notamment :</p>
+<p>◇ La détection des malwares.</p>
+<p>◇ La protection en temps réel.</p>
+<p>◇ L’analyse des fichiers et processus.</p>
+<p>◇ La mise en quarantaine de menaces.</p>
+<p>◇ Des mécanismes de protection complémentaires selon la configuration Windows.</p>
+<h3>Partie 4 – Active Directory et attaques internes (46–60)</h3>
+<p><strong>46. Qu’est-ce que NetBIOS ?</strong></p>
+<p>NetBIOS est une ancienne interface de communication réseau utilisée historiquement dans les environnements Windows pour la résolution de noms et certains services réseau.</p>
+<p>Les ports associés sont notamment 137/UDP, 138/UDP et 139/TCP.</p>
+<p><strong>47. Qu’est-ce qu’un SPN ?</strong></p>
+<p>SPN signifie Service Principal Name. C’est un identifiant unique permettant d’associer un service à un compte dans Active Directory.</p>
+<p>Exemple : un service SQL Server peut posséder un SPN associé à son compte de service.</p>
+<p>Les SPN sont notamment utilisés par Kerberos pour identifier les services.</p>
+<p><strong>48. Pourquoi les comptes de service sont-ils sensibles dans Active Directory ?</strong></p>
+<p>Parce qu’ils permettent aux applications et services de fonctionner avec une identité spécifique.</p>
+<p>Un compte de service mal sécurisé peut avoir :</p>
+<p>◇ Un mot de passe faible.</p>
+<p>◇ Des privilèges excessifs.</p>
+<p>◇ Un mot de passe qui ne change jamais.</p>
+<p>◇ Des SPN configurés.</p>
+<p>Il peut alors représenter une cible intéressante pour un attaquant.</p>
+<p><strong>49. Quelle est la différence entre TGT et TGS ?</strong></p>
+<p>◇ <strong>TGT (Ticket Granting Ticket)</strong> : ticket obtenu auprès de l’Authentication Server du KDC après authentification. Il permet de demander des tickets de service.</p>
+<p>◇ <strong>TGS (Ticket Granting Service)</strong> : ticket permettant d’accéder à un service spécifique.</p>
+<p>Le TGT sert donc à demander un TGS, qui sera utilisé pour accéder au service concerné.</p>
+<p><strong>50. Quelle est la différence entre un Silver Ticket et un Golden Ticket ?</strong></p>
+<p>◇ <strong>Golden Ticket</strong> : ticket Kerberos TGT forgé à partir du secret du compte <code>krbtgt</code>. Il peut permettre d’usurper des identités dans le domaine.</p>
+<p>◇ <strong>Silver Ticket</strong> : ticket de service TGS forgé à partir du secret d’un compte de service.</p>
+<p>Le Golden Ticket concerne l’authentification au niveau du domaine, tandis que le Silver Ticket concerne un service spécifique.</p>
+<p><strong>51. Qu’est-ce que LDAP ?</strong></p>
+<p>LDAP (Lightweight Directory Access Protocol) est un protocole permettant d’interroger et de modifier un annuaire.</p>
+<p>Dans Active Directory, il peut être utilisé pour récupérer des informations sur les utilisateurs, groupes, ordinateurs et autres objets du domaine.</p>
+<p><strong>52. À quoi sert la commande ldapsearch ?</strong></p>
+<p><code>ldapsearch</code> permet d’interroger un serveur LDAP pour récupérer des informations de l’annuaire.</p>
+<p>Exemple :</p>
+<pre><code>ldapsearch -x -H ldap://192.168.1.10 \</code></pre>
+<p><code>  -b &quot;DC=example,DC=local&quot;</code>Cette commande réalise une recherche LDAP simple. Les informations accessibles dépendent des droits et de la configuration du serveur.</p>
+<p><strong>53. Quels sont les principaux types de délégation Kerberos ?</strong></p>
+<p>◇ <strong>Unconstrained Delegation</strong> : permet à un service de déléguer des informations d’authentification dans certaines conditions, avec des risques importants en cas de compromission du serveur.</p>
+<p>◇ <strong>Constrained Delegation</strong> : limite la délégation à certains services spécifiés.</p>
+<p>◇ <strong>Resource-Based Constrained Delegation (RBCD)</strong> : la délégation est configurée du côté de la ressource cible.</p>
+<p><strong>54. Qu’est-ce que l’AS-REP Roasting ?</strong></p>
+<p>C’est une technique visant les comptes Active Directory pour lesquels la préauthentification Kerberos est désactivée.</p>
+<p>Un attaquant peut demander une réponse AS-REP et tenter de retrouver hors ligne le mot de passe associé, si celui-ci est suffisamment faible.</p>
+<p>La mitigation consiste notamment à activer la préauthentification Kerberos et à utiliser des mots de passe robustes.</p>
+<p><strong>55. Quelle est la différence entre Password Spraying et Brute Force ?</strong></p>
+<p>◇ <strong>Brute Force</strong> : essayer de nombreux mots de passe sur un compte donné.</p>
+<p>◇ <strong>Password Spraying</strong> : essayer un petit nombre de mots de passe courants sur plusieurs comptes.</p>
+<p>Le Password Spraying cherche notamment à éviter les verrouillages de comptes provoqués par de nombreuses tentatives sur un seul utilisateur.</p>
+<p><strong>56. Qu’est-ce qu’une relation de confiance Active Directory ?</strong></p>
+<p>Une relation de confiance permet à des domaines ou forêts Active Directory de partager certains mécanismes d’authentification.</p>
+<p>Elle peut être unidirectionnelle ou bidirectionnelle, selon la configuration.</p>
+<p>Une mauvaise configuration des relations de confiance peut élargir la surface d’attaque entre domaines.</p>
+<p><strong>57. Quel est le rôle des GPO ?</strong></p>
+<p>Les Group Policy Objects permettent aux administrateurs de gérer centralement les configurations des utilisateurs et des ordinateurs dans Active Directory.</p>
+<p>Elles peuvent notamment contrôler :</p>
+<p>◇ Les politiques de mots de passe.</p>
+<p>◇ Les restrictions système.</p>
+<p>◇ Les paramètres de sécurité.</p>
+<p>◇ Les scripts de connexion.</p>
+<p>◇ Certaines configurations logicielles.</p>
+<p><strong>58. Qu’est-ce qu’une attaque NTLM Relay ?</strong></p>
+<p>Elle consiste à relayer une authentification NTLM d’une victime vers un autre service, sans nécessairement connaître le mot de passe de la victime.</p>
+<p>Si le service cible accepte l’authentification relayée et que les protections sont insuffisantes, l’attaquant peut obtenir un accès avec l’identité de la victime.</p>
+<p><strong>59. Comment se protéger contre NTLM Relay ?</strong></p>
+<p>Les principales mesures sont :</p>
+<p>◇ Activer la signature SMB lorsque cela est approprié.</p>
+<p>◇ Utiliser EPA (Extended Protection for Authentication) lorsque disponible.</p>
+<p>◇ Activer la protection par channel binding pour les services compatibles.</p>
+<p>◇ Réduire l’utilisation de NTLM.</p>
+<p>◇ Privilégier Kerberos.</p>
+<p>◇ Segmenter le réseau et limiter les services exposés.</p>
+<p><strong>60. Quelle est la différence entre Kerberoasting et AS-REP Roasting ?</strong></p>
+<p>◇ <strong>Kerberoasting</strong> : demande de tickets TGS pour des comptes possédant des SPN, puis tentative de récupération hors ligne du mot de passe à partir du ticket.</p>
+<p>◇ <strong>AS-REP Roasting</strong> : cible les comptes dont la préauthentification Kerberos est désactivée.</p>
+<p>Les deux techniques peuvent permettre de tester des mots de passe hors ligne, mais elles exploitent des mécanismes différents.</p>
+<h3>Partie 5 – Pentest Web et vulnérabilités applicatives (61–75)</h3>
+<p><strong>61. Quelle est la différence entre l’authentification et l’autorisation ?</strong></p>
+<p>◇ <strong>Authentification</strong> : vérifier l’identité d’un utilisateur. Exemple : vérifier son identifiant et son mot de passe.</p>
+<p>◇ <strong>Autorisation</strong> : vérifier ce que cet utilisateur a le droit de faire. Exemple : déterminer s’il peut consulter ou modifier une ressource.</p>
+<p>Un utilisateur peut être correctement authentifié tout en n’ayant pas l’autorisation d’accéder à certaines ressources.</p>
+<p><strong>62. Qu’est-ce qu’un JWT ?</strong></p>
+<p>JWT (JSON Web Token) est un format de jeton utilisé pour transmettre des informations entre différentes parties.</p>
+<p>Il est généralement composé de trois parties :</p>
+<p><code>Header.Payload.Signature</code>Le payload contient des claims, par exemple l’identifiant ou le rôle de l’utilisateur.</p>
+<p>Un JWT signé n’est pas nécessairement chiffré : son contenu peut être lisible. Il faut donc éviter d’y stocker des secrets.</p>
+<p><strong>63. Qu’est-ce qu’une vulnérabilité Broken Access Control ?</strong></p>
+<p>C’est une vulnérabilité qui survient lorsqu’une application ne contrôle pas correctement les permissions d’un utilisateur.</p>
+<p>Exemple : un utilisateur standard peut accéder à une fonctionnalité réservée à un administrateur en modifiant une requête.</p>
+<p><strong>64. Quelle est la différence entre SQL Injection et Command Injection ?</strong></p>
+<p>◇ <strong>SQL Injection</strong> : injection de commandes SQL dans une requête à la base de données.</p>
+<p>◇ <strong>Command Injection</strong> : injection de commandes système dans une commande exécutée par le serveur.</p>
+<p>Les deux vulnérabilités résultent souvent d’une mauvaise validation ou d’une mauvaise séparation entre les données et les instructions.</p>
+<p><strong>65. Qu’est-ce que SSTI ?</strong></p>
+<p>SSTI signifie Server-Side Template Injection.</p>
+<p>Elle se produit lorsqu’une application interprète des données contrôlées par l’utilisateur comme des instructions dans un moteur de template côté serveur.</p>
+<p>Selon le moteur et la configuration, cela peut entraîner une fuite d’informations ou parfois l’exécution de commandes.</p>
+<p><strong>66. Qu’est-ce que Host Header Injection ?</strong></p>
+<p>Cette vulnérabilité se produit lorsque l’application fait confiance au header HTTP <code>Host</code> sans validation suffisante.</p>
+<p>Cela peut notamment entraîner :</p>
+<p>◇ Des liens générés avec un domaine malveillant.</p>
+<p>◇ Des problèmes de réinitialisation de mot de passe.</p>
+<p>◇ Des attaques de cache poisoning dans certains contextes.</p>
+<p><strong>67. Qu’est-ce qu’un Open Redirect ?</strong></p>
+<p>C’est une vulnérabilité permettant à un attaquant de rediriger un utilisateur vers une URL externe contrôlée par l’attaquant.</p>
+<p>Elle peut être exploitée dans des campagnes de phishing, car l’utilisateur commence par cliquer sur un lien appartenant à un domaine légitime.</p>
+<p><strong>68. Quel est le rôle des flags Secure, HttpOnly et SameSite dans les cookies ?</strong></p>
+<p>◇ <strong>Secure</strong> : le cookie est transmis uniquement via HTTPS.</p>
+<p>◇ <strong>HttpOnly</strong> : empêche l’accès direct au cookie depuis JavaScript côté navigateur.</p>
+<p>◇ <strong>SameSite</strong> : contrôle les conditions dans lesquelles le navigateur transmet le cookie lors de requêtes cross-site.</p>
+<p>Ces attributs réduisent certains risques, mais ne remplacent pas les autres protections applicatives.</p>
+<p><strong>69. Qu’est-ce que HTTP Request Smuggling ?</strong></p>
+<p>C’est une vulnérabilité qui survient lorsque deux composants HTTP, par exemple un proxy et un serveur backend, interprètent différemment les limites d’une requête.</p>
+<p>Cette différence peut permettre de faire passer une requête supplémentaire dans le flux HTTP.</p>
+<p>Les protections comprennent la normalisation des requêtes et l’utilisation de composants correctement configurés et mis à jour.</p>
+<p><strong>70. Quelle est la différence entre CORS et CSP ?</strong></p>
+<p>◇ <strong>CORS (Cross-Origin Resource Sharing)</strong> : définit les origines autorisées à accéder à certaines ressources depuis un navigateur.</p>
+<p>◇ <strong>CSP (Content Security Policy)</strong> : définit les sources de contenu autorisées par le navigateur, notamment pour limiter les risques liés aux scripts malveillants.</p>
+<p>CORS concerne principalement le partage de ressources entre origines, tandis que CSP est une politique de sécurité du contenu.</p>
+<p><strong>71. Quelles vulnérabilités peut-on rechercher dans une API REST ?</strong></p>
+<p>On peut notamment tester :</p>
+<p>◇ Les problèmes d’authentification.</p>
+<p>◇ Les contrôles d’autorisation insuffisants.</p>
+<p>◇ Les accès non autorisés aux objets.</p>
+<p>◇ L’exposition excessive de données.</p>
+<p>◇ Les injections.</p>
+<p>◇ Les mauvaises configurations CORS.</p>
+<p>◇ Les limites de débit insuffisantes.</p>
+<p>◇ La validation incorrecte des entrées.</p>
+<p><strong>72. Qu’est-ce que Mass Assignment ?</strong></p>
+<p>C’est une vulnérabilité qui survient lorsqu’une application associe automatiquement des champs reçus dans une requête à des propriétés internes d’un objet sans contrôle suffisant.</p>
+<p>Par exemple, un utilisateur pourrait tenter de modifier un champ <code>role</code> qui ne devrait être modifiable que par un administrateur.</p>
+<p>La mitigation consiste à utiliser une liste explicite des champs modifiables et à vérifier les permissions côté serveur.</p>
+<p><strong>73. Quelle est la différence entre BFLA et BOLA ?</strong></p>
+<p>◇ <strong>BFLA (Broken Function Level Authorization)</strong> : un utilisateur accède à une fonctionnalité qu’il ne devrait pas pouvoir utiliser.</p>
+<p>◇ <strong>BOLA (Broken Object Level Authorization)</strong> : un utilisateur accède à un objet appartenant à un autre utilisateur.</p>
+<p>Exemple BOLA : modifier l’identifiant d’une facture dans une requête API et obtenir la facture d’un autre utilisateur.</p>
+<p><strong>74. Comment tester la fonctionnalité de réinitialisation de mot de passe ?</strong></p>
+<p>On peut vérifier :</p>
+<p>◇ Si le jeton de réinitialisation est aléatoire et suffisamment robuste.</p>
+<p>◇ Si le jeton expire.</p>
+<p>◇ Si le jeton est invalidé après utilisation.</p>
+<p>◇ Si le compte est correctement identifié.</p>
+<p>◇ Si la réponse révèle l’existence d’un compte.</p>
+<p>◇ Si le lien de réinitialisation est généré avec un domaine fiable.</p>
+<p>◇ Si les protections contre les tentatives répétées sont présentes.</p>
+<p><strong>75. Quels sont les principaux risques couverts par l’OWASP Top 10 ?</strong></p>
+<p>L’OWASP Top 10 présente les catégories de risques majeurs pour les applications web.</p>
+<p>La liste actuelle doit être vérifiée sur la publication officielle correspondant à la version utilisée. Parmi les catégories largement connues figurent :</p>
+<p>◇ Broken Access Control.</p>
+<p>◇ Cryptographic Failures.</p>
+<p>◇ Injection.</p>
+<p>◇ Security Misconfiguration.</p>
+<p>◇ Identification and Authentication Failures.</p>
+<p>◇ Security Logging and Monitoring Failures.</p>
+<p>L’objectif est d’aider les développeurs et les testeurs à identifier et réduire les risques applicatifs.</p>
+<h3>Partie 6 – Exploitation, Pwning, Reverse Engineering et opérations (76–90)</h3>
+<p><strong>76. Quelle est la différence entre un exploit local et un exploit distant ?</strong></p>
+<p>◇ <strong>Exploit distant</strong> : exploite une vulnérabilité depuis une autre machine à travers le réseau.</p>
+<p>◇ <strong>Exploit local</strong> : nécessite généralement déjà un accès à la machine cible.</p>
+<p>Un exploit local peut notamment être utilisé pour tenter une élévation de privilèges.</p>
+<p><strong>77. Quelle est la différence entre exploit, payload et auxiliary dans Metasploit ?</strong></p>
+<p>◇ <strong>Exploit</strong> : module qui tente d’exploiter une vulnérabilité.</p>
+<p>◇ <strong>Payload</strong> : code exécuté sur la cible après une exploitation réussie.</p>
+<p>◇ <strong>Auxiliary</strong> : module utilisé pour des opérations comme le scan, l’énumération ou certains tests, sans nécessairement exploiter une vulnérabilité.</p>
+<p><strong>78. Quelle est la différence entre Meterpreter et un Reverse Shell ?</strong></p>
+<p>◇ <strong>Reverse Shell</strong> : shell dans lequel la machine cible initie une connexion vers la machine de l’opérateur, donnant accès à une interface de commandes.</p>
+<p>◇ <strong>Meterpreter</strong> : payload avancé de Metasploit fournissant une session avec des fonctionnalités supplémentaires, comme la navigation dans les fichiers, la gestion des processus et certaines opérations système.</p>
+<p>Meterpreter offre davantage de fonctionnalités qu’un simple shell, mais son utilisation dépend du payload et de l’environnement.</p>
+<p><strong>79. Quel est le rôle d’un handler dans Metasploit ?</strong></p>
+<p>Le handler attend une connexion entrante provenant du payload.</p>
+<p>Il doit être configuré avec les paramètres correspondants, notamment l’adresse IP et le port d’écoute.</p>
+<p>Exemple de paramètres :</p>
+<pre><code>use exploit/multi/handler
+set PAYLOAD &lt;payload&gt;
+set LHOST &lt;adresse_IP&gt;
+set LPORT 4444</code></pre>
+<p><code>run</code><strong>80. Qu’est-ce qu’une vulnérabilité Use-After-Free ?</strong></p>
+<p>C’est une vulnérabilité de gestion mémoire qui survient lorsqu’un programme continue d’utiliser une zone mémoire après qu’elle a été libérée.</p>
+<p>Cela peut provoquer un crash, une corruption mémoire ou, dans certains cas, permettre une exécution de code.</p>
+<p><strong>81. Qu’est-ce qu’un Integer Overflow ?</strong></p>
+<p>Un Integer Overflow se produit lorsqu’une opération dépasse la valeur maximale ou minimale représentable par un type entier.</p>
+<p>Cela peut provoquer des résultats incorrects et des erreurs de calcul, notamment dans les tailles de buffers ou les allocations mémoire.</p>
+<p>Dans certains contextes, cela peut conduire à une vulnérabilité exploitable.</p>
+<p><strong>82. Qu’est-ce qu’une Format String Vulnerability ?</strong></p>
+<p>Elle survient lorsqu’une donnée contrôlée par l’utilisateur est utilisée directement comme chaîne de format dans une fonction comme <code>printf</code>.</p>
+<p>Exemple vulnérable en C :</p>
+<p><code>printf(user_input);</code>Une approche plus sûre est :</p>
+<p><code>printf(&quot;%s&quot;, user_input);</code>Une mauvaise utilisation des chaînes de format peut entraîner des fuites d’informations ou une corruption mémoire.</p>
+<p><strong>83. À quoi servent les registres EIP, ESP, EBP et EAX en architecture x86 ?</strong></p>
+<p>◇ <strong>EIP</strong> : contient l’adresse de la prochaine instruction à exécuter.</p>
+<p>◇ <strong>ESP</strong> : pointe vers le sommet de la pile.</p>
+<p>◇ <strong>EBP</strong> : sert traditionnellement de référence pour le cadre de pile d’une fonction.</p>
+<p>◇ <strong>EAX</strong> : registre général souvent utilisé pour les opérations arithmétiques et le retour de certaines fonctions.</p>
+<p>Ces registres sont importants lors de l’analyse d’un crash ou d’un Buffer Overflow.</p>
+<p><strong>84. Quelle est la différence entre une architecture 32 bits et 64 bits ?</strong></p>
+<p>Une architecture 32 bits utilise des registres et un espace d’adressage de 32 bits, tandis qu’une architecture 64 bits utilise des registres et un espace d’adressage de 64 bits.</p>
+<p>En pratique, cela influence notamment :</p>
+<p>◇ La taille des pointeurs.</p>
+<p>◇ L’espace mémoire adressable.</p>
+<p>◇ Les conventions d’appel.</p>
+<p>◇ Les registres disponibles.</p>
+<p>◇ La compatibilité des programmes.</p>
+<p><strong>85. Comment utiliser GDB pour analyser un programme ?</strong></p>
+<p>GDB est un débogueur permettant d’exécuter un programme pas à pas, de poser des breakpoints, d’inspecter les registres et d’analyser la mémoire.</p>
+<p>Quelques commandes importantes :</p>
+<pre><code>break main
+run
+next
+step
+continue
+info registers
+disassemble main</code></pre>
+<p><code>x/20x $esp</code>◇ <code>break</code> : pose un point d’arrêt.</p>
+<p>◇ <code>run</code> : lance le programme.</p>
+<p>◇ <code>next</code> : exécute la prochaine ligne sans entrer dans une fonction.</p>
+<p>◇ <code>step</code> : entre dans une fonction.</p>
+<p>◇ <code>continue</code> : reprend l’exécution.</p>
+<p>◇ <code>info registers</code> : affiche les registres.</p>
+<p>◇ <code>disassemble</code> : affiche le code assembleur.</p>
+<p>◇ <code>x</code> : examine la mémoire.</p>
+<p><strong>86. Qu’est-ce que l’obfuscation ?</strong></p>
+<p>L’obfuscation consiste à rendre un code ou un programme plus difficile à comprendre ou à analyser, sans nécessairement modifier son comportement.</p>
+<p>Elle peut être utilisée pour protéger la propriété intellectuelle, mais aussi par des logiciels malveillants pour compliquer leur analyse.</p>
+<p>Exemples : renommage des variables, chiffrement de chaînes et transformations du code.</p>
+<p><strong>87. Quelle est la différence entre un virus, un ver et un cheval de Troie ?</strong></p>
+<p>◇ <strong>Virus</strong> : s’attache généralement à un fichier ou programme et se propage lorsque celui-ci est exécuté.</p>
+<p>◇ <strong>Ver (Worm)</strong> : se propage automatiquement d’une machine à une autre, souvent à travers le réseau.</p>
+<p>◇ <strong>Cheval de Troie (Trojan)</strong> : logiciel qui se présente comme légitime, mais réalise des actions malveillantes.</p>
+<p><strong>88. Que faut-il faire si l’on découvre des identifiants exposés pendant un pentest ?</strong></p>
+<p>Il faut :</p>
+<p>1. Ne pas utiliser ces identifiants en dehors du périmètre autorisé.</p>
+<p>2. Identifier leur emplacement et leur contexte.</p>
+<p>3. Évaluer leur niveau de sensibilité.</p>
+<p>4. Vérifier leur validité uniquement si cela est autorisé.</p>
+<p>5. Documenter la découverte avec des preuves adaptées.</p>
+<p>6. Informer le responsable du pentest.</p>
+<p>7. Recommander leur révocation ou leur rotation.</p>
+<p>Il faut également éviter de conserver des mots de passe en clair dans le rapport.</p>
+<p><strong>89. Quelle méthodologie suivre après avoir obtenu un accès initial sur une machine Linux ?</strong></p>
+<p>Je suivrais une méthodologie structurée :</p>
+<p>1. <strong>Identifier mon contexte :</strong></p>
+<pre><code>whoami
+id</code></pre>
+<p><code>hostname</code>1. <strong>Examiner le système :</strong></p>
+<pre><code>uname -a</code></pre>
+<p><code>cat /etc/os-release</code>1. <strong>Identifier les utilisateurs et groupes :</strong></p>
+<pre><code>cat /etc/passwd</code></pre>
+<p><code>groups</code>1. <strong>Examiner les permissions et les tâches planifiées :</strong></p>
+<pre><code>sudo -l
+find / -perm -4000 -type f 2&gt;/dev/null</code></pre>
+<p><code>ls -la /etc/cron*</code>1. <strong>Examiner les processus et les services :</strong></p>
+<pre><code>ps aux</code></pre>
+<p><code>ss -tulnp</code>1. <strong>Rechercher les mauvaises configurations</strong> : fichiers sensibles accessibles, scripts modifiables, permissions excessives et services mal configurés.</p>
+<p>2. <strong>Évaluer les possibilités d’élévation de privilèges</strong> dans les limites de l’autorisation.</p>
+<p>3. <strong>Documenter les résultats</strong> et éviter toute action destructive.</p>
+<p><strong>90. Quelle est la méthodologie complète d’un pentest, de la reconnaissance jusqu’au rapport ?</strong></p>
+<p>Je divise un pentest en plusieurs phases :</p>
+<p>1. <strong>Pré-engagement</strong> : définir les objectifs, le périmètre, les règles d’engagement et les autorisations.</p>
+<p>2. <strong>Reconnaissance</strong> : collecter les informations sur la cible.</p>
+<p>3. <strong>Scanning et énumération</strong> : identifier les ports, services, versions et technologies.</p>
+<p>4. <strong>Analyse des vulnérabilités</strong> : rechercher les faiblesses potentielles.</p>
+<p>5. <strong>Exploitation</strong> : valider les vulnérabilités dans les limites autorisées.</p>
+<p>6. <strong>Post-exploitation</strong> : évaluer l’impact réel de l’accès obtenu, les privilèges et les possibilités de mouvement latéral si cela est autorisé.</p>
+<p>7. <strong>Nettoyage</strong> : supprimer les artefacts créés pendant les tests, lorsque cela est prévu.</p>
+<p>8. <strong>Rapport</strong> : présenter les vulnérabilités, les preuves, les impacts, les niveaux de criticité et les recommandations de correction.</p>
+<p>Le but d’un pentest n’est pas simplement de compromettre une machine. Il est surtout de démontrer les risques réels pour l’organisation et de proposer des mesures concrètes pour les réduire.</p>
+<h3>Conseils pour l’entretien technique</h3>
+<p>Pour chaque question, essaie de répondre selon cette structure :</p>
+<p>1. <strong>Définition</strong> : expliquer simplement la notion.</p>
+<p>2. <strong>Fonctionnement</strong> : expliquer comment elle fonctionne.</p>
+<p>3. <strong>Exemple</strong> : donner un exemple concret.</p>
+<p>4. <strong>Sécurité</strong> : expliquer le risque et les mesures de protection.</p>
+<p>Par exemple, si l’on te demande : « Qu’est-ce que Kerberoasting ? », évite de répondre uniquement que c’est une attaque Kerberos. Explique que l’attaquant demande des tickets TGS pour des comptes associés à des SPN, récupère les données nécessaires et tente de retrouver le mot de passe hors ligne.</p>
+<p><strong>Conseil important :</strong> ne cherche pas à mémoriser les 90 réponses mot à mot. Il faut comprendre les mécanismes et être capable de les expliquer avec tes propres mots.</p>
+  </article>
+  <nav class="pager" aria-label="More writeups"><a class="prev" href="interview-prep-questionnaire-2.html">← Interview prep: technical questionnaire #2 (90 questions)</a><a class="next" href="code-review-jwt-shopping-app.html">Code review challenge: JWT shopping app →</a></nav>
+</main>
+<footer><div class="wrap"><p>Abdellah El Yazidi, aka MOKIR. For education and legal testing only.</p></div></footer>
+</body>
+</html>
