@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abdellah El Yazidi | HTB and CTF writeups</title>
+<title>Abdellah El Yazidi (MOKIR) | HTB and CTF writeups</title>
 <meta name="description" content="Writeups on Hack The Box, TryHackMe and CTFs: web exploitation and Active Directory attacks.">
 <meta name="color-scheme" content="dark">
+<link rel="icon" href="img/mokir.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
@@ -30,8 +31,13 @@ header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdro
 .nav a{color:var(--dim);text-decoration:none}
 .nav a:hover{color:var(--text)}
 h1,h2,h3{font-family:var(--mono);line-height:1.15;margin:0}
-.hero{padding:4rem 0 2.5rem}
+.hero{padding:4rem 1.25rem 2.5rem}
 .hero h1{font-size:clamp(2rem,6.5vw,3.6rem);font-weight:800;letter-spacing:-.03em}
+.id{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.avatar{width:6.5rem;height:6.5rem;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--amber);background:#000;flex:none;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line)}
+.aka{display:block;font:600 clamp(.95rem,2.4vw,1.2rem) var(--mono);color:var(--dim);letter-spacing:.02em;margin-top:.5rem}
+.aka b{color:var(--amber);font-weight:800;letter-spacing:.12em}
+.count{font:400 .8rem var(--mono);color:var(--dim);margin:0 0 .8rem}
 .hero .role{font:400 1.05rem/1.6 var(--mono);color:var(--dim);margin:1rem 0 2rem;max-width:42rem}
 .hero .role b{color:var(--text);font-weight:600}
 .term{background:var(--panel);border:1px solid var(--line);border-radius:6px;font:400 .92rem/1.6 var(--mono);box-shadow:0 0 0 1px #000,0 18px 50px -20px rgba(255,180,84,.18)}
@@ -108,7 +114,10 @@ footer p{max-width:42rem;margin:0 0 .5rem}
 
 <main id="top">
   <div class="wrap hero">
-    <h1>Abdellah El Yazidi</h1>
+    <div class="id">
+      <img class="avatar" src="img/mokir.png" width="276" height="230" alt="MOKIR avatar: illustrated face with an eye patch and a white turban">
+      <h1>Abdellah El Yazidi<span class="aka">AKA: <b>MOKIR</b></span></h1>
+    </div>
     <p class="role"><b>Junior pentester</b> in network security engineering. I break web apps and Active Directory in labs, then write down how, and how to fix it.</p>
 
     <div class="term" role="region" aria-label="Interactive terminal">
@@ -127,11 +136,12 @@ footer p{max-width:42rem;margin:0 0 .5rem}
   <section id="writeups">
     <div class="wrap">
       <h2>Writeups</h2>
-      <p class="sub">Retired Hack The Box machines, TryHackMe rooms and CTF challenges. Each one covers recon, foothold, privilege escalation, then detection and remediation.</p>
+      <p class="sub">Hack The Box machines, TryHackMe rooms, a code review challenge, CPTS and course notes, and my interview prep. Machine writeups follow recon, foothold, then privilege escalation.</p>
       <div class="tools">
         <div class="filters" id="filters" role="group" aria-label="Filter by platform"></div>
         <input id="q" type="search" placeholder="Search title or tag" aria-label="Search writeups">
       </div>
+      <p class="count" id="count" aria-live="polite"></p>
       <ul class="rows" id="rows"></ul>
     </div>
   </section>
@@ -190,16 +200,66 @@ const PROFILE = {
   email:    ""    // optional
 };
 
-/* Replace the sample entries with your real writeups.
-   platform: "HTB" | "THM" | "CTF"   difficulty: "easy" | "medium" | "hard" | "insane"
-   url: link to the full post (for example "posts/machine-name.html"), or "" for none. */
+/* Generated from Hacking.ctb. Each url points to a page in posts/.
+   platform: "HTB" | "THM" | "CTF" | "CPTS" | "Courses" | "Interview"   difficulty: "easy" | "medium" | "hard" | "insane" | "" */
 const WRITEUPS = [
-  { sample:true, date:"2026-12-01", title:"Retired HTB machine: web to domain admin", platform:"HTB", difficulty:"medium",
-    tags:["web","active-directory","kerberoasting"], url:"",
-    summary:"Sample entry. Replace it with a real writeup: recon, foothold, privilege escalation, then detection and fixes." },
-  { sample:true, date:"2026-11-20", title:"CTF web challenge: JWT forgery", platform:"CTF", difficulty:"easy",
-    tags:["web","jwt"], url:"",
-    summary:"Sample entry. Describe the bug, the exploit path and how the app should have validated tokens." }
+  {"date": "2026-11-26", "title": "CPTS notes: Initial access on AD", "platform": "CPTS", "difficulty": "", "tags": ["active-directory", "ftp", "brute-force", "sniffing"], "url": "posts/cpts-initial-access-on-ad.html", "summary": "Abusing exposed services for a first foothold: FTP banner grabbing, anonymous login, brute force and sniffing."},
+  {"date": "2026-11-21", "title": "Interview prep: TCP vs UDP", "platform": "Interview", "difficulty": "", "tags": ["interview", "tcp", "udp", "nmap"], "url": "posts/interview-prep-tcp-udp.html", "summary": "TCP vs UDP expliqué pour un entretien, et pourquoi ça compte pendant un scan Nmap."},
+  {"date": "2026-11-19", "title": "Interview prep: practical scenarios", "platform": "Interview", "difficulty": "", "tags": ["interview", "scenarios", "methodology"], "url": "posts/interview-prep-scenarios.html", "summary": "Questions de mise en situation : application web, API, compte AD, et premières actions."},
+  {"date": "2026-11-17", "title": "Interview prep: 200 questions with answers", "platform": "Interview", "difficulty": "", "tags": ["interview", "fundamentals"], "url": "posts/interview-prep-200-questions.html", "summary": "200 questions progressives pour un entretien de pentester junior."},
+  {"date": "2026-11-15", "title": "Interview prep: 90 questions with answers", "platform": "Interview", "difficulty": "", "tags": ["interview", "network", "active-directory"], "url": "posts/interview-prep-90-questions.html", "summary": "90 questions et réponses : réseau, web, cassage de mots de passe, AD, méthodologie, forensics."},
+  {"date": "2026-11-12", "title": "JWT shopping app: pentest report", "platform": "CTF", "difficulty": "medium", "tags": ["report", "jwt", "rce"], "url": "posts/code-review-jwt-shopping-app-report.html", "summary": "Rapport de test d'intrusion black box complet : résumé exécutif, vulnérabilités, preuves et remédiations."},
+  {"date": "2026-11-10", "title": "JWT shopping app: more vulnerabilities", "platform": "CTF", "difficulty": "medium", "tags": ["web", "xss", "jwt"], "url": "posts/code-review-jwt-shopping-app-more.html", "summary": "Beyond the big three: XSS via the username claim and other issues worth reporting."},
+  {"date": "2026-11-10", "title": "JWT shopping app: vulnerability chain", "platform": "CTF", "difficulty": "medium", "tags": ["web", "jwt", "rce"], "url": "posts/code-review-jwt-shopping-app-exploits.html", "summary": "Hardcoded JWT secret, broken login and command injection, and how they chain to code execution."},
+  {"date": "2026-11-10", "title": "Code review challenge: JWT shopping app", "platform": "CTF", "difficulty": "medium", "tags": ["web", "jwt", "source-code-review", "command-injection"], "url": "posts/code-review-jwt-shopping-app.html", "summary": "Source code of a PHP shopping app on SVCAPP4, reviewed for JWT, authentication and injection flaws."},
+  {"date": "2026-11-08", "title": "Interview prep: questionnaire #2, answers", "platform": "Interview", "difficulty": "", "tags": ["interview", "answers"], "url": "posts/interview-prep-questionnaire-2-answers.html", "summary": "Corrigé du deuxième examen technique."},
+  {"date": "2026-11-08", "title": "Interview prep: technical questionnaire #2 (90 questions)", "platform": "Interview", "difficulty": "", "tags": ["interview", "questionnaire"], "url": "posts/interview-prep-questionnaire-2.html", "summary": "Deuxième examen technique : reconnaissance, web, réseau, AD, privesc."},
+  {"date": "2026-11-08", "title": "Interview prep: questionnaire #1, answers", "platform": "Interview", "difficulty": "", "tags": ["interview", "answers"], "url": "posts/interview-prep-questionnaire-1-answers.html", "summary": "Corrigé détaillé des 90 questions, avec commandes et exemples."},
+  {"date": "2026-11-08", "title": "Interview prep: technical questionnaire #1 (90 questions)", "platform": "Interview", "difficulty": "", "tags": ["interview", "questionnaire"], "url": "posts/interview-prep-questionnaire-1.html", "summary": "Questionnaire technique de 90 questions pour un entretien PFE pentester junior."},
+  {"date": "2026-11-07", "title": "HTB Reactor", "platform": "HTB", "difficulty": "", "tags": ["nextjs", "cve-2025-55182", "sqlite"], "url": "posts/htb-reactor.html", "summary": "Next.js 15.0.3 vulnerable to React2Shell (CVE-2025-55182), a shell as node, a cracked hash from SQLite for SSH, and a debug port on 9229."},
+  {"date": "2026-11-07", "title": "HTB Cohort", "platform": "HTB", "difficulty": "", "tags": ["api", "ssrf", "ffuf"], "url": "posts/htb-cohort.html", "summary": "API endpoint fuzzing on cohort.htb and an SSRF lead (in progress)."},
+  {"date": "2026-11-02", "title": "HTB Paper", "platform": "HTB", "difficulty": "easy", "tags": ["wordpress", "rocketchat", "polkit"], "url": "posts/htb-paper.html", "summary": "An X-Backend header reveals a vhost, a WordPress draft leak, a Rocket.Chat bot read files, and polkit to root."},
+  {"date": "2026-11-01", "title": "HTB Cicada", "platform": "HTB", "difficulty": "easy", "tags": ["active-directory", "smb", "ldap", "sebackupprivilege"], "url": "posts/htb-cicada.html", "summary": "Played without a walkthrough: a default password on the HR share, passwords in user descriptions and scripts, then SeBackupPrivilege."},
+  {"date": "2026-11-01", "title": "HTB Devvortex", "platform": "HTB", "difficulty": "easy", "tags": ["joomla", "cve-2023-23752", "apport-cli", "sudo"], "url": "posts/htb-devvortex.html", "summary": "Subdomain fuzzing to a Joomla dev site, an info-leak CVE for creds, template RCE, and apport-cli to root."},
+  {"date": "2026-10-31", "title": "HTB GoodGames", "platform": "HTB", "difficulty": "easy", "tags": ["sqli", "sqlmap", "ssti", "docker-escape"], "url": "posts/htb-goodgames.html", "summary": "SQLi past client-side checks, cracked admin hash, Flask SSTI in a container, then a Docker escape to root."},
+  {"date": "2026-10-31", "title": "HTB Sau", "platform": "HTB", "difficulty": "easy", "tags": ["ssrf", "request-baskets", "command-injection"], "url": "posts/htb-sau.html", "summary": "SSRF in request-baskets 1.2.1 reaches a filtered internal app, command injection in its login gives a shell, then root."},
+  {"date": "2026-10-31", "title": "HTB Jerry", "platform": "HTB", "difficulty": "easy", "tags": ["tomcat", "war-upload", "default-creds"], "url": "posts/htb-jerry.html", "summary": "An error page leaks Tomcat manager creds, and a malicious WAR file gives a SYSTEM shell."},
+  {"date": "2026-10-30", "title": "HTB Sneaky", "platform": "HTB", "difficulty": "medium", "tags": ["sqli", "snmp", "ipv6", "buffer-overflow"], "url": "posts/htb-sneaky.html", "summary": "SQLi login bypass leaks an SSH key, SNMP reveals an IPv6 address, and a SUID buffer overflow gives root."},
+  {"date": "2026-10-28", "title": "HTB Escape", "platform": "HTB", "difficulty": "medium", "tags": ["active-directory", "mssql", "responder", "bloodhound"], "url": "posts/htb-escape.html", "summary": "Creds in a PDF on SMB, MSSQL forced to authenticate to Responder, sql_svc cracked, and a log file leaks ryan.cooper's password."},
+  {"date": "2026-10-27", "title": "Breach (VulnLab)", "platform": "HTB", "difficulty": "medium", "tags": ["active-directory", "ntlm-capture", "kerberoasting", "silver-ticket", "mssql"], "url": "posts/htb-breach.html", "summary": "A writable share and an .url file to capture NTLM, Kerberoasting the MSSQL service and forging a silver ticket."},
+  {"date": "2026-10-26", "title": "HTB Active", "platform": "HTB", "difficulty": "easy", "tags": ["active-directory", "gpp", "kerberoasting", "smb"], "url": "posts/htb-active.html", "summary": "A GPP password in SYSVOL, then Kerberoasting the Administrator account."},
+  {"date": "2026-10-25", "title": "HTB Touch", "platform": "HTB", "difficulty": "", "tags": ["kiosk-breakout", "rdp", "mysql", "meterpreter"], "url": "posts/htb-touch.html", "summary": "Airport kiosk breakout through Edge's open dialog to cmd.exe, hardcoded DB creds, then a meterpreter session."},
+  {"date": "2026-10-25", "title": "HTB Sauna", "platform": "HTB", "difficulty": "easy", "tags": ["active-directory", "as-rep-roasting", "username-anarchy", "dcsync"], "url": "posts/htb-sauna.html", "summary": "Employee names from the website turned into usernames with username-anarchy, AS-REP roasting, and DCSync."},
+  {"date": "2026-10-25", "title": "HTB Forest", "platform": "HTB", "difficulty": "easy", "tags": ["active-directory", "as-rep-roasting", "bloodhound", "dcsync"], "url": "posts/htb-forest.html", "summary": "Anonymous LDAP, AS-REP roasting svc-alfresco, Account Operators to grant a new user DCSync rights, then secretsdump."},
+  {"date": "2026-10-24", "title": "HTB Administrator", "platform": "HTB", "difficulty": "medium", "tags": ["active-directory", "bloodhound", "acl-abuse", "kerberoasting", "dcsync"], "url": "posts/htb-administrator.html", "summary": "Assumed-breach AD: BloodHound ACL chains from olivia to michael, benjamin and ethan, password resets, and a final DCSync."},
+  {"date": "2026-10-24", "title": "HTB Blue", "platform": "HTB", "difficulty": "easy", "tags": ["eternalblue", "ms17-010", "smb"], "url": "posts/htb-blue.html", "summary": "Windows 7 vulnerable to EternalBlue: one Metasploit module straight to SYSTEM."},
+  {"date": "2026-10-22", "title": "Windows pentest notes", "platform": "Courses", "difficulty": "", "tags": ["windows", "sam", "mimikatz", "pass-the-hash"], "url": "posts/windows-pentest-notes.html", "summary": "SAM, shares, mimikatz, pass-the-hash, Kerberoasting and Golden Ticket, in quick notes."},
+  {"date": "2026-10-21", "title": "TCM course notes: Active Directory attacks", "platform": "Courses", "difficulty": "", "tags": ["active-directory", "llmnr", "smb-relay", "kerberos"], "url": "posts/tcm-ad-attacks.html", "summary": "Building an AD lab, Kerberos and SPNs, then LLMNR poisoning, SMB relay and how to mitigate them."},
+  {"date": "2026-10-19", "title": "HTB Lame", "platform": "HTB", "difficulty": "easy", "tags": ["vsftpd", "metasploit"], "url": "posts/htb-lame.html", "summary": "The famous vsftpd 2.3.4 backdoor is a dead end here, so another exploit path gets the flags."},
+  {"date": "2026-10-19", "title": "HTB Devel", "platform": "HTB", "difficulty": "easy", "tags": ["ftp", "aspx", "iis", "kernel-exploit"], "url": "posts/htb-devel.html", "summary": "Writable FTP mapped to the IIS web root, an ASPX reverse shell, then a local kernel exploit to SYSTEM."},
+  {"date": "2026-10-18", "title": "HTB Support", "platform": "HTB", "difficulty": "easy", "tags": ["smb", "dotnet-reversing", "ldap", "active-directory"], "url": "posts/htb-support.html", "summary": "A custom .NET tool on an SMB share, decompiled with ILSpy to recover an LDAP password, then BloodHound and a GenericAll abuse."},
+  {"date": "2026-10-17", "title": "HTB CCTV", "platform": "HTB", "difficulty": "", "tags": ["zoneminder", "sqli", "sqlmap", "sniffing", "cve-2025-60787"], "url": "posts/htb-cctv.html", "summary": "Default creds on ZoneMinder, sqlmap dumps mark's hash, tcpdump sniffs more creds, and Motion 4.7.1 RCE (CVE-2025-60787) gives root."},
+  {"date": "2026-10-15", "title": "Interview prep: pentest Q&A, part 2", "platform": "Interview", "difficulty": "", "tags": ["interview", "web", "authorization"], "url": "posts/interview-prep-qa-2.html", "summary": "Deuxième série de questions d'entretien : authentification vs autorisation, SSTI, et plus."},
+  {"date": "2026-10-15", "title": "HTB Beep", "platform": "HTB", "difficulty": "easy", "tags": ["lfi", "elastix", "tls"], "url": "posts/htb-beep.html", "summary": "Forcing Firefox to talk TLS 1.0, then an exploit-db LFI that leaks database passwords reused for root."},
+  {"date": "2026-10-15", "title": "HTB Granny", "platform": "HTB", "difficulty": "easy", "tags": ["iis6", "webdav", "metasploit"], "url": "posts/htb-granny.html", "summary": "Another IIS 6.0 box: WebDAV exploit for a meterpreter session and a local privesc module to SYSTEM."},
+  {"date": "2026-10-14", "title": "Interview prep: pentest Q&A, part 1", "platform": "Interview", "difficulty": "", "tags": ["interview", "pentest", "fundamentals"], "url": "posts/interview-prep-qa-1.html", "summary": "Questions et réponses pour un entretien de pentester junior : méthodologie, web, réseau, Active Directory."},
+  {"date": "2026-10-13", "title": "HTB Grandpa", "platform": "HTB", "difficulty": "easy", "tags": ["iis6", "cve-2017-7269", "metasploit"], "url": "posts/htb-grandpa.html", "summary": "IIS 6.0 WebDAV CVE-2017-7269 for a foothold, then a Metasploit local exploit to escalate."},
+  {"date": "2026-10-12", "title": "HTB October", "platform": "HTB", "difficulty": "medium", "tags": ["octobercms", "file-upload", "buffer-overflow", "suid"], "url": "posts/htb-october.html", "summary": "Default creds on OctoberCMS, a .php5 upload for a shell, then a SUID binary buffer overflow to root."},
+  {"date": "2026-10-12", "title": "HTB Legacy", "platform": "HTB", "difficulty": "easy", "tags": ["smb", "metasploit", "hashdump"], "url": "posts/htb-legacy.html", "summary": "An old Windows SMB service exploited straight to SYSTEM, then hashdump and cracking john's hash."},
+  {"date": "2026-10-12", "title": "HTB Bashed", "platform": "HTB", "difficulty": "easy", "tags": ["dirbusting", "webshell", "privesc"], "url": "posts/htb-bashed.html", "summary": "A forgotten phpbash web shell in /dev, then a Python script in scriptmanager's folder that runs as root."},
+  {"date": "2026-10-11", "title": "Attacking MSSQL: hash capture and cracking", "platform": "CPTS", "difficulty": "", "tags": ["mssql", "responder", "hashcat"], "url": "posts/attacking-mssql.html", "summary": "Forcing MSSQL to authenticate to Responder, cracking the captured hash with hashcat and logging back in."},
+  {"date": "2026-10-10", "title": "HTB Orion", "platform": "HTB", "difficulty": "", "tags": ["craft-cms", "cve", "mysql", "bcrypt"], "url": "posts/htb-orion.html", "summary": "Craft CMS 5.6.16 exploited for a shell, DB creds from the .env file, adam's bcrypt hash cracked, then a telnet exploit to root."},
+  {"date": "2026-08-17", "title": "CPTS notes: Domain information", "platform": "CPTS", "difficulty": "", "tags": ["osint", "subdomains", "crt.sh", "passive-recon"], "url": "posts/cpts-domain-information.html", "summary": "Passive recon on a company's internet presence: certificate transparency, subdomains and third-party hosting."},
+  {"date": "2026-08-17", "title": "CPTS notes: Enumeration methodology", "platform": "CPTS", "difficulty": "", "tags": ["enumeration", "methodology"], "url": "posts/cpts-enumeration-methodology.html", "summary": "A layered, static methodology for a dynamic process: internet presence, gateway, services, processes, privileges, OS."},
+  {"date": "2026-08-17", "title": "CPTS notes: Footprinting principles", "platform": "CPTS", "difficulty": "", "tags": ["footprinting", "enumeration", "methodology"], "url": "posts/cpts-footprinting.html", "summary": "The enumeration mindset: what we can see, what we cannot, and why the goal is finding paths, not exploiting."},
+  {"date": "2026-08-15", "title": "Very easy machine: CMS admin panel to reverse shell", "platform": "HTB", "difficulty": "easy", "tags": ["dirbusting", "default-creds", "php-reverse-shell"], "url": "posts/very-easy-cms-to-shell.html", "summary": "Directory brute force finds the admin panel, admin:admin gets in, and a modified theme template gives a reverse shell."},
+  {"date": "2026-08-02", "title": "CPTS notes: Host and port scanning", "platform": "CPTS", "difficulty": "", "tags": ["nmap", "port-scanning", "tcp", "udp"], "url": "posts/cpts-host-and-port-scanning.html", "summary": "The six Nmap port states, SYN vs connect scans, UDP scanning, and reading results with --packet-trace."},
+  {"date": "2026-08-02", "title": "CPTS notes: Host discovery with Nmap", "platform": "CPTS", "difficulty": "", "tags": ["nmap", "host-discovery", "icmp"], "url": "posts/cpts-host-discovery.html", "summary": "How Nmap decides a host is alive: ICMP echo, ARP, packet tracing, and saving every scan for reporting."},
+  {"date": "2026-07-17", "title": "TryHackMe: Breaking Crypto the Simple Way", "platform": "THM", "difficulty": "easy", "tags": ["crypto", "rsa", "weak-keys"], "url": "posts/thm-breaking-crypto-the-simple-way.html", "summary": "Why weak keys break crypto: RSA maths, factoring small primes, and recovering secrets from badly generated keys."},
+  {"date": "2026-07-14", "title": "Starting Point: Archetype", "platform": "HTB", "difficulty": "easy", "tags": ["mssql", "xp_cmdshell", "smb", "winpeas"], "url": "posts/starting-point-archetype.html", "summary": "Credentials from the backups SMB share, xp_cmdshell for a reverse shell, then winPEAS to the administrator credentials."},
+  {"date": "2026-07-13", "title": "Starting Point: Vaccine and Three", "platform": "HTB", "difficulty": "easy", "tags": ["ftp", "zip2john", "sqlmap", "privesc"], "url": "posts/starting-point-vaccine-three.html", "summary": "Cracking a zip from FTP, an admin hash from the PHP source, sqlmap to a shell, and vi to root."},
+  {"date": "2026-07-12", "title": "Starting Point: Crocodile and Responder", "platform": "HTB", "difficulty": "easy", "tags": ["ftp", "anonymous-login", "responder", "ntlm", "evil-winrm"], "url": "posts/starting-point-crocodile-responder.html", "summary": "Anonymous FTP leaks credentials for a hidden admin login, then LLMNR/NTLM capture with Responder and a WinRM foothold."},
+  {"date": "2026-07-11", "title": "Starting Point: Redeemer, then Nexus (Krayin CRM)", "platform": "HTB", "difficulty": "easy", "tags": ["redis", "git-leak", "krayin-crm", "reverse-shell"], "url": "posts/starting-point-redeemer-nexus.html", "summary": "Redis basics on Redeemer, then Nexus: credentials in git history, a Krayin CRM upload to a shell, and a .env password reused for SSH."}
 ];
 /* ========================== */
 
@@ -207,7 +267,8 @@ const $ = (s) => document.querySelector(s);
 
 /* ---- writeups list ---- */
 let platform = "All";
-const platforms = ["All", ...new Set(WRITEUPS.map(w => w.platform))];
+const ORDER = ["HTB", "THM", "CTF", "CPTS", "Courses", "Interview"];
+const platforms = ["All", ...new Set(WRITEUPS.map(w => w.platform))].sort((a, b) => (a === "All" ? -1 : b === "All" ? 1 : ORDER.indexOf(a) - ORDER.indexOf(b)));
 const filtersEl = $("#filters");
 platforms.forEach(p => {
   const b = document.createElement("button");
@@ -221,8 +282,9 @@ function render(){
   const q = $("#q").value.trim().toLowerCase();
   const list = WRITEUPS
     .filter(w => platform === "All" || w.platform === platform)
-    .filter(w => !q || (w.title + " " + w.tags.join(" ")).toLowerCase().includes(q))
+    .filter(w => !q || (w.title + " " + w.tags.join(" ") + " " + w.summary).toLowerCase().includes(q))
     .sort((a, b) => b.date.localeCompare(a.date));
+  $("#count").textContent = list.length + " of " + WRITEUPS.length + " posts";
   const rows = $("#rows"); rows.innerHTML = "";
   if (!list.length){
     const li = document.createElement("li");
@@ -236,15 +298,14 @@ function render(){
     const h = document.createElement("h3");
     if (w.url){ const a = document.createElement("a"); a.href = w.url; a.textContent = w.title; h.appendChild(a); }
     else h.textContent = w.title;
-    if (w.sample){ const s = document.createElement("span"); s.className = "sample"; s.textContent = "sample"; h.appendChild(s); }
     const p = document.createElement("p"); p.textContent = w.summary;
     const tg = document.createElement("div"); tg.className = "tags";
     w.tags.forEach(x => { const s = document.createElement("span"); s.textContent = "#" + x; tg.appendChild(s); });
     main.append(h, p, tg);
     const meta = document.createElement("div"); meta.className = "meta";
     const pl = document.createElement("span"); pl.className = "pill plat"; pl.textContent = w.platform;
-    const df = document.createElement("span"); df.className = "pill " + w.difficulty; df.textContent = w.difficulty;
-    meta.append(pl, df);
+    meta.append(pl);
+    if (w.difficulty){ const df = document.createElement("span"); df.className = "pill " + w.difficulty; df.textContent = w.difficulty; meta.append(df); }
     li.append(t, main, meta); rows.appendChild(li);
   });
 }
@@ -285,14 +346,17 @@ const commands = {
     print("  clear         empty the screen");
   },
   whoami(){
-    print("Abdellah El Yazidi", "warn");
+    print("Abdellah El Yazidi, aka MOKIR", "warn");
     print("Network security engineering student at ENSA Kénitra. Junior pentester focused on web apps and Active Directory.");
     print("Currently working toward HTB CPTS. Looking for a PFE internship in pentest or red team.");
   },
   ls(arg){
     if (arg !== "writeups") return print("Try: ls writeups", "warn");
-    WRITEUPS.forEach(w => print(w.date + "  " + w.platform.padEnd(4) + " " + w.difficulty.padEnd(7) + " " + w.title));
-    print("\nScroll down to read them.", "ok");
+    WRITEUPS.forEach(w => {
+      const p = print(w.date + "  " + w.platform.padEnd(9) + " " + (w.difficulty || "-").padEnd(7) + " ");
+      const a = document.createElement("a"); a.href = w.url; a.textContent = w.title; p.appendChild(a);
+    });
+    print(WRITEUPS.length + " posts.", "ok");
   },
   cat(arg){
     if (arg !== "skills") return print("Try: cat skills", "warn");
