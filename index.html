@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdellah El Yazidi | HTB and CTF writeups</title>
+<meta name="description" content="Writeups on Hack The Box, TryHackMe and CTFs: web exploitation and Active Directory attacks.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#0b0f14; --panel:#101620; --line:#1f2b3a; --text:#d5dde8; --dim:#7d8da1;
+  --amber:#ffb454; --red:#ff5f6d; --cyan:#5ccfe6; --violet:#c792ea;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--sans)}
+a{color:var(--cyan);text-underline-offset:3px}
+a:hover{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.5rem;align-items:center;height:3.25rem;font:600 .9rem var(--mono)}
+.nav .brand{color:var(--amber);text-decoration:none;margin-right:auto}
+.nav a{color:var(--dim);text-decoration:none}
+.nav a:hover{color:var(--text)}
+h1,h2,h3{font-family:var(--mono);line-height:1.15;margin:0}
+.hero{padding:4rem 0 2.5rem}
+.hero h1{font-size:clamp(2rem,6.5vw,3.6rem);font-weight:800;letter-spacing:-.03em}
+.hero .role{font:400 1.05rem/1.6 var(--mono);color:var(--dim);margin:1rem 0 2rem;max-width:42rem}
+.hero .role b{color:var(--text);font-weight:600}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:6px;font:400 .92rem/1.6 var(--mono);box-shadow:0 0 0 1px #000,0 18px 50px -20px rgba(255,180,84,.18)}
+.term-bar{padding:.55rem .9rem;border-bottom:1px solid var(--line);color:var(--dim);font-size:.8rem}
+.term-body{padding:1rem;height:21rem;overflow-y:auto;cursor:text;overscroll-behavior:contain}
+.term-body p{margin:0 0 .15rem;white-space:pre-wrap;word-break:break-word}
+.term-body .cmd{color:var(--text)}
+.term-body .ok{color:var(--cyan)}
+.term-body .warn{color:var(--amber)}
+.term-body .err{color:var(--red)}
+.prompt{color:var(--amber);user-select:none}
+.line{display:flex;gap:.6rem;align-items:center}
+.line input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inherit;caret-color:var(--amber)}
+.line input:focus{outline:none}
+.quick{display:flex;flex-wrap:wrap;gap:.5rem;padding:.7rem 1rem;border-top:1px solid var(--line)}
+.quick button,.filters button{font:600 .8rem var(--mono);background:none;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:.3rem .7rem;cursor:pointer}
+.quick button:hover,.filters button:hover{color:var(--text);border-color:var(--dim)}
+.filters button[aria-pressed="true"]{color:var(--bg);background:var(--amber);border-color:var(--amber)}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:1.5rem;margin-bottom:.4rem}
+.sub{color:var(--dim);margin:0 0 1.6rem;max-width:40rem}
+.tools{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem}
+#q{margin-left:auto;background:var(--panel);border:1px solid var(--line);border-radius:4px;color:var(--text);font:400 .85rem var(--mono);padding:.4rem .7rem;width:13rem}
+#q:focus-visible{border-color:var(--amber)}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:6.5rem 1fr auto;gap:1rem;padding:1.1rem .25rem;border-bottom:1px solid var(--line)}
+.row time{font:400 .82rem var(--mono);color:var(--dim);padding-top:.3rem}
+.row h3{font-size:1.05rem;font-weight:600}
+.row h3 a{color:var(--text);text-decoration:none}
+.row h3 a:hover{color:var(--amber);text-decoration:underline}
+.row p{margin:.35rem 0 .5rem;color:var(--dim);font-size:.95rem;max-width:36rem}
+.tags{font:400 .78rem var(--mono);color:var(--dim)}
+.tags span{margin-right:.7rem}
+.meta{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;font:600 .78rem var(--mono)}
+.pill{border:1px solid currentColor;border-radius:3px;padding:.05rem .5rem}
+.easy{color:var(--cyan)}.medium{color:var(--amber)}.hard{color:var(--red)}.insane{color:var(--violet)}.plat{color:var(--dim)}
+.sample{color:var(--dim);font:400 .75rem var(--mono);border:1px dashed var(--line);border-radius:3px;padding:.05rem .4rem;margin-left:.5rem}
+.empty{padding:2rem .25rem;color:var(--dim);font-family:var(--mono)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.8rem 2.5rem;margin:0}
+.skills dt{font:600 .95rem var(--mono);color:var(--amber);margin-bottom:.3rem}
+.skills dd{margin:0;color:var(--text);font-size:.95rem}
+.path{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.path li{position:relative;padding:0 0 1.4rem 1.4rem}
+.path li::before{content:"";position:absolute;left:-7px;top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--dim)}
+.path li.now::before{border-color:var(--amber);background:var(--amber)}
+.path b{font-family:var(--mono);font-weight:600}
+.path span{display:block;color:var(--dim);font-size:.92rem}
+.links{display:flex;flex-wrap:wrap;gap:.75rem}
+.links a{font:600 .9rem var(--mono);border:1px solid var(--line);border-radius:4px;padding:.5rem .9rem;text-decoration:none;color:var(--text)}
+.links a:hover{border-color:var(--amber);color:var(--amber)}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--dim);font-size:.88rem}
+footer p{max-width:42rem;margin:0 0 .5rem}
+@media (max-width:40rem){
+  .nav .wrap{gap:1rem;font-size:.8rem}
+  .hero{padding-top:2.5rem}
+  .row{grid-template-columns:1fr;gap:.3rem}
+  .meta{flex-direction:row;align-items:center}
+  #q{margin-left:0;width:100%}
+  .term-body{height:18rem}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">~/elyazidi</a>
+    <a href="#writeups">Writeups</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>Abdellah El Yazidi</h1>
+    <p class="role"><b>Junior pentester</b> in network security engineering. I break web apps and Active Directory in labs, then write down how, and how to fix it.</p>
+
+    <div class="term" role="region" aria-label="Interactive terminal">
+      <div class="term-bar">abdellah@kali: ~</div>
+      <div class="term-body" id="out" aria-live="polite"></div>
+      <div class="quick" aria-label="Quick commands">
+        <button data-cmd="help">help</button>
+        <button data-cmd="whoami">whoami</button>
+        <button data-cmd="ls writeups">ls writeups</button>
+        <button data-cmd="cat skills">cat skills</button>
+        <button data-cmd="contact">contact</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="writeups">
+    <div class="wrap">
+      <h2>Writeups</h2>
+      <p class="sub">Retired Hack The Box machines, TryHackMe rooms and CTF challenges. Each one covers recon, foothold, privilege escalation, then detection and remediation.</p>
+      <div class="tools">
+        <div class="filters" id="filters" role="group" aria-label="Filter by platform"></div>
+        <input id="q" type="search" placeholder="Search title or tag" aria-label="Search writeups">
+      </div>
+      <ul class="rows" id="rows"></ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="sub">What I practice in labs (HTB Academy CPTS path, PentesterLab Pro).</p>
+      <dl class="skills">
+        <div><dt>Web</dt><dd>SQL injection, XSS, SSRF, IDOR, LFI/RFI, file upload, JWT, based on the OWASP Top 10.</dd></div>
+        <div><dt>Active Directory</dt><dd>Kerberoasting, AS-REP roasting, pass-the-hash, pass-the-ticket, Kerberos delegation, ACL abuse, DCSync.</dd></div>
+        <div><dt>Recon and OSINT</dt><dd>Passive reconnaissance, infrastructure enumeration, attack surface mapping.</dd></div>
+        <div><dt>Tools</dt><dd>Burp Suite, Nmap, Metasploit, BloodHound, PowerView, Impacket, Hashcat, Wireshark.</dd></div>
+        <div><dt>Scripting</dt><dd>Python, Bash, PowerShell, SQL, JavaScript.</dd></div>
+        <div><dt>Systems</dt><dd>Linux, Windows Server, LDAP, SMB, Kerberos, TCP/IP.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap">
+      <h2>Path</h2>
+      <p class="sub">Where I am and where I am heading.</p>
+      <ol class="path">
+        <li><b>TryHackMe Junior Penetration Tester</b><span>Completed in 2025.</span></li>
+        <li><b>Red Team OSINT methodology, DataProtect</b><span>Summer internship (July to September 2026). Built a passive recon method for the pre-engagement phase.</span></li>
+        <li class="now"><b>HTB Certified Penetration Testing Specialist (CPTS)</b><span>In progress.</span></li>
+        <li class="now"><b>Engineering degree, network security, ENSA Kénitra</b><span>2025 to 2027. Looking for a final-year internship in pentest or red team.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="sub">Open to a final-year (PFE) internship in pentest or red team.</p>
+      <div class="links" id="links"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Everything here is for education and legal testing. Writeups cover retired machines and CTFs only, in line with each platform's rules.</p>
+    <p>Source: <a href="https://github.com/ELYA1970">github.com/ELYA1970</a></p>
+  </div>
+</footer>
+
+<script>
+/* ===== EDIT THIS PART ===== */
+const PROFILE = {
+  github:   "https://github.com/ELYA1970",
+  linkedin: "",   // paste your LinkedIn URL
+  htb:      "",   // paste your Hack The Box profile URL
+  thm:      "",   // paste your TryHackMe profile URL
+  email:    ""    // optional
+};
+
+/* Replace the sample entries with your real writeups.
+   platform: "HTB" | "THM" | "CTF"   difficulty: "easy" | "medium" | "hard" | "insane"
+   url: link to the full post (for example "posts/machine-name.html"), or "" for none. */
+const WRITEUPS = [
+  { sample:true, date:"2026-12-01", title:"Retired HTB machine: web to domain admin", platform:"HTB", difficulty:"medium",
+    tags:["web","active-directory","kerberoasting"], url:"",
+    summary:"Sample entry. Replace it with a real writeup: recon, foothold, privilege escalation, then detection and fixes." },
+  { sample:true, date:"2026-11-20", title:"CTF web challenge: JWT forgery", platform:"CTF", difficulty:"easy",
+    tags:["web","jwt"], url:"",
+    summary:"Sample entry. Describe the bug, the exploit path and how the app should have validated tokens." }
+];
+/* ========================== */
+
+const $ = (s) => document.querySelector(s);
+
+/* ---- writeups list ---- */
+let platform = "All";
+const platforms = ["All", ...new Set(WRITEUPS.map(w => w.platform))];
+const filtersEl = $("#filters");
+platforms.forEach(p => {
+  const b = document.createElement("button");
+  b.textContent = p; b.setAttribute("aria-pressed", p === platform);
+  b.onclick = () => { platform = p; [...filtersEl.children].forEach(c => c.setAttribute("aria-pressed", c.textContent === p)); render(); };
+  filtersEl.appendChild(b);
+});
+$("#q").addEventListener("input", render);
+
+function render(){
+  const q = $("#q").value.trim().toLowerCase();
+  const list = WRITEUPS
+    .filter(w => platform === "All" || w.platform === platform)
+    .filter(w => !q || (w.title + " " + w.tags.join(" ")).toLowerCase().includes(q))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const rows = $("#rows"); rows.innerHTML = "";
+  if (!list.length){
+    const li = document.createElement("li");
+    li.className = "empty"; li.textContent = "No writeup matches. Try another filter.";
+    rows.appendChild(li); return;
+  }
+  list.forEach(w => {
+    const li = document.createElement("li"); li.className = "row";
+    const t = document.createElement("time"); t.dateTime = w.date; t.textContent = w.date;
+    const main = document.createElement("div");
+    const h = document.createElement("h3");
+    if (w.url){ const a = document.createElement("a"); a.href = w.url; a.textContent = w.title; h.appendChild(a); }
+    else h.textContent = w.title;
+    if (w.sample){ const s = document.createElement("span"); s.className = "sample"; s.textContent = "sample"; h.appendChild(s); }
+    const p = document.createElement("p"); p.textContent = w.summary;
+    const tg = document.createElement("div"); tg.className = "tags";
+    w.tags.forEach(x => { const s = document.createElement("span"); s.textContent = "#" + x; tg.appendChild(s); });
+    main.append(h, p, tg);
+    const meta = document.createElement("div"); meta.className = "meta";
+    const pl = document.createElement("span"); pl.className = "pill plat"; pl.textContent = w.platform;
+    const df = document.createElement("span"); df.className = "pill " + w.difficulty; df.textContent = w.difficulty;
+    meta.append(pl, df);
+    li.append(t, main, meta); rows.appendChild(li);
+  });
+}
+render();
+
+/* ---- contact links ---- */
+const linkDefs = [["GitHub", PROFILE.github], ["LinkedIn", PROFILE.linkedin], ["Hack The Box", PROFILE.htb],
+                  ["TryHackMe", PROFILE.thm], ["Email", PROFILE.email ? "mailto:" + PROFILE.email : ""]];
+linkDefs.filter(l => l[1]).forEach(([n, u]) => {
+  const a = document.createElement("a"); a.href = u; a.textContent = n;
+  if (!u.startsWith("mailto:")){ a.target = "_blank"; a.rel = "noopener"; }
+  $("#links").appendChild(a);
+});
+
+/* ---- terminal ---- */
+const out = $("#out");
+const history = []; let hi = 0;
+
+function print(text, cls){
+  const p = document.createElement("p"); if (cls) p.className = cls; p.textContent = text; out.appendChild(p);
+  out.scrollTop = out.scrollHeight; return p;
+}
+function printLinks(){
+  linkDefs.filter(l => l[1]).forEach(([n, u]) => {
+    const p = document.createElement("p"); p.textContent = n.padEnd(14) + " ";
+    const a = document.createElement("a"); a.href = u; a.textContent = u.replace(/^mailto:/, "");
+    if (!u.startsWith("mailto:")){ a.target = "_blank"; a.rel = "noopener"; }
+    p.appendChild(a); out.appendChild(p);
+  });
+}
+const commands = {
+  help(){
+    print("Available commands:", "ok");
+    print("  whoami        who I am");
+    print("  ls writeups   list my writeups");
+    print("  cat skills    what I practice");
+    print("  contact       where to find me");
+    print("  clear         empty the screen");
+  },
+  whoami(){
+    print("Abdellah El Yazidi", "warn");
+    print("Network security engineering student at ENSA Kénitra. Junior pentester focused on web apps and Active Directory.");
+    print("Currently working toward HTB CPTS. Looking for a PFE internship in pentest or red team.");
+  },
+  ls(arg){
+    if (arg !== "writeups") return print("Try: ls writeups", "warn");
+    WRITEUPS.forEach(w => print(w.date + "  " + w.platform.padEnd(4) + " " + w.difficulty.padEnd(7) + " " + w.title));
+    print("\nScroll down to read them.", "ok");
+  },
+  cat(arg){
+    if (arg !== "skills") return print("Try: cat skills", "warn");
+    print("web      sqli xss ssrf idor lfi/rfi jwt upload");
+    print("ad       kerberoasting as-rep pth/ptt delegation acl dcsync");
+    print("tools    burp nmap metasploit bloodhound impacket hashcat");
+    print("code     python bash powershell sql javascript");
+  },
+  contact(){ printLinks(); },
+  clear(){ out.innerHTML = ""; }
+};
+
+function run(raw){
+  const line = raw.trim(); if (!line) return;
+  history.push(line); hi = history.length;
+  print("$ " + line, "cmd");
+  const [name, ...rest] = line.split(/\s+/);
+  if (name === "sudo") return print("Permission denied. Nice try.", "err");
+  if (commands[name]) commands[name](rest.join(" "));
+  else print("command not found: " + name + ". Type help.", "err");
+}
+
+const form = document.createElement("div"); form.className = "line";
+const pr = document.createElement("span"); pr.className = "prompt"; pr.textContent = "$";
+const input = document.createElement("input");
+input.setAttribute("aria-label", "Terminal input"); input.autocomplete = "off"; input.autocapitalize = "off"; input.spellcheck = false;
+form.append(pr, input);
+
+function mount(){ out.appendChild(form); out.scrollTop = out.scrollHeight; }
+function exec(cmd){ form.remove(); run(cmd); mount(); }
+
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter"){ const v = input.value; input.value = ""; exec(v); }
+  else if (e.key === "ArrowUp" && history.length){ hi = Math.max(0, hi - 1); input.value = history[hi]; e.preventDefault(); }
+  else if (e.key === "ArrowDown"){ hi = Math.min(history.length, hi + 1); input.value = history[hi] || ""; e.preventDefault(); }
+});
+out.addEventListener("click", () => { if (!getSelection().toString()) input.focus(); });
+document.querySelectorAll(".quick button").forEach(b => b.addEventListener("click", () => exec(b.dataset.cmd)));
+
+print("Connected. Type help, or use the buttons below.", "ok");
+mount();
+exec("whoami");
+</script>
+</body>
+</html>
